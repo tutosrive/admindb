@@ -1,0 +1,282 @@
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ sudo systemctl start docker
+[sudo] password for santi: 
+sudo: a password is required
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ sudo systemctl start docker docker.socket
+[sudo] password for santi: 
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose up -d postgres
+[+] up 1/1
+ ✔ Container bd_u3_postgres Started                                         0.7s
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+tienda=# SELECT relid::regclass AS particion,
+       pg_size_pretty(pg_total_relation_size(relid)) AS tamano
+  FROM pg_partition_tree('tienda.pedidos_p')
+ WHERE isleaf
+ ORDER BY relid::regclass::text;
+tienda=# SELECT relid::regclass AS particion,
+       pg_size_pretty(pg_total_relation_size(relid)) AS tamano
+  FROM pg_partition_tree('tienda.pedidos_p')
+ WHERE isleaf
+ ORDER BY relid::regclass::text;
+        particion         | tamano  
+--------------------------+---------
+ tienda.pedidos_p_2023_01 | 2656 kB
+ tienda.pedidos_p_2023_02 | 3288 kB
+ tienda.pedidos_p_2023_03 | 4080 kB
+ tienda.pedidos_p_2023_04 | 4304 kB
+ tienda.pedidos_p_2023_05 | 4784 kB
+ tienda.pedidos_p_2023_06 | 4856 kB
+ tienda.pedidos_p_2023_07 | 5192 kB
+ tienda.pedidos_p_2023_08 | 5400 kB
+ tienda.pedidos_p_2023_09 | 5392 kB
+ tienda.pedidos_p_2023_10 | 5680 kB
+ tienda.pedidos_p_2023_11 | 5672 kB
+ tienda.pedidos_p_2023_12 | 5960 kB
+ tienda.pedidos_p_2024_01 | 6128 kB
+ tienda.pedidos_p_2024_02 | 5832 kB
+ tienda.pedidos_p_2024_03 | 6320 kB
+ tienda.pedidos_p_2024_04 | 6256 kB
+ tienda.pedidos_p_2024_05 | 6504 kB
+ tienda.pedidos_p_2024_06 | 6464 kB
+ tienda.pedidos_p_2024_07 | 6688 kB
+ tienda.pedidos_p_2024_08 | 6792 kB
+ tienda.pedidos_p_2024_09 | 6704 kB
+ tienda.pedidos_p_2024_10 | 6992 kB
+ tienda.pedidos_p_2024_11 | 6864 kB
+ tienda.pedidos_p_2024_12 | 7136 kB
+ tienda.pedidos_p_2025_01 | 7240 kB
+ tienda.pedidos_p_2025_02 | 6584 kB
+ tienda.pedidos_p_2025_03 | 7376 kB
+ tienda.pedidos_p_2025_04 | 7224 kB
+ tienda.pedidos_p_2025_05 | 7472 kB
+ tienda.pedidos_p_2025_06 | 7304 kB
+ tienda.pedidos_p_2025_07 | 7632 kB
+ tienda.pedidos_p_2025_08 | 7672 kB
+ tienda.pedidos_p_2025_09 | 7480 kB
+ tienda.pedidos_p_2025_10 | 7816 kB
+ tienda.pedidos_p_2025_11 | 7592 kB
+ tienda.pedidos_p_2025_12 | 7992 kB
+ tienda.pedidos_p_2026_11 | 16 kB
+ tienda.pedidos_p_2026_12 | 16 kB
+ tienda.pedidos_p_2027_01 | 16 kB
+ tienda.pedidos_p_2027_02 | 16 kB
+ tienda.pedidos_p_2027_09 | 40 kB
+ tienda.pedidos_p_default | 40 kB
+(42 rows)
+
+tienda=# SELECT pg_size_pretty(sum(pg_total_relation_size(relid))) AS particionada
+  FROM pg_partition_tree('tienda.pedidos_p');
+ particionada 
+--------------
+ 220 MB
+(1 row)
+
+tienda=# SELECT pg_size_pretty(pg_total_relation_size('tienda.pedidos')) AS original;
+ original 
+----------
+ 232 MB
+(1 row)
+
+tienda=# CREATE TABLE tienda.pedidos_copia AS
+SELECT * FROM tienda.pedidos
+ WHERE fecha_pedido < (SELECT min(fecha_pedido) + interval '1 year' FROM tienda.pedidos);
+SELECT 506233
+tienda=# CREATE INDEX ON tienda.pedidos_copia (fecha_pedido);
+CREATE INDEX
+tienda=# VACUUM ANALYZE tienda.pedidos_copia;
+VACUUM
+tienda=# SELECT pg_size_pretty(pg_total_relation_size('tienda.pedidos_copia')) AS antes;
+ antes 
+-------
+ 37 MB
+(1 row)
+
+tienda=# \timing on
+DELETE FROM tienda.pedidos_copia
+ WHERE fecha_pedido < (SELECT date_trunc('month', min(fecha_pedido)) + interval '1 month'
+                         FROM tienda.pedidos_copia);
+\timing off
+Timing is on.
+\timing: extra argument "DELETE" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos_copia" ignored
+\timing: extra argument "WHERE" ignored
+\timing: extra argument "fecha_pedido" ignored
+\timing: extra argument "<" ignored
+\timing: extra argument "(SELECT" ignored
+\timing: extra argument "date_trunc(month," ignored
+\timing: extra argument "min(fecha_pedido))" ignored
+\timing: extra argument "+" ignored
+\timing: extra argument "interval" ignored
+\timing: extra argument "1 month" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos_copia);" ignored
+Timing is off.
+tienda=# \timing on
+DELETE FROM tienda.pedidos_copia
+ WHERE fecha_pedido < (SELECT date_trunc('month', min(fecha_pedido)) + interval '1 month'
+                         FROM tienda.pedidos_copia);
+\timing off
+Timing is on.
+\timing: extra argument "DELETE" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos_copia" ignored
+\timing: extra argument "WHERE" ignored
+\timing: extra argument "fecha_pedido" ignored
+\timing: extra argument "<" ignored
+\timing: extra argument "(SELECT" ignored
+\timing: extra argument "date_trunc(month," ignored
+\timing: extra argument "min(fecha_pedido))" ignored
+\timing: extra argument "+" ignored
+\timing: extra argument "interval" ignored
+\timing: extra argument "1 month" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos_copia);" ignored
+Timing is off.
+tienda=# \timing on
+Timing is on.
+tienda=# DELETE FROM tienda.pedidos_copia
+ WHERE fecha_pedido < (SELECT date_trunc('month', min(fecha_pedido)) + interval '1 month'
+                         FROM tienda.pedidos_copia);
+DELETE 23127
+Time: 56.005 ms
+tienda=# \timing off
+Timing is off.
+tienda=# SELECT pg_stat_force_next_flush();
+ pg_stat_force_next_flush 
+--------------------------
+ 
+(1 row)
+
+tienda=# SELECT n_dead_tup FROM pg_stat_user_tables WHERE relname = 'pedidos_copia';
+ n_dead_tup 
+------------
+      23127
+(1 row)
+
+tienda=# SELECT pg_size_pretty(pg_total_relation_size('tienda.pedidos_copia')) AS despues_delete;
+ despues_delete 
+----------------
+ 37 MB
+(1 row)
+
+tienda=# VACUUM tienda.pedidos_copia;
+VACUUM
+tienda=# SELECT pg_size_pretty(pg_total_relation_size('tienda.pedidos_copia')) AS despues_vacuum;
+ despues_vacuum 
+----------------
+ 37 MB
+(1 row)
+
+tienda=# VACUUM FULL tienda.pedidos_copia;
+VACUUM
+tienda=# SELECT pg_size_pretty(pg_total_relation_size('tienda.pedidos_copia')) AS despues_vacuum_full;
+ despues_vacuum_full 
+---------------------
+ 35 MB
+(1 row)
+
+tienda=# DROP TABLE tienda.pedidos_copia;
+DROP TABLE
+tienda=# \timing on
+Timing is on.
+tienda=# ALTER TABLE tienda.pedidos_p DETACH PARTITION tienda.pedidos_p_2023_01;
+ALTER TABLE
+Time: 100.950 ms
+tienda=# \timing off
+Timing is off.
+tienda=# SELECT count(*) FROM tienda.pedidos_p_2023_01;
+ count 
+-------
+ 23127
+(1 row)
+
+tienda=# COPY tienda.pedidos_p_2023_01 TO '/tmp/archivo_pedidos_p_2023_01.csv' WITH (FORMAT csv, HEADER);
+COPY 23127
+tienda=# \q
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose cp postgres:/tmp/archivo_pedidos_p_2023_01.csv ../salidas/
+[+] copy 1/1
+ ✔ bd_u3_postgres Copied bd_u3_postgres:/tmp/archivo_pedidos_p_2023_01.csv to ../salidas/                                                                                                                                                                                                                                                    0.0s
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ wc -l ../salidas/archivo_pedidos_p_2023_01.csv
+23128 ../salidas/archivo_pedidos_p_2023_01.csv
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+tienda=# \timing on
+Timing is on.
+tienda=# DROP TABLE tienda.pedidos_p_2023_01;
+DROP TABLE
+Time: 12.198 ms
+tienda=# \timing off
+Timing is off.
+tienda=# \i /sql/4_3_retencion.sql
+CREATE FUNCTION
+tienda=# \timing on
+Timing is on.
+tienda=# SELECT * FROM tienda.aplicar_retencion(25);
+     particion     | filas |              archivo               
+-------------------+-------+------------------------------------
+ pedidos_p_2023_02 | 28921 | /tmp/archivo_pedidos_p_2023_02.csv
+ pedidos_p_2023_03 | 35994 | /tmp/archivo_pedidos_p_2023_03.csv
+ pedidos_p_2023_04 | 38065 | /tmp/archivo_pedidos_p_2023_04.csv
+ pedidos_p_2023_05 | 42316 | /tmp/archivo_pedidos_p_2023_05.csv
+ pedidos_p_2023_06 | 42905 | /tmp/archivo_pedidos_p_2023_06.csv
+ pedidos_p_2023_07 | 45896 | /tmp/archivo_pedidos_p_2023_07.csv
+ pedidos_p_2023_08 | 47896 | /tmp/archivo_pedidos_p_2023_08.csv
+ pedidos_p_2023_09 | 47723 | /tmp/archivo_pedidos_p_2023_09.csv
+ pedidos_p_2023_10 | 50314 | /tmp/archivo_pedidos_p_2023_10.csv
+ pedidos_p_2023_11 | 50268 | /tmp/archivo_pedidos_p_2023_11.csv
+ pedidos_p_2023_12 | 52808 | /tmp/archivo_pedidos_p_2023_12.csv
+ pedidos_p_2024_01 | 54363 | /tmp/archivo_pedidos_p_2024_01.csv
+ pedidos_p_2024_02 | 51685 | /tmp/archivo_pedidos_p_2024_02.csv
+ pedidos_p_2024_03 | 56110 | /tmp/archivo_pedidos_p_2024_03.csv
+ pedidos_p_2024_04 | 55517 | /tmp/archivo_pedidos_p_2024_04.csv
+ pedidos_p_2024_05 | 57846 | /tmp/archivo_pedidos_p_2024_05.csv
+ pedidos_p_2024_06 | 57447 | /tmp/archivo_pedidos_p_2024_06.csv
+ pedidos_p_2024_07 | 59421 | /tmp/archivo_pedidos_p_2024_07.csv
+ pedidos_p_2024_08 | 60427 | /tmp/archivo_pedidos_p_2024_08.csv
+ pedidos_p_2024_09 | 59550 | /tmp/archivo_pedidos_p_2024_09.csv
+ pedidos_p_2024_10 | 62240 | /tmp/archivo_pedidos_p_2024_10.csv
+(21 rows)
+
+Time: 2982.794 ms (00:02.983)
+tienda=# \timing off
+Timing is off.
+tienda=# SELECT min(relid::regclass::text) AS particion_mas_antigua
+  FROM pg_partition_tree('tienda.pedidos_p')
+ WHERE isleaf AND relid::regclass::text <> 'tienda.pedidos_p_default';
+  particion_mas_antigua   
+--------------------------
+ tienda.pedidos_p_2024_11
+(1 row)
+
+tienda=# SELECT * FROM tienda.aplicar_retencion(25);
+ particion | filas | archivo 
+-----------+-------+---------
+(0 rows)
+
+tienda=# SELECT cron.schedule('retencion-pedidos', '0 4 1 * *',
+  $$SELECT * FROM tienda.aplicar_retencion(25)$$);
+ schedule 
+----------
+        8
+(1 row)
+
+tienda=# SELECT jobname, schedule, command FROM cron.job ORDER BY jobname;
+      jobname       | schedule  |                              command                              
+--------------------+-----------+-------------------------------------------------------------------
+ crear-particiones  | 0 3 * * * | SELECT tienda.crear_particiones_futuras(3)
+ refrescar-recompra | 0 2 * * * | REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra
+ retencion-pedidos  | 0 4 1 * * | SELECT * FROM tienda.aplicar_retencion(25)
+(3 rows)
+
+tienda=# \q
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/4_firma.sql
+Output format is unaligned.
+PARAMETROS|55296|meses_retencion=25
+FIRMA|55296|7e39a354a4395d882f8599e0be197b71|particiones=20|jobs=3
+Output format is aligned.
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ 

@@ -1,0 +1,247 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose stop postgres
+[+] stop 1/1
+ <font color="#26A269">✔</font> Container bd_u3_postgres <font color="#26A269">Stopped</font>                                                                                                               <font color="#12488B">0.3s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose up -d mongo1 mongo2 mongo3
+[+] up 3/3
+ <font color="#26A269">✔</font> Container bd_u3_mongo1 <font color="#26A269">Started</font>                                                                                                                 <font color="#12488B">0.9s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo3 <font color="#26A269">Started</font>                                                                                                                 <font color="#12488B">1.2s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo2 <font color="#26A269">Started</font>                                                                                                                 <font color="#12488B">0.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec mongo1 mongosh --quiet /scripts/iniciar_replica.js
+Replica set iniciado. Esperando la elección del primario...
+Primario elegido: mongo1:27017
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; estado()
+Replica set rs0
+  mongo1:27017   PRIMARY                     
+  mongo2:27017   SECONDARY                   atraso de 0 s
+  mongo3:27017   SECONDARY                   atraso de 0 s
+
+rs0 [primary] tienda&gt; rs.status()
+{
+  set: <font color="#26A269">&apos;rs0&apos;</font>,
+  date: ISODate(&apos;2026-10-11T01:17:42.751Z&apos;),
+  myState: <font color="#A2734C">1</font>,
+  term: Long(<font color="#26A269">&apos;1&apos;</font>),
+  syncSourceHost: <font color="#26A269">&apos;&apos;</font>,
+  syncSourceId: <font color="#A2734C">-1</font>,
+  heartbeatIntervalMillis: Long(<font color="#26A269">&apos;2000&apos;</font>),
+  majorityVoteCount: <font color="#A2734C">2</font>,
+  writeMajorityCount: <font color="#A2734C">2</font>,
+  votingMembersCount: <font color="#A2734C">3</font>,
+  writableVotingMembersCount: <font color="#A2734C">3</font>,
+  optimes: {
+    lastCommittedOpTime: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+    lastCommittedWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+    readConcernMajorityOpTime: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+    appliedOpTime: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+    durableOpTime: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+    lastAppliedWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+    lastDurableWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;)
+  },
+  lastStableRecoveryTimestamp: Timestamp({ t: <font color="#A2734C">1791681422</font>, i: <font color="#A2734C">1</font> }),
+  electionCandidateMetrics: {
+    lastElectionReason: <font color="#26A269">&apos;electionTimeout&apos;</font>,
+    lastElectionDate: ISODate(&apos;2026-10-11T01:15:22.751Z&apos;),
+    electionTerm: Long(<font color="#26A269">&apos;1&apos;</font>),
+    lastCommittedOpTimeAtElection: { ts: Timestamp({ t: <font color="#A2734C">1791681311</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;-1&apos;</font>) },
+    lastSeenOpTimeAtElection: { ts: Timestamp({ t: <font color="#A2734C">1791681311</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;-1&apos;</font>) },
+    numVotesNeeded: <font color="#A2734C">2</font>,
+    priorityAtElection: <font color="#A2734C">1</font>,
+    electionTimeoutMillis: Long(<font color="#26A269">&apos;10000&apos;</font>),
+    numCatchUpOps: Long(<font color="#26A269">&apos;0&apos;</font>),
+    newTermStartDate: ISODate(&apos;2026-10-11T01:15:22.819Z&apos;),
+    wMajorityWriteAvailabilityDate: ISODate(&apos;2026-10-11T01:15:23.622Z&apos;)
+  },
+  members: [
+    {
+      _id: <font color="#A2734C">0</font>,
+      name: <font color="#26A269">&apos;mongo1:27017&apos;</font>,
+      health: <font color="#A2734C">1</font>,
+      state: <font color="#A2734C">1</font>,
+      stateStr: <font color="#26A269">&apos;PRIMARY&apos;</font>,
+      uptime: <font color="#A2734C">159</font>,
+      optime: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+      optimeDate: ISODate(&apos;2026-10-11T01:17:32.000Z&apos;),
+      lastAppliedWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+      lastDurableWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+      syncSourceHost: <font color="#26A269">&apos;&apos;</font>,
+      syncSourceId: <font color="#A2734C">-1</font>,
+      infoMessage: <font color="#26A269">&apos;&apos;</font>,
+      electionTime: Timestamp({ t: <font color="#A2734C">1791681322</font>, i: <font color="#A2734C">1</font> }),
+      electionDate: ISODate(&apos;2026-10-11T01:15:22.000Z&apos;),
+      configVersion: <font color="#A2734C">1</font>,
+      configTerm: <font color="#A2734C">1</font>,
+      self: <font color="#A2734C">true</font>,
+      lastHeartbeatMessage: <font color="#26A269">&apos;&apos;</font>
+    },
+    {
+      _id: <font color="#A2734C">1</font>,
+      name: <font color="#26A269">&apos;mongo2:27017&apos;</font>,
+      health: <font color="#A2734C">1</font>,
+      state: <font color="#A2734C">2</font>,
+      stateStr: <font color="#26A269">&apos;SECONDARY&apos;</font>,
+      uptime: <font color="#A2734C">150</font>,
+      optime: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+      optimeDurable: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+      optimeDate: ISODate(&apos;2026-10-11T01:17:32.000Z&apos;),
+      optimeDurableDate: ISODate(&apos;2026-10-11T01:17:32.000Z&apos;),
+      lastAppliedWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+      lastDurableWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+      lastHeartbeat: ISODate(&apos;2026-10-11T01:17:40.864Z&apos;),
+      lastHeartbeatRecv: ISODate(&apos;2026-10-11T01:17:41.859Z&apos;),
+      pingMs: Long(<font color="#26A269">&apos;0&apos;</font>),
+      lastHeartbeatMessage: <font color="#26A269">&apos;&apos;</font>,
+      syncSourceHost: <font color="#26A269">&apos;mongo1:27017&apos;</font>,
+      syncSourceId: <font color="#A2734C">0</font>,
+      infoMessage: <font color="#26A269">&apos;&apos;</font>,
+      configVersion: <font color="#A2734C">1</font>,
+      configTerm: <font color="#A2734C">1</font>
+    },
+    {
+      _id: <font color="#A2734C">2</font>,
+      name: <font color="#26A269">&apos;mongo3:27017&apos;</font>,
+      health: <font color="#A2734C">1</font>,
+      state: <font color="#A2734C">2</font>,
+      stateStr: <font color="#26A269">&apos;SECONDARY&apos;</font>,
+      uptime: <font color="#A2734C">150</font>,
+      optime: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+      optimeDurable: { ts: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }), t: Long(<font color="#26A269">&apos;1&apos;</font>) },
+      optimeDate: ISODate(&apos;2026-10-11T01:17:32.000Z&apos;),
+      optimeDurableDate: ISODate(&apos;2026-10-11T01:17:32.000Z&apos;),
+      lastAppliedWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+      lastDurableWallTime: ISODate(&apos;2026-10-11T01:17:32.846Z&apos;),
+      lastHeartbeat: ISODate(&apos;2026-10-11T01:17:40.868Z&apos;),
+      lastHeartbeatRecv: ISODate(&apos;2026-10-11T01:17:41.852Z&apos;),
+      pingMs: Long(<font color="#26A269">&apos;0&apos;</font>),
+      lastHeartbeatMessage: <font color="#26A269">&apos;&apos;</font>,
+      syncSourceHost: <font color="#26A269">&apos;mongo1:27017&apos;</font>,
+      syncSourceId: <font color="#A2734C">0</font>,
+      infoMessage: <font color="#26A269">&apos;&apos;</font>,
+      configVersion: <font color="#A2734C">1</font>,
+      configTerm: <font color="#A2734C">1</font>
+    }
+  ],
+  ok: <font color="#A2734C">1</font>,
+  <font color="#26A269">&apos;$clusterTime&apos;</font>: {
+    clusterTime: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> }),
+    signature: {
+      hash: Binary.createFromBase64(<font color="#26A269">&apos;AAAAAAAAAAAAAAAAAAAAAAAAAAA=&apos;</font>, <font color="#A2734C">0</font>),
+      keyId: Long(<font color="#26A269">&apos;0&apos;</font>)
+    }
+  },
+  operationTime: Timestamp({ t: <font color="#A2734C">1791681452</font>, i: <font color="#A2734C">1</font> })
+}
+rs0 [primary] tienda&gt; db.pedidos_rs.insertOne({ <font color="#A2734C">_id</font>: <font color="#A2734C">1</font>, <font color="#A2734C">id_cliente</font>: <font color="#A2734C">48211</font>, <font color="#A2734C">total</font>: <font color="#A2734C">150000</font> }, { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#A2734C">1</font> } })
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">1</font> }
+rs0 [primary] tienda&gt; db.pedidos_rs.insertOne({ <font color="#A2734C">_id</font>: <font color="#A2734C">2</font>, <font color="#A2734C">id_cliente</font>: <font color="#A2734C">48211</font>, <font color="#A2734C">total</font>: <font color="#A2734C">90000</font> }, { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#26A269">&quot;majority&quot;</font> } })
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">2</font> }
+rs0 [primary] tienda&gt; db.pedidos_rs.insertOne({ <font color="#A2734C">_id</font>: <font color="#A2734C">3</font>, <font color="#A2734C">id_cliente</font>: <font color="#A2734C">48211</font>, <font color="#A2734C">total</font>: <font color="#A2734C">60000</font> }, { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#A2734C">3</font> } })
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">3</font> }
+rs0 [primary] tienda&gt; mongo2.retrasar(<font color="#26A269">&quot;mongo3&quot;</font>, <font color="#A2734C">20</font>)
+<font color="#C01C28"><b>ReferenceError</b></font>: mongo2 is not defined
+rs0 [primary] tienda&gt; retrasar(<font color="#26A269">&quot;mongo3&quot;</font>, <font color="#A2734C">20</font>)
+mongo3:27017 aplicará los cambios con 20 s de retraso.
+
+rs0 [primary] tienda&gt; db.pedidos_rs.insertOne({ <font color="#A2734C">_id</font>: <font color="#A2734C">4</font>, <font color="#A2734C">id_cliente</font>: <font color="#A2734C">48211</font>, <font color="#A2734C">total</font>: <font color="#A2734C">150000</font> }, { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#A2734C">1</font> } })
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">4</font> }
+rs0 [primary] tienda&gt; db.pedidos_rs.insertOne({ <font color="#A2734C">_id</font>: <font color="#A2734C">5</font>, <font color="#A2734C">id_cliente</font>: <font color="#A2734C">48211</font>, <font color="#A2734C">total</font>: <font color="#A2734C">90000</font> }, { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#26A269">&quot;majority&quot;</font> } })
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">5</font> }
+rs0 [primary] tienda&gt; db.pedidos_rs.insertOne({ <font color="#A2734C">_id</font>: <font color="#A2734C">6</font>, <font color="#A2734C">id_cliente</font>: <font color="#A2734C">48211</font>, <font color="#A2734C">total</font>: <font color="#A2734C">60000</font> }, { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#A2734C">3</font>, <font color="#A2734C">wtimeout</font>: <font color="#A2734C">5000</font> } })
+Uncaught:
+<font color="#C01C28"><b>MongoWriteConcernError[WriteConcernFailed]</b></font>: waiting for replication timed out
+<font color="#A2734C">Additional information</font>: {
+  wtimeout: <font color="#A2734C">true</font>,
+  writeConcern: { w: <font color="#A2734C">3</font>, wtimeout: <font color="#A2734C">5000</font>, provenance: <font color="#26A269">&apos;clientSupplied&apos;</font> }
+}
+<font color="#A2734C">Result</font>: {
+  n: <font color="#A2734C">1</font>,
+  electionId: ObjectId(<font color="#26A269">&apos;7fffffff0000000000000001&apos;</font>),
+  opTime: { ts: Timestamp({ t: <font color="#A2734C">1791681962</font>, i: <font color="#A2734C">1</font> }), t: <font color="#A2734C">1</font> },
+  writeConcernError: {
+    code: <font color="#A2734C">64</font>,
+    codeName: <font color="#26A269">&apos;WriteConcernFailed&apos;</font>,
+    errmsg: <font color="#26A269">&apos;waiting for replication timed out&apos;</font>,
+    errInfo: {
+      wtimeout: <font color="#A2734C">true</font>,
+      writeConcern: { w: <font color="#A2734C">3</font>, wtimeout: <font color="#A2734C">5000</font>, provenance: <font color="#26A269">&apos;clientSupplied&apos;</font> }
+    }
+  },
+  ok: <font color="#A2734C">1</font>,
+  <font color="#26A269">&apos;$clusterTime&apos;</font>: {
+    clusterTime: Timestamp({ t: <font color="#A2734C">1791681962</font>, i: <font color="#A2734C">1</font> }),
+    signature: {
+      hash: Binary.createFromBase64(<font color="#26A269">&apos;AAAAAAAAAAAAAAAAAAAAAAAAAAA=&apos;</font>, <font color="#A2734C">0</font>),
+      keyId: <font color="#A2734C">0</font>
+    }
+  },
+  operationTime: Timestamp({ t: <font color="#A2734C">1791681962</font>, i: <font color="#A2734C">1</font> })
+}
+rs0 [primary] tienda&gt; db.pedidos_rs.find({ <font color="#A2734C">_id</font>: <font color="#A2734C">6</font> })
+[ { _id: <font color="#A2734C">6</font>, id_cliente: <font color="#A2734C">48211</font>, total: <font color="#A2734C">60000</font> } ]
+rs0 [primary] tienda&gt; db.pedidos_rs.insertOne({ <font color="#A2734C">_id</font>: <font color="#A2734C">100</font>, <font color="#A2734C">id_cliente</font>: <font color="#A2734C">3</font>, <font color="#A2734C">estado</font>: <font color="#26A269">&quot;pagado&quot;</font> }, { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#26A269">&quot;majority&quot;</font> } })
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">100</font> }
+rs0 [primary] tienda&gt; quitarRetraso(<font color="#26A269">&quot;mongo3&quot;</font>)
+mongo3:27017 vuelve a ser un secundario normal.
+
+rs0 [primary] tienda&gt; estado()
+Replica set rs0
+  mongo1:27017   PRIMARY                     
+  mongo2:27017   SECONDARY                   atraso de 0 s
+  mongo3:27017   SECONDARY                   atraso de 0 s
+
+rs0 [primary] tienda&gt; estado()
+Replica set rs0
+  mongo1:27017   PRIMARY                     
+  mongo2:27017   SECONDARY                   atraso de 1 s
+  mongo3:27017   SECONDARY                   atraso de 1 s
+
+rs0 [primary] tienda&gt; <font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec mongo2 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; estado()
+Replica set rs0
+  mongo1:27017   SECONDARY                   atraso de 0 s
+  mongo2:27017   PRIMARY                     
+  mongo3:27017   SECONDARY                   atraso de 0 s
+
+rs0 [primary] tienda&gt; <font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; estado()
+Replica set rs0
+  mongo1:27017   SECONDARY                   atraso de 0 s
+  mongo2:27017   (not reachable/healthy)     SIN CONEXIÓN
+  mongo3:27017   PRIMARY                     
+
+rs0 [primary] tienda&gt; exit
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose start mongo2
+[+] start 1/1
+ <font color="#26A269">✔</font> Container bd_u3_mongo2 <font color="#26A269">Started</font>                                                                                                                 <font color="#12488B">0.3s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; estado()
+Replica set rs0
+  mongo1:27017   SECONDARY                   atraso de 0 s
+  mongo2:27017   SECONDARY                   atraso de 0 s
+  mongo3:27017   PRIMARY                     
+
+rs0 [primary] tienda&gt; docker compose stop mongo1 mongo2 mongo3
+Uncaught:
+<font color="#C01C28"><b>SyntaxError</b></font>: Missing semicolon. (1:6)
+
+<font color="#C01C28"><b>&gt;</b></font><font color="#5E5C64"> 1 |</font> docker compose stop mongo1 mongo2 mongo3
+ <font color="#5E5C64">   |</font>       <font color="#C01C28"><b>^</b></font>
+ <font color="#5E5C64"> 2 |</font>
+
+rs0 [primary] tienda&gt; exit
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose stop mongo1 mongo2 mongo3
+[+] stop 3/3
+ <font color="#26A269">✔</font> Container bd_u3_mongo1 <font color="#26A269">Stopped</font>                                                                                                                <font color="#12488B">10.5s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo3 <font color="#26A269">Stopped</font>                                                                                                                <font color="#12488B">10.5s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo2 <font color="#26A269">Stopped</font>                                                                                                                <font color="#12488B">10.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose up -d postgres
+[+] up 1/1
+ <font color="#26A269">✔</font> Container bd_u3_postgres <font color="#26A269">Started</font>                                                                                                               <font color="#12488B">0.3s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/firma.sql
+FIRMA|55296|base=7694757824668659748|iniciada=2026-10-11 01:52|fecha=2026-10-11 01:52|verificacion=5dc553654e
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ 
+</pre>

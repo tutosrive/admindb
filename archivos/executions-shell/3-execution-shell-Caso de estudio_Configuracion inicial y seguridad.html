@@ -1,0 +1,359 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                        <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                        <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                        <font color="#12488B">1.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS                                  PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    7 seconds ago   Up 6 seconds                            0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   7 seconds ago   Restarting (1) Less than a second ago   
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker logs bda_postgres
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:05:53.793 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:05:53.793 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:05:54.777 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:05:54.777 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:05:55.419 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:05:55.420 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:05:56.448 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:05:56.448 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:05:57.716 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:05:57.716 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:05:59.744 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:05:59.744 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:06:03.396 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:06:03.396 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:06:10.225 GMT [1] LOG:  syntax error in file &quot;/etc/postgresql/custom.conf&quot; line 8, near token &quot;&apos;&quot;
+2026-10-05 05:06:10.225 GMT [1] FATAL:  configuration file &quot;/etc/postgresql/custom.conf&quot; contains errors
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cat custom-postgres.conf
+# Ajustes de memoria y conexiones
+shared_buffers = 128MB
+max_connections = 50
+work_mem = 8MB
+
+# Logging para auditoria basica
+logging_collector = on
+log_directory = &apos;log
+log_filename = &apos;postgresql-%Y-%m-%d_%H%M%S.log&apos;
+log_statement = &apos;mod&apos;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cat docker-compose.yml
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: bda_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: bda_curso
+    ports:
+      - &quot;5432:5432&quot;
+    command: postgres -c config_file=/etc/postgresql/custom.conf
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./custom-postgres.conf:/etc/postgresql/custom.conf
+
+  mongodb:
+    image: mongo:7
+    container_name: bda_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    ports:
+      - &quot;27017:27017&quot;
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  postgres_data:
+  mongo_data:
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 3/3
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.0s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.4s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.7s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">1.1s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+dNAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    5 seconds ago   Up 4 seconds   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   5 seconds ago   Up 4 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker logs bda_postgres
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 05:06:48.646 GMT [1] LOG:  redirecting log output to logging collector process
+2026-10-05 05:06:48.646 GMT [1] HINT:  Future log output will appear in directory &quot;log&quot;.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT version();&quot;
+                                                           version                                                            
+------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u admin -p admin123 --eval &quot;db.version()&quot;
+7.0.43
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;\du&quot;
+                               List of roles
+  Role name   |                         Attributes                         
+--------------+------------------------------------------------------------
+ admin        | Superuser, Create role, Create DB, Replication, Bypass RLS
+ app_readonly | 
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE USER pasante_dev WITH SUPERUSER PASSWORD &apos;temporal123&apos;;&quot;
+CREATE ROLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;\du&quot;
+                               List of roles
+  Role name   |                         Attributes                         
+--------------+------------------------------------------------------------
+ admin        | Superuser, Create role, Create DB, Replication, Bypass RLS
+ app_readonly | 
+ pasante_dev  | Superuser
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;select * from pg_roles&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;select * from pg_roles&quot;
+           rolname           | rolsuper | rolinherit | rolcreaterole | rolcreatedb | rolcanlogin | rolreplication | rolconnlimit | rolpassword | rolvaliduntil | rolbypassrls | rolconfig |  oid  
+-----------------------------+----------+------------+---------------+-------------+-------------+----------------+--------------+-------------+---------------+--------------+-----------+-------
+ pg_database_owner           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6171
+ pg_read_all_data            | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6181
+ pg_write_all_data           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6182
+ pg_monitor                  | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3373
+ pg_read_all_settings        | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3374
+ pg_read_all_stats           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3375
+ pg_stat_scan_tables         | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3377
+ pg_read_server_files        | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4569
+ pg_write_server_files       | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4570
+ pg_execute_server_program   | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4571
+ pg_signal_backend           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4200
+ pg_checkpoint               | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4544
+ pg_use_reserved_connections | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4550
+ pg_create_subscription      | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6304
+ admin                       | t        | t          | t             | t           | t           | t              |           -1 | ********    |               | t            |           |    10
+ app_readonly                | f        | t          | f             | f           | t           | f              |           -1 | ********    |               | f            |           | 16727
+ pasante_dev                 | t        | t          | f             | f           | t           | f              |           -1 | ********    |               | f            |           | 16728
+(17 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM pasante_dev;&quot; &amp;&amp; docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;ALTER ROLE pasante_dev WITH NOSUPERUSER; ALTER ROLE pasante_dev NOLOGIN;&quot;
+REVOKE
+ALTER ROLE
+ALTER ROLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;\du&quot;
+                               List of roles
+  Role name   |                         Attributes                         
+--------------+------------------------------------------------------------
+ admin        | Superuser, Create role, Create DB, Replication, Bypass RLS
+ app_readonly | 
+ pasante_dev  | Cannot login
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;select * from pg_roles&quot;
+           rolname           | rolsuper | rolinherit | rolcreaterole | rolcreatedb | rolcanlogin | rolreplication | rolconnlimit | rolpassword | rolvaliduntil | rolbypassrls | rolconfig |  oid  
+-----------------------------+----------+------------+---------------+-------------+-------------+----------------+--------------+-------------+---------------+--------------+-----------+-------
+ pg_database_owner           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6171
+ pg_read_all_data            | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6181
+ pg_write_all_data           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6182
+ pg_monitor                  | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3373
+ pg_read_all_settings        | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3374
+ pg_read_all_stats           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3375
+ pg_stat_scan_tables         | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  3377
+ pg_read_server_files        | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4569
+ pg_write_server_files       | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4570
+ pg_execute_server_program   | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4571
+ pg_signal_backend           | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4200
+ pg_checkpoint               | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4544
+ pg_use_reserved_connections | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  4550
+ pg_create_subscription      | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           |  6304
+ admin                       | t        | t          | t             | t           | t           | t              |           -1 | ********    |               | t            |           |    10
+ app_readonly                | f        | t          | f             | f           | t           | f              |           -1 | ********    |               | f            |           | 16727
+ pasante_dev                 | f        | t          | f             | f           | f           | f              |           -1 | ********    |               | f            |           | 16728
+(17 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;create table test(name text);&quot;
+CREATE TABLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE USER analista_bi WITH PASSWORD &apos;analista123&apos;;&quot;
+CREATE ROLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;GRANt CONNECT ON DATABASE bda_curso TO analista_bi;&quot;
+GRANT
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;GRANt USAGE ON SCHEMA PUBLIC TO analista_bi;&quot;
+GRANT
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;GRANt SELECT ON ALL TABLES IN SCHEMA PUBLIC TO analista_bi;&quot;
+GRANT
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U analista_bi -d bda_curso -c &quot;INSERT INTO test VALUES (&apos;test1&apos;), (&apos;test2&apos;);&quot;
+ERROR:  permission denied for table test
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U analista_bi -d bda_curso -c &quot;SELECT * FROM test;&quot;
+ name 
+------
+(0 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u pasante_dev -p admin123 --eval &quot;db.version()&quot;
+MongoServerError: Authentication failed.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U pasante_dev -d bda_curso -c &quot;SELECT version();&quot;
+psql: error: connection to server on socket &quot;/var/run/postgresql/.s.PGSQL.5432&quot; failed: FATAL:  role &quot;pasante_dev&quot; is not permitted to log in
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker-compose down
+bash: docker-compose: command not found
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 3/3
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cat docker-compose.yml
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: bda_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - &quot;5432:5432&quot;
+    command: postgres -c config_file=/etc/postgresql/custom.conf
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./custom-postgres.conf:/etc/postgresql/custom.conf
+
+  mongodb:
+    image: mongo:7
+    container_name: bda_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    ports:
+      - &quot;27017:27017&quot;
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  postgres_data:
+  mongo_data:<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cat .env
+# Credentials &amp; Configuration - PostgreSQL
+POSTGRES_USER=admin
+POSTGRES_PASSWORD=admin123
+POSTGRES_DB=bda_curso
+
+# Credentials &amp; Configuration - MongoDB
+MONGO_INITDB_ROOT_USERNAME=admin
+MONGO_INITDB_ROOT_PASSWORD=admin123<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ 
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.6s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">1.0s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    4 seconds ago   Up 3 seconds   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   4 seconds ago   Up 3 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose config
+name: bda-clase
+services:
+  mongodb:
+    restart: unless-stopped
+    container_name: bda_mongo
+    environment:
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_ROOT_USERNAME: admin
+    image: mongo:7
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: mongo_data
+        target: /data/db
+        volume: {}
+    ports:
+      - mode: ingress
+        target: 27017
+        published: &quot;27017&quot;
+        protocol: tcp
+  postgres:
+    restart: unless-stopped
+    container_name: bda_postgres
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/custom.conf
+    environment:
+      POSTGRES_DB: bda_curso
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_USER: admin
+    image: pgvector/pgvector:pg16
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: postgres_data
+        target: /var/lib/postgresql/data
+        volume: {}
+      - type: bind
+        source: /home/santi/bda-clase/custom-postgres.conf
+        target: /etc/postgresql/custom.conf
+        bind: {}
+    ports:
+      - mode: ingress
+        target: 5432
+        published: &quot;5432&quot;
+        protocol: tcp
+networks:
+  default:
+    name: bda-clase_default
+volumes:
+  mongo_data:
+    name: bda-clase_mongo_data
+  postgres_data:
+    name: bda-clase_postgres_data
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT nombre, embedding &lt;-&gt; &apos;[0.3, 0.1, 0.99]&apos; AS distancia FROM productos ORDER BY distancia&quot;
+    nombre     |      distancia      
+---------------+---------------------
+ Smartphone    | 0.16309506853319486
+ Tablet        | 0.24103943909599682
+ PC Escritorio |  1.1615076382468388
+ Laptop Gamer  |  1.2814444882786034
+(4 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U analista_bi -d bda_curso -c &quot;select datname, usename, client_hostname, state, client_port, query from pg_stat_activity&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U analista_bi -d bda_curso -c &quot;select datname, usename, client_hostname, state, client_port, query from pg_stat_activity&quot;
+  datname  |   usename   | client_hostname | state  | client_port |                                           query                                           
+-----------+-------------+-----------------+--------+-------------+-------------------------------------------------------------------------------------------
+           |             |                 |        |             | &lt;insufficient privilege&gt;
+           | admin       |                 |        |             | &lt;insufficient privilege&gt;
+ bda_curso | analista_bi |                 | active |          -1 | select datname, usename, client_hostname, state, client_port, query from pg_stat_activity
+           |             |                 |        |             | &lt;insufficient privilege&gt;
+           |             |                 |        |             | &lt;insufficient privilege&gt;
+           |             |                 |        |             | &lt;insufficient privilege&gt;
+(6 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ echo &quot;Until here are the execution for Caso de estudio_Configuracion inicial y seguridad.pdf ElectroAndina case&quot;
+Until here are the execution for Caso de estudio_Configuracion inicial y seguridad.pdf ElectroAndina case
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ 
+</pre>

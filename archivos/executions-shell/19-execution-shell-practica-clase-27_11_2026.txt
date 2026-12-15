@@ -1,0 +1,1241 @@
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1$ docker compose build postgres
+no configuration file provided: not found
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1$ cd postgres/
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose build postres
+no such service: postres
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose build postgres
+[+] Building 0.8s (8/8) FINISHED                                                
+ => [internal] load local bake definitions                                 0.0s
+ => => reading from stdin 667B                                             0.0s
+ => [internal] load build definition from Dockerfile                       0.0s
+ => => transferring dockerfile: 393B                                       0.0s
+ => [internal] load metadata for docker.io/library/postgres:16             0.0s
+ => [internal] load .dockerignore                                          0.0s
+ => => transferring context: 2B                                            0.0s
+ => [1/2] FROM docker.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1  0.1s
+ => => resolve docker.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1  0.0s
+ => CACHED [2/2] RUN apt-get update  && apt-get install -y --no-install-r  0.0s
+ => exporting to image                                                     0.2s
+ => => exporting layers                                                    0.0s
+ => => exporting manifest sha256:91f6076036edff08886538f2f534ddfd8d10fe48  0.0s
+ => => exporting config sha256:a17abb0ea8d8f8a9ea7e02d32f2a52aa6221119737  0.0s
+ => => exporting attestation manifest sha256:002e3108153d371cd2801c6fc140  0.0s
+ => => exporting manifest list sha256:d9ee0fdf224b1ca7f48113106c8e0ad7fd9  0.0s
+ => => naming to docker.io/modulo_bd_u3/postgres-cron:16                   0.0s
+ => => unpacking to docker.io/modulo_bd_u3/postgres-cron:16                0.0s
+ => resolving provenance for metadata file                                 0.0s
+[+] build 1/1
+ ✔ Image modulo_bd_u3/postgres-cron:16 Built                                1.2s
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose up -d postgres
+[+] up 2/2
+ ✔ Network modulo_bd_u3_default Created                                     0.1s
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec -T postgres psql -U estudiante -d tienda -v codigo=55296 < ../sql/4_firma.sql
+Output format is unaligned.
+PARAMETROS|55296|meses_retencion=25
+FIRMA|55296|d236074ccd22e4a48d1122d6c9b8b172|particiones=0|jobs=0
+Output format is aligned.
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose down
+[+] down 2/2
+ ✔ Container bd_u3_postgres     Removed                                                                                                           0.4s
+ ✔ Network modulo_bd_u3_default Removed                                                                                                           0.2s
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec postgres ls -la /sql
+service "postgres" is not running
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ cd ~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose build postgres
+[+] Building 0.7s (8/8) FINISHED                                                                                                                      
+ => [internal] load local bake definitions                                                                                                       0.0s
+ => => reading from stdin 667B                                                                                                                   0.0s
+ => [internal] load build definition from Dockerfile                                                                                             0.0s
+ => => transferring dockerfile: 393B                                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/postgres:16                                                                                   0.0s
+ => [internal] load .dockerignore                                                                                                                0.0s
+ => => transferring context: 2B                                                                                                                  0.0s
+ => [1/2] FROM docker.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d                             0.1s
+ => => resolve docker.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d                             0.1s
+ => CACHED [2/2] RUN apt-get update  && apt-get install -y --no-install-recommends postgresql-16-cron  && rm -rf /var/lib/apt/lists/*            0.0s
+ => exporting to image                                                                                                                           0.2s
+ => => exporting layers                                                                                                                          0.0s
+ => => exporting manifest sha256:91f6076036edff08886538f2f534ddfd8d10fe485784ae77906ae653d27e7bee                                                0.0s
+ => => exporting config sha256:a17abb0ea8d8f8a9ea7e02d32f2a52aa6221119737b5f310011f6703f78901d6                                                  0.0s
+ => => exporting attestation manifest sha256:ed957936000bb0929fe7fef6e7ad3636cace724735fbdf64be7d8a9c5504db4d                                    0.0s
+ => => exporting manifest list sha256:171e28014601d6149bf27c123170ab2e7bd66617ae18bf176c1b7ac4416e4dd2                                           0.0s
+ => => naming to docker.io/modulo_bd_u3/postgres-cron:16                                                                                         0.0s
+ => => unpacking to docker.io/modulo_bd_u3/postgres-cron:16                                                                                      0.0s
+ => resolving provenance for metadata file                                                                                                       0.0s
+[+] build 1/1
+ ✔ Image modulo_bd_u3/postgres-cron:16 Built                                                                                                      0.9s
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose up -d postgres
+[+] up 2/2
+ ✔ Network modulo_bd_u3_default Created                                                                                                           0.1s
+ ✔ Container bd_u3_postgres     Started                                                                                                           0.7s
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+tienda=# SHOW shared_preload_libraries;
+SHOW cron.database_name;
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+SELECT extversion FROM pg_extension WHERE extname = 'pg_cron';
+SELECT count(*) FROM tienda.pedidos;
+\di tienda.*
+ shared_preload_libraries 
+--------------------------
+ pg_cron
+(1 row)
+
+ cron.database_name 
+--------------------
+ tienda
+(1 row)
+
+NOTICE:  extension "pg_cron" already exists, skipping
+CREATE EXTENSION
+ extversion 
+------------
+ 1.6
+(1 row)
+
+  count  
+---------
+ 2000000
+(1 row)
+
+                                 List of relations
+ Schema |              Name              | Type  |   Owner    |        Table        
+--------+--------------------------------+-------+------------+---------------------
+ tienda | clientes_pkey                  | index | estudiante | clientes
+ tienda | detalle_pedido_pkey            | index | estudiante | detalle_pedido
+ tienda | inventario_pkey                | index | estudiante | inventario
+ tienda | ix_clientes_email_lower        | index | estudiante | clientes
+ tienda | ix_mv_dataset_recompra_cliente | index | estudiante | mv_dataset_recompra
+ tienda | ix_pedidos_cliente_fecha       | index | estudiante | pedidos
+ tienda | ix_pedidos_en_transito         | index | estudiante | pedidos
+ tienda | ix_pedidos_fecha               | index | estudiante | pedidos
+ tienda | pedidos_pkey                   | index | estudiante | pedidos
+ tienda | productos_pkey                 | index | estudiante | productos
+(10 rows)
+
+tienda=# SELECT min(fecha_pedido), max(fecha_pedido), count(*) FROM tienda.pedidos;
+    min     |    max     |  count  
+------------+------------+---------
+ 2023-01-01 | 2025-12-31 | 2000000
+(1 row)
+
+tienda=# 
+SELECT date_trunc('month', fecha_pedido)::date AS mes, count(*)
+ FROM tienda.pedidos GROUP BY 1 ORDER BY 1;
+tienda=# 
+SELECT date_trunc('month', fecha_pedido)::date AS mes, count(*)
+ FROM tienda.pedidos GROUP BY 1 ORDER BY 1;
+    mes     | count 
+------------+-------
+ 2023-01-01 | 23127
+ 2023-02-01 | 28921
+ 2023-03-01 | 35994
+ 2023-04-01 | 38065
+ 2023-05-01 | 42316
+ 2023-06-01 | 42905
+ 2023-07-01 | 45896
+ 2023-08-01 | 47896
+ 2023-09-01 | 47723
+ 2023-10-01 | 50314
+ 2023-11-01 | 50268
+ 2023-12-01 | 52808
+ 2024-01-01 | 54363
+ 2024-02-01 | 51685
+ 2024-03-01 | 56110
+ 2024-04-01 | 55517
+ 2024-05-01 | 57846
+ 2024-06-01 | 57447
+ 2024-07-01 | 59421
+ 2024-08-01 | 60427
+ 2024-09-01 | 59550
+ 2024-10-01 | 62240
+ 2024-11-01 | 61036
+ 2024-12-01 | 63385
+ 2025-01-01 | 64433
+ 2025-02-01 | 58563
+ 2025-03-01 | 65582
+ 2025-04-01 | 64199
+ 2025-05-01 | 66487
+ 2025-06-01 | 64920
+ 2025-07-01 | 67938
+ 2025-08-01 | 68280
+ 2025-09-01 | 66624
+ 2025-10-01 | 69594
+ 2025-11-01 | 67518
+ 2025-12-01 | 70602
+(36 rows)
+
+tienda=# SELECT pg_size_pretty(pg_table_size('tienda.pedidos')) AS datos,
+ pg_size_pretty(pg_indexes_size('tienda.pedidos')) AS indices;
+ datos  | indices 
+--------+---------
+ 132 MB | 100 MB
+(1 row)
+
+tienda=# SELECT attname, correlation
+ FROM pg_stats
+WHERE schemaname = 'tienda' AND tablename = 'pedidos'
+ AND attname IN ('id_pedido', 'fecha_pedido');
+   attname    | correlation 
+--------------+-------------
+ fecha_pedido |           1
+ id_pedido    |           1
+(2 rows)
+
+tienda=# CREATE TABLE tienda.pedidos_p (
+ LIKE tienda.pedidos INCLUDING DEFAULTS,
+ PRIMARY KEY (id_pedido)
+) PARTITION BY RANGE (fecha_pedido);
+ERROR:  unique constraint on partitioned table must include all partitioning columns
+DETAIL:  PRIMARY KEY constraint on table "pedidos_p" lacks column "fecha_pedido" which is part of the partition key.
+tienda=# CREATE TABLE tienda.pedidos_p (
+ LIKE tienda.pedidos INCLUDING DEFAULTS,
+ PRIMARY KEY (id_pedido, fecha_pedido)
+) PARTITION BY RANGE (fecha_pedido);
+CREATE TABLE
+tienda=# \i /sql/4_1_crear_particiones.sql
+psql:/sql/4_1_crear_particiones.sql:32: NOTICE:  Particiones creadas desde 2023-01-01 hasta 2025-12-01
+DO
+ particiones 
+-------------
+          36
+(1 row)
+
+tienda=# \d+ tienda.pedidos_p
+tienda=# \d+ tienda.pedidos_p
+                                            Partitioned table "tienda.pedidos_p"
+    Column    |         Type          | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+--------------+-----------------------+-----------+----------+---------+----------+-------------+--------------+-------------
+ id_pedido    | integer               |           | not null |         | plain    |             |              | 
+ id_cliente   | integer               |           | not null |         | plain    |             |              | 
+ fecha_pedido | date                  |           | not null |         | plain    |             |              | 
+ estado       | character varying(20) |           | not null |         | extended |             |              | 
+ metodo_pago  | character varying(20) |           | not null |         | extended |             |              | 
+ descuento    | numeric(4,3)          |           | not null | 0       | main     |             |              | 
+Partition key: RANGE (fecha_pedido)
+Indexes:
+    "pedidos_p_pkey" PRIMARY KEY, btree (id_pedido, fecha_pedido)
+Partitions: tienda.pedidos_p_2023_01 FOR VALUES FROM ('2023-01-01') TO ('2023-02-01'),
+            tienda.pedidos_p_2023_02 FOR VALUES FROM ('2023-02-01') TO ('2023-03-01'),
+            tienda.pedidos_p_2023_03 FOR VALUES FROM ('2023-03-01') TO ('2023-04-01'),
+            tienda.pedidos_p_2023_04 FOR VALUES FROM ('2023-04-01') TO ('2023-05-01'),
+            tienda.pedidos_p_2023_05 FOR VALUES FROM ('2023-05-01') TO ('2023-06-01'),
+            tienda.pedidos_p_2023_06 FOR VALUES FROM ('2023-06-01') TO ('2023-07-01'),
+            tienda.pedidos_p_2023_07 FOR VALUES FROM ('2023-07-01') TO ('2023-08-01'),
+            tienda.pedidos_p_2023_08 FOR VALUES FROM ('2023-08-01') TO ('2023-09-01'),
+            tienda.pedidos_p_2023_09 FOR VALUES FROM ('2023-09-01') TO ('2023-10-01'),
+            tienda.pedidos_p_2023_10 FOR VALUES FROM ('2023-10-01') TO ('2023-11-01'),
+            tienda.pedidos_p_2023_11 FOR VALUES FROM ('2023-11-01') TO ('2023-12-01'),
+            tienda.pedidos_p_2023_12 FOR VALUES FROM ('2023-12-01') TO ('2024-01-01'),
+            tienda.pedidos_p_2024_01 FOR VALUES FROM ('2024-01-01') TO ('2024-02-01'),
+            tienda.pedidos_p_2024_02 FOR VALUES FROM ('2024-02-01') TO ('2024-03-01'),
+            tienda.pedidos_p_2024_03 FOR VALUES FROM ('2024-03-01') TO ('2024-04-01'),
+            tienda.pedidos_p_2024_04 FOR VALUES FROM ('2024-04-01') TO ('2024-05-01'),
+            tienda.pedidos_p_2024_05 FOR VALUES FROM ('2024-05-01') TO ('2024-06-01'),
+            tienda.pedidos_p_2024_06 FOR VALUES FROM ('2024-06-01') TO ('2024-07-01'),
+            tienda.pedidos_p_2024_07 FOR VALUES FROM ('2024-07-01') TO ('2024-08-01'),
+            tienda.pedidos_p_2024_08 FOR VALUES FROM ('2024-08-01') TO ('2024-09-01'),
+            tienda.pedidos_p_2024_09 FOR VALUES FROM ('2024-09-01') TO ('2024-10-01'),
+            tienda.pedidos_p_2024_10 FOR VALUES FROM ('2024-10-01') TO ('2024-11-01'),
+            tienda.pedidos_p_2024_11 FOR VALUES FROM ('2024-11-01') TO ('2024-12-01'),
+            tienda.pedidos_p_2024_12 FOR VALUES FROM ('2024-12-01') TO ('2025-01-01'),
+            tienda.pedidos_p_2025_01 FOR VALUES FROM ('2025-01-01') TO ('2025-02-01'),
+            tienda.pedidos_p_2025_02 FOR VALUES FROM ('2025-02-01') TO ('2025-03-01'),
+            tienda.pedidos_p_2025_03 FOR VALUES FROM ('2025-03-01') TO ('2025-04-01'),
+            tienda.pedidos_p_2025_04 FOR VALUES FROM ('2025-04-01') TO ('2025-05-01'),
+            tienda.pedidos_p_2025_05 FOR VALUES FROM ('2025-05-01') TO ('2025-06-01'),
+            tienda.pedidos_p_2025_06 FOR VALUES FROM ('2025-06-01') TO ('2025-07-01'),
+            tienda.pedidos_p_2025_07 FOR VALUES FROM ('2025-07-01') TO ('2025-08-01'),
+            tienda.pedidos_p_2025_08 FOR VALUES FROM ('2025-08-01') TO ('2025-09-01'),
+            tienda.pedidos_p_2025_09 FOR VALUES FROM ('2025-09-01') TO ('2025-10-01'),
+            tienda.pedidos_p_2025_10 FOR VALUES FROM ('2025-10-01') TO ('2025-11-01'),
+            tienda.pedidos_p_2025_11 FOR VALUES FROM ('2025-11-01') TO ('2025-12-01'),
+            tienda.pedidos_p_2025_12 FOR VALUES FROM ('2025-12-01') TO ('2026-01-01')
+
+tienda=# \timing on
+INSERT INTO tienda.pedidos_p SELECT * FROM tienda.pedidos;
+ANALYZE tienda.pedidos_p;
+\timing off
+SELECT tableoid::regclass AS particion, count(*)
+ FROM tienda.pedidos_p GROUP BY 1 ORDER BY 1;
+SELECT (SELECT count(*) FROM tienda.pedidos) AS original,
+ (SELECT count(*) FROM tienda.pedidos_p) AS particionada;
+Timing is on.
+\timing: extra argument "INSERT" ignored
+\timing: extra argument "INTO" ignored
+\timing: extra argument "tienda.pedidos_p" ignored
+\timing: extra argument "SELECT" ignored
+\timing: extra argument "*" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos;" ignored
+\timing: extra argument "ANALYZE" ignored
+\timing: extra argument "tienda.pedidos_p;" ignored
+Timing is off.
+\timing: extra argument "SELECT" ignored
+\timing: extra argument "tableoid::regclass" ignored
+\timing: extra argument "AS" ignored
+\timing: extra argument "particion," ignored
+\timing: extra argument "count(*)" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos_p" ignored
+\timing: extra argument "GROUP" ignored
+\timing: extra argument "BY" ignored
+\timing: extra argument "1" ignored
+\timing: extra argument "ORDER" ignored
+\timing: extra argument "BY" ignored
+\timing: extra argument "1;" ignored
+\timing: extra argument "SELECT" ignored
+\timing: extra argument "(SELECT" ignored
+\timing: extra argument "count(*)" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos)" ignored
+\timing: extra argument "AS" ignored
+\timing: extra argument "original," ignored
+\timing: extra argument "(SELECT" ignored
+\timing: extra argument "count(*)" ignored
+\timing: extra argument "FROM" ignored
+\timing: extra argument "tienda.pedidos_p)" ignored
+\timing: extra argument "AS" ignored
+\timing: extra argument "particionada;" ignored
+tienda=# \timing on
+Timing is on.
+tienda=# INSERT INTO tienda.pedidos_p SELECT * FROM tienda.pedidos;
+INSERT 0 2000000
+Time: 8973.953 ms (00:08.974)
+tienda=# ANALYZE tienda.pedidos_p;
+ANALYZE
+Time: 4410.709 ms (00:04.411)
+tienda=# \timing off
+Timing is off.
+tienda=# SELECT tableoid::regclass AS particion, count(*)
+ FROM tienda.pedidos_p GROUP BY 1 ORDER BY 1;
+        particion         | count 
+--------------------------+-------
+ tienda.pedidos_p_2023_01 | 23127
+ tienda.pedidos_p_2023_02 | 28921
+ tienda.pedidos_p_2023_03 | 35994
+ tienda.pedidos_p_2023_04 | 38065
+ tienda.pedidos_p_2023_05 | 42316
+ tienda.pedidos_p_2023_06 | 42905
+ tienda.pedidos_p_2023_07 | 45896
+ tienda.pedidos_p_2023_08 | 47896
+ tienda.pedidos_p_2023_09 | 47723
+ tienda.pedidos_p_2023_10 | 50314
+ tienda.pedidos_p_2023_11 | 50268
+ tienda.pedidos_p_2023_12 | 52808
+ tienda.pedidos_p_2024_01 | 54363
+ tienda.pedidos_p_2024_02 | 51685
+ tienda.pedidos_p_2024_03 | 56110
+ tienda.pedidos_p_2024_04 | 55517
+ tienda.pedidos_p_2024_05 | 57846
+ tienda.pedidos_p_2024_06 | 57447
+ tienda.pedidos_p_2024_07 | 59421
+ tienda.pedidos_p_2024_08 | 60427
+ tienda.pedidos_p_2024_09 | 59550
+ tienda.pedidos_p_2024_10 | 62240
+ tienda.pedidos_p_2024_11 | 61036
+ tienda.pedidos_p_2024_12 | 63385
+ tienda.pedidos_p_2025_01 | 64433
+ tienda.pedidos_p_2025_02 | 58563
+ tienda.pedidos_p_2025_03 | 65582
+ tienda.pedidos_p_2025_04 | 64199
+ tienda.pedidos_p_2025_05 | 66487
+ tienda.pedidos_p_2025_06 | 64920
+ tienda.pedidos_p_2025_07 | 67938
+ tienda.pedidos_p_2025_08 | 68280
+ tienda.pedidos_p_2025_09 | 66624
+ tienda.pedidos_p_2025_10 | 69594
+ tienda.pedidos_p_2025_11 | 67518
+ tienda.pedidos_p_2025_12 | 70602
+(36 rows)
+
+tienda=# SELECT (SELECT count(*) FROM tienda.pedidos) AS original,
+ (SELECT count(*) FROM tienda.pedidos_p) AS particionada;
+ original | particionada 
+----------+--------------
+  2000000 |      2000000
+(1 row)
+
+tienda=# CREATE INDEX ix_pedidos_p_cliente_fecha ON tienda.pedidos_p (id_cliente, fecha_pedido);
+CREATE INDEX
+tienda=# \d tienda.pedidos_p_2025_11
+                   Table "tienda.pedidos_p_2025_11"
+    Column    |         Type          | Collation | Nullable | Default 
+--------------+-----------------------+-----------+----------+---------
+ id_pedido    | integer               |           | not null | 
+ id_cliente   | integer               |           | not null | 
+ fecha_pedido | date                  |           | not null | 
+ estado       | character varying(20) |           | not null | 
+ metodo_pago  | character varying(20) |           | not null | 
+ descuento    | numeric(4,3)          |           | not null | 0
+Partition of: tienda.pedidos_p FOR VALUES FROM ('2025-11-01') TO ('2025-12-01')
+Indexes:
+    "pedidos_p_2025_11_pkey" PRIMARY KEY, btree (id_pedido, fecha_pedido)
+    "pedidos_p_2025_11_id_cliente_fecha_pedido_idx" btree (id_cliente, fecha_pedido)
+
+tienda=# SELECT count(*) FROM pg_indexes
+WHERE schemaname = 'tienda' AND tablename LIKE 'pedidos_p\_%';
+ count 
+-------
+    72
+(1 row)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT estado, count(*) FROM tienda.pedidos
+WHERE fecha_pedido >= DATE '2025-11-01' AND fecha_pedido < DATE '2025-12-01'
+GROUP BY estado;
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=2335.35..2335.39 rows=4 width=17) (actual time=3076.315..3076.320 rows=3 loops=1)
+   Group Key: estado
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=8 read=632
+   ->  Index Scan using ix_pedidos_fecha on pedidos  (cost=0.43..2020.37 rows=62997 width=9) (actual time=2048.902..3042.429 rows=67518 loops=1)
+         Index Cond: ((fecha_pedido >= '2025-11-01'::date) AND (fecha_pedido < '2025-12-01'::date))
+         Buffers: shared hit=8 read=632
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.341 ms
+ Execution Time: 3076.414 ms
+(11 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT estado, count(*) FROM tienda.pedidos_p
+WHERE fecha_pedido >= DATE '2025-11-01' AND fecha_pedido < DATE '2025-12-01'
+GROUP BY estado;
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=1921.36..1921.40 rows=4 width=17) (actual time=32.411..32.414 rows=3 loops=1)
+   Group Key: pedidos_p.estado
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=571
+   ->  Seq Scan on pedidos_p_2025_11 pedidos_p  (cost=0.00..1583.77 rows=67518 width=9) (actual time=0.020..15.275 rows=67518 loops=1)
+         Filter: ((fecha_pedido >= '2025-11-01'::date) AND (fecha_pedido < '2025-12-01'::date))
+         Buffers: shared hit=571
+ Planning:
+   Buffers: shared hit=52 read=5
+ Planning Time: 5.217 ms
+ Execution Time: 32.466 ms
+(11 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT count(*) FROM tienda.pedidos
+WHERE date_trunc('month', fecha_pedido) = DATE '2025-11-01';
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=51960.80..51960.81 rows=1 width=8) (actual time=864.840..864.842 rows=1 loops=1)
+   Buffers: shared hit=571 read=16342
+   ->  Seq Scan on pedidos  (cost=0.00..51935.79 rows=10007 width=0) (actual time=800.499..858.564 rows=67518 loops=1)
+         Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+         Rows Removed by Filter: 1932482
+         Buffers: shared hit=571 read=16342
+ Planning:
+   Buffers: shared hit=3 read=2
+ Planning Time: 0.535 ms
+ Execution Time: 864.900 ms
+(10 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT count(*) FROM tienda.pedidos_p
+WHERE date_trunc('month', fecha_pedido) = DATE '2025-11-01';
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT count(*) FROM tienda.pedidos_p
+WHERE date_trunc('month', fecha_pedido) = DATE '2025-11-01';
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT count(*) FROM tienda.pedidos_p
+WHERE date_trunc('month', fecha_pedido) = DATE '2025-11-01';
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM tienda.pedidos
+WHERE id_cliente = 48211;
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on pedidos  (cost=4.53..55.61 rows=13 width=35) (actual time=6.594..6.760 rows=11 loops=1)
+   Recheck Cond: (id_cliente = 48211)
+   Heap Blocks: exact=11
+   Buffers: shared read=14
+   ->  Bitmap Index Scan on ix_pedidos_cliente_fecha  (cost=0.00..4.53 rows=13 width=0) (actual time=6.514..6.515 rows=11 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared read=3
+ Planning Time: 0.236 ms
+ Execution Time: 6.814 ms
+(9 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM tienda.pedidos_p
+WHERE id_cliente = 48211;
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM tienda.pedidos_p
+WHERE id_cliente = 48211;
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM tienda.pedidos_p
+WHERE id_cliente = 48211;
+                                                                                     QUERY PLAN                                                                                      
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Append  (cost=0.29..299.27 rows=36 width=35) (actual time=0.288..1.001 rows=11 loops=1)
+   Buffers: shared hit=83
+   ->  Index Scan using pedidos_p_2023_01_id_cliente_fecha_pedido_idx on pedidos_p_2023_01 pedidos_p_1  (cost=0.29..8.30 rows=1 width=35) (actual time=0.286..0.291 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2023_02_id_cliente_fecha_pedido_idx on pedidos_p_2023_02 pedidos_p_2  (cost=0.29..8.30 rows=1 width=35) (actual time=0.034..0.034 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_03_id_cliente_fecha_pedido_idx on pedidos_p_2023_03 pedidos_p_3  (cost=0.29..8.31 rows=1 width=35) (actual time=0.024..0.024 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_04_id_cliente_fecha_pedido_idx on pedidos_p_2023_04 pedidos_p_4  (cost=0.29..8.31 rows=1 width=35) (actual time=0.030..0.030 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2023_05_id_cliente_fecha_pedido_idx on pedidos_p_2023_05 pedidos_p_5  (cost=0.29..8.31 rows=1 width=35) (actual time=0.031..0.031 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_06_id_cliente_fecha_pedido_idx on pedidos_p_2023_06 pedidos_p_6  (cost=0.29..8.31 rows=1 width=35) (actual time=0.015..0.015 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_07_id_cliente_fecha_pedido_idx on pedidos_p_2023_07 pedidos_p_7  (cost=0.29..8.31 rows=1 width=35) (actual time=0.032..0.033 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_08_id_cliente_fecha_pedido_idx on pedidos_p_2023_08 pedidos_p_8  (cost=0.29..8.31 rows=1 width=35) (actual time=0.023..0.023 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2023_09_id_cliente_fecha_pedido_idx on pedidos_p_2023_09 pedidos_p_9  (cost=0.29..8.31 rows=1 width=35) (actual time=0.016..0.016 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_10_id_cliente_fecha_pedido_idx on pedidos_p_2023_10 pedidos_p_10  (cost=0.29..8.31 rows=1 width=35) (actual time=0.018..0.018 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_11_id_cliente_fecha_pedido_idx on pedidos_p_2023_11 pedidos_p_11  (cost=0.29..8.31 rows=1 width=35) (actual time=0.019..0.019 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2023_12_id_cliente_fecha_pedido_idx on pedidos_p_2023_12 pedidos_p_12  (cost=0.29..8.31 rows=1 width=35) (actual time=0.017..0.017 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_01_id_cliente_fecha_pedido_idx on pedidos_p_2024_01 pedidos_p_13  (cost=0.29..8.31 rows=1 width=35) (actual time=0.019..0.020 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_02_id_cliente_fecha_pedido_idx on pedidos_p_2024_02 pedidos_p_14  (cost=0.29..8.31 rows=1 width=35) (actual time=0.014..0.014 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_03_id_cliente_fecha_pedido_idx on pedidos_p_2024_03 pedidos_p_15  (cost=0.29..8.31 rows=1 width=35) (actual time=0.017..0.017 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_04_id_cliente_fecha_pedido_idx on pedidos_p_2024_04 pedidos_p_16  (cost=0.29..8.31 rows=1 width=35) (actual time=0.020..0.020 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_05_id_cliente_fecha_pedido_idx on pedidos_p_2024_05 pedidos_p_17  (cost=0.29..8.31 rows=1 width=35) (actual time=0.016..0.017 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_06_id_cliente_fecha_pedido_idx on pedidos_p_2024_06 pedidos_p_18  (cost=0.29..8.31 rows=1 width=35) (actual time=0.022..0.022 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2024_07_id_cliente_fecha_pedido_idx on pedidos_p_2024_07 pedidos_p_19  (cost=0.29..8.31 rows=1 width=35) (actual time=0.020..0.020 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_08_id_cliente_fecha_pedido_idx on pedidos_p_2024_08 pedidos_p_20  (cost=0.29..8.31 rows=1 width=35) (actual time=0.016..0.016 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_09_id_cliente_fecha_pedido_idx on pedidos_p_2024_09 pedidos_p_21  (cost=0.29..8.31 rows=1 width=35) (actual time=0.022..0.022 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2024_10_id_cliente_fecha_pedido_idx on pedidos_p_2024_10 pedidos_p_22  (cost=0.29..8.31 rows=1 width=35) (actual time=0.017..0.018 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_11_id_cliente_fecha_pedido_idx on pedidos_p_2024_11 pedidos_p_23  (cost=0.29..8.31 rows=1 width=35) (actual time=0.013..0.014 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2024_12_id_cliente_fecha_pedido_idx on pedidos_p_2024_12 pedidos_p_24  (cost=0.29..8.31 rows=1 width=35) (actual time=0.016..0.016 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2025_01_id_cliente_fecha_pedido_idx on pedidos_p_2025_01 pedidos_p_25  (cost=0.29..8.31 rows=1 width=35) (actual time=0.024..0.024 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2025_02_id_cliente_fecha_pedido_idx on pedidos_p_2025_02 pedidos_p_26  (cost=0.29..8.31 rows=1 width=35) (actual time=0.017..0.017 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2025_03_id_cliente_fecha_pedido_idx on pedidos_p_2025_03 pedidos_p_27  (cost=0.29..8.31 rows=1 width=35) (actual time=0.022..0.023 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2025_04_id_cliente_fecha_pedido_idx on pedidos_p_2025_04 pedidos_p_28  (cost=0.29..8.31 rows=1 width=35) (actual time=0.019..0.019 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2025_05_id_cliente_fecha_pedido_idx on pedidos_p_2025_05 pedidos_p_29  (cost=0.29..8.31 rows=1 width=35) (actual time=0.022..0.022 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2025_06_id_cliente_fecha_pedido_idx on pedidos_p_2025_06 pedidos_p_30  (cost=0.29..8.31 rows=1 width=35) (actual time=0.016..0.016 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2025_07_id_cliente_fecha_pedido_idx on pedidos_p_2025_07 pedidos_p_31  (cost=0.29..8.31 rows=1 width=35) (actual time=0.016..0.016 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2025_08_id_cliente_fecha_pedido_idx on pedidos_p_2025_08 pedidos_p_32  (cost=0.29..8.31 rows=1 width=35) (actual time=0.017..0.021 rows=2 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=4
+   ->  Index Scan using pedidos_p_2025_09_id_cliente_fecha_pedido_idx on pedidos_p_2025_09 pedidos_p_33  (cost=0.29..8.31 rows=1 width=35) (actual time=0.034..0.034 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2025_10_id_cliente_fecha_pedido_idx on pedidos_p_2025_10 pedidos_p_34  (cost=0.29..8.31 rows=1 width=35) (actual time=0.006..0.006 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+   ->  Index Scan using pedidos_p_2025_11_id_cliente_fecha_pedido_idx on pedidos_p_2025_11 pedidos_p_35  (cost=0.29..8.31 rows=1 width=35) (actual time=0.009..0.009 rows=1 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=3
+   ->  Index Scan using pedidos_p_2025_12_id_cliente_fecha_pedido_idx on pedidos_p_2025_12 pedidos_p_36  (cost=0.29..8.31 rows=1 width=36) (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (id_cliente = 48211)
+         Buffers: shared hit=2
+ Planning Time: 1.422 ms
+ Execution Time: 1.272 ms
+(112 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM tienda.pedidos
+WHERE id_pedido = 1234567;
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Index Scan using pedidos_pkey on pedidos  (cost=0.43..8.45 rows=1 width=35) (actual time=4.040..4.045 rows=1 loops=1)
+   Index Cond: (id_pedido = 1234567)
+   Buffers: shared read=4
+ Planning Time: 0.137 ms
+ Execution Time: 4.081 ms
+(5 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM tienda.pedidos_p
+WHERE id_pedido = 1234567;
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Append  (cost=0.29..299.27 rows=36 width=35) (actual time=0.976..1.346 rows=1 loops=1)
+   Buffers: shared hit=1 read=72
+   ->  Index Scan using pedidos_p_2023_01_pkey on pedidos_p_2023_01 pedidos_p_1  (cost=0.29..8.30 rows=1 width=35) (actual time=0.235..0.235 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_02_pkey on pedidos_p_2023_02 pedidos_p_2  (cost=0.29..8.30 rows=1 width=35) (actual time=0.033..0.034 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_03_pkey on pedidos_p_2023_03 pedidos_p_3  (cost=0.29..8.31 rows=1 width=35) (actual time=0.028..0.028 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_04_pkey on pedidos_p_2023_04 pedidos_p_4  (cost=0.29..8.31 rows=1 width=35) (actual time=0.027..0.028 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_05_pkey on pedidos_p_2023_05 pedidos_p_5  (cost=0.29..8.31 rows=1 width=35) (actual time=0.026..0.027 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_06_pkey on pedidos_p_2023_06 pedidos_p_6  (cost=0.29..8.31 rows=1 width=35) (actual time=0.026..0.027 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_07_pkey on pedidos_p_2023_07 pedidos_p_7  (cost=0.29..8.31 rows=1 width=35) (actual time=0.025..0.025 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_08_pkey on pedidos_p_2023_08 pedidos_p_8  (cost=0.29..8.31 rows=1 width=35) (actual time=0.025..0.025 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_09_pkey on pedidos_p_2023_09 pedidos_p_9  (cost=0.29..8.31 rows=1 width=35) (actual time=0.025..0.026 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_10_pkey on pedidos_p_2023_10 pedidos_p_10  (cost=0.29..8.31 rows=1 width=35) (actual time=0.025..0.026 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_11_pkey on pedidos_p_2023_11 pedidos_p_11  (cost=0.29..8.31 rows=1 width=35) (actual time=0.026..0.027 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2023_12_pkey on pedidos_p_2023_12 pedidos_p_12  (cost=0.29..8.31 rows=1 width=35) (actual time=0.026..0.026 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_01_pkey on pedidos_p_2024_01 pedidos_p_13  (cost=0.29..8.31 rows=1 width=35) (actual time=0.027..0.027 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_02_pkey on pedidos_p_2024_02 pedidos_p_14  (cost=0.29..8.31 rows=1 width=35) (actual time=0.025..0.026 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_03_pkey on pedidos_p_2024_03 pedidos_p_15  (cost=0.29..8.31 rows=1 width=35) (actual time=0.024..0.025 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_04_pkey on pedidos_p_2024_04 pedidos_p_16  (cost=0.29..8.31 rows=1 width=35) (actual time=0.056..0.056 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_05_pkey on pedidos_p_2024_05 pedidos_p_17  (cost=0.29..8.31 rows=1 width=35) (actual time=0.036..0.036 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_06_pkey on pedidos_p_2024_06 pedidos_p_18  (cost=0.29..8.31 rows=1 width=35) (actual time=0.030..0.030 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_07_pkey on pedidos_p_2024_07 pedidos_p_19  (cost=0.29..8.31 rows=1 width=35) (actual time=0.031..0.031 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_08_pkey on pedidos_p_2024_08 pedidos_p_20  (cost=0.29..8.31 rows=1 width=35) (actual time=0.031..0.031 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_09_pkey on pedidos_p_2024_09 pedidos_p_21  (cost=0.29..8.31 rows=1 width=35) (actual time=0.030..0.030 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_10_pkey on pedidos_p_2024_10 pedidos_p_22  (cost=0.29..8.31 rows=1 width=35) (actual time=0.029..0.029 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_11_pkey on pedidos_p_2024_11 pedidos_p_23  (cost=0.29..8.31 rows=1 width=35) (actual time=0.029..0.029 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2024_12_pkey on pedidos_p_2024_12 pedidos_p_24  (cost=0.29..8.31 rows=1 width=35) (actual time=0.029..0.030 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_01_pkey on pedidos_p_2025_01 pedidos_p_25  (cost=0.29..8.31 rows=1 width=35) (actual time=0.053..0.055 rows=1 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared hit=1 read=2
+   ->  Index Scan using pedidos_p_2025_02_pkey on pedidos_p_2025_02 pedidos_p_26  (cost=0.29..8.31 rows=1 width=35) (actual time=0.033..0.034 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_03_pkey on pedidos_p_2025_03 pedidos_p_27  (cost=0.29..8.31 rows=1 width=35) (actual time=0.031..0.031 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_04_pkey on pedidos_p_2025_04 pedidos_p_28  (cost=0.29..8.31 rows=1 width=35) (actual time=0.031..0.031 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_05_pkey on pedidos_p_2025_05 pedidos_p_29  (cost=0.29..8.31 rows=1 width=35) (actual time=0.031..0.031 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_06_pkey on pedidos_p_2025_06 pedidos_p_30  (cost=0.29..8.31 rows=1 width=35) (actual time=0.028..0.028 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_07_pkey on pedidos_p_2025_07 pedidos_p_31  (cost=0.29..8.31 rows=1 width=35) (actual time=0.031..0.031 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_08_pkey on pedidos_p_2025_08 pedidos_p_32  (cost=0.29..8.31 rows=1 width=35) (actual time=0.030..0.030 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_09_pkey on pedidos_p_2025_09 pedidos_p_33  (cost=0.29..8.31 rows=1 width=35) (actual time=0.032..0.033 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_10_pkey on pedidos_p_2025_10 pedidos_p_34  (cost=0.29..8.31 rows=1 width=35) (actual time=0.030..0.030 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_11_pkey on pedidos_p_2025_11 pedidos_p_35  (cost=0.29..8.31 rows=1 width=35) (actual time=0.030..0.030 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+   ->  Index Scan using pedidos_p_2025_12_pkey on pedidos_p_2025_12 pedidos_p_36  (cost=0.29..8.31 rows=1 width=36) (actual time=0.029..0.029 rows=0 loops=1)
+         Index Cond: (id_pedido = 1234567)
+         Buffers: shared read=2
+ Planning Time: 2.118 ms
+ Execution Time: 1.818 ms
+(112 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT count(*) FROM tienda.pedidos
+WHERE fecha_pedido >= current_date - 90;
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=4.45..4.46 rows=1 width=8) (actual time=0.020..0.021 rows=1 loops=1)
+   Buffers: shared hit=3
+   ->  Index Only Scan using ix_pedidos_fecha on pedidos  (cost=0.43..4.45 rows=1 width=0) (actual time=0.015..0.015 rows=0 loops=1)
+         Index Cond: (fecha_pedido >= (CURRENT_DATE - 90))
+         Heap Fetches: 0
+         Buffers: shared hit=3
+ Planning:
+   Buffers: shared read=5
+ Planning Time: 0.449 ms
+ Execution Time: 0.064 ms
+(10 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT count(*) FROM tienda.pedidos_p
+WHERE fecha_pedido >= current_date - 90;
+                                          QUERY PLAN                                           
+-----------------------------------------------------------------------------------------------
+ Aggregate  (cost=37211.26..37211.28 rows=1 width=8) (actual time=0.007..0.008 rows=1 loops=1)
+   ->  Append  (cost=0.29..37211.18 rows=36 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+         Subplans Removed: 36
+ Planning Time: 1.823 ms
+ Execution Time: 0.133 ms
+(5 rows)
+
+tienda=# CREATE TABLE tienda.detalle_p (LIKE tienda.detalle_pedido);
+ALTER TABLE tienda.detalle_p
+ ADD FOREIGN KEY (id_pedido) REFERENCES tienda.pedidos_p (id_pedido);
+DROP TABLE tienda.detalle_p;
+CREATE TABLE
+ERROR:  there is no unique constraint matching given keys for referenced table "pedidos_p"
+DROP TABLE
+tienda=# -- Llaves foráneas que apuntan a pedidos
+SELECT conname, conrelid::regclass AS tabla
+ FROM pg_constraint WHERE confrelid = 'tienda.pedidos'::regclass;
+
+-- Vistas que leen de pedidos
+SELECT DISTINCT v.relname AS vista, v.relkind AS tipo
+ FROM pg_depend d
+ JOIN pg_rewrite r ON r.oid = d.objid
+ JOIN pg_class v ON v.oid = r.ev_class
+WHERE d.refobjid = 'tienda.pedidos'::regclass
+ AND v.oid <> 'tienda.pedidos'::regclass;
+            conname            |         tabla         
+-------------------------------+-----------------------
+ detalle_pedido_id_pedido_fkey | tienda.detalle_pedido
+(1 row)
+
+        vista        | tipo 
+---------------------+------
+ mv_dataset_recompra | m
+(1 row)
+
+tienda=# SELECT estado, count(*) FROM tienda.pedidos GROUP BY estado ORDER BY 2 DESC;
+   estado    |  count  
+-------------+---------
+ entregado   | 1781124
+ cancelado   |  119048
+ devuelto    |   79239
+ en_transito |   20589
+(4 rows)
+
+tienda=# CREATE TABLE tienda.pedidos_por_estado (LIKE tienda.pedidos) PARTITION BY LIST (estado);
+CREATE TABLE tienda.pedidos_estado_entregado PARTITION OF tienda.pedidos_por_estado
+ FOR VALUES IN ('entregado');
+CREATE TABLE tienda.pedidos_estado_activo PARTITION OF tienda.pedidos_por_estado
+ FOR VALUES IN ('en_transito', 'pagado', 'pendiente');
+CREATE TABLE tienda.pedidos_estado_otros PARTITION OF tienda.pedidos_por_estado DEFAULT;
+
+CREATE TABLE tienda.pedidos_por_cliente (LIKE tienda.pedidos) PARTITION BY HASH (id_cliente);
+CREATE TABLE tienda.pedidos_cliente_h0 PARTITION OF tienda.pedidos_por_cliente FOR VALUES WITH (MODULUS 4, REMAINDER 0);
+CREATE TABLE tienda.pedidos_cliente_h1 PARTITION OF tienda.pedidos_por_cliente FOR VALUES WITH (MODULUS 4, REMAINDER 1);
+CREATE TABLE tienda.pedidos_cliente_h2 PARTITION OF tienda.pedidos_por_cliente FOR VALUES WITH (MODULUS 4, REMAINDER 2);
+CREATE TABLE tienda.pedidos_cliente_h3 PARTITION OF tienda.pedidos_por_cliente FOR VALUES WITH (MODULUS 4, REMAINDER 3);
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+tienda=# INSERT INTO tienda.pedidos_por_estado SELECT * FROM tienda.pedidos
+WHERE fecha_pedido >= DATE '2025-01-01' AND fecha_pedido < DATE '2026-01-01';
+INSERT 0 794740
+tienda=# INSERT INTO tienda.pedidos_por_cliente SELECT * FROM tienda.pedidos
+WHERE fecha_pedido >= DATE '2025-01-01' AND fecha_pedido < DATE '2026-01-01';
+INSERT 0 794740
+tienda=# ANALYZE tienda.pedidos_por_estado, tienda.pedidos_por_cliente;
+ANALYZE
+tienda=# SELECT tableoid::regclass, count(*) FROM tienda.pedidos_por_estado GROUP BY 1 ORDER BY 1;
+            tableoid             | count  
+---------------------------------+--------
+ tienda.pedidos_estado_entregado | 696642
+ tienda.pedidos_estado_activo    |  20589
+ tienda.pedidos_estado_otros     |  77509
+(3 rows)
+
+tienda=# SELECT tableoid::regclass, count(*) FROM tienda.pedidos_por_cliente GROUP BY 1 ORDER BY 1;
+         tableoid          | count  
+---------------------------+--------
+ tienda.pedidos_cliente_h0 | 198450
+ tienda.pedidos_cliente_h1 | 199848
+ tienda.pedidos_cliente_h2 | 198413
+ tienda.pedidos_cliente_h3 | 198029
+(4 rows)
+
+tienda=# EXPLAIN SELECT count(*) FROM tienda.pedidos_por_estado WHERE estado = 'en_transito';
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Aggregate  (cost=490.84..490.85 rows=1 width=8)
+   ->  Seq Scan on pedidos_estado_activo pedidos_por_estado  (cost=0.00..439.36 rows=20589 width=0)
+         Filter: ((estado)::text = 'en_transito'::text)
+(3 rows)
+
+tienda=# EXPLAIN SELECT * FROM tienda.pedidos_por_cliente WHERE id_cliente = 48211;
+                                        QUERY PLAN                                        
+------------------------------------------------------------------------------------------
+ Seq Scan on pedidos_cliente_h2 pedidos_por_cliente  (cost=0.00..4158.16 rows=5 width=36)
+   Filter: (id_cliente = 48211)
+(2 rows)
+
+tienda=# EXPLAIN SELECT * FROM tienda.pedidos_por_cliente WHERE id_cliente BETWEEN 100 AND 200;
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Append  (cost=0.00..18659.01 rows=2983 width=36)
+   ->  Seq Scan on pedidos_cliente_h0 pedidos_por_cliente_1  (cost=0.00..4655.75 rows=842 width=36)
+         Filter: ((id_cliente >= 100) AND (id_cliente <= 200))
+   ->  Seq Scan on pedidos_cliente_h1 pedidos_por_cliente_2  (cost=0.00..4688.72 rows=681 width=36)
+         Filter: ((id_cliente >= 100) AND (id_cliente <= 200))
+   ->  Seq Scan on pedidos_cliente_h2 pedidos_por_cliente_3  (cost=0.00..4654.19 rows=894 width=36)
+         Filter: ((id_cliente >= 100) AND (id_cliente <= 200))
+   ->  Seq Scan on pedidos_cliente_h3 pedidos_por_cliente_4  (cost=0.00..4645.43 rows=566 width=36)
+         Filter: ((id_cliente >= 100) AND (id_cliente <= 200))
+(9 rows)
+
+tienda=# DROP TABLE tienda.pedidos_por_estado, tienda.pedidos_por_cliente;
+DROP TABLE
+tienda=# echo "practica 4.2 ,todo lo anterior fue practica 4.1"
+tienda-# INSERT INTO tienda.pedidos_p (id_pedido, id_cliente, fecha_pedido, estado, metodo_pago, descuento)
+VALUES (9000001, 3, current_date + 300, 'pagado', 'pse', 0);
+ERROR:  syntax error at or near "echo"
+LINE 1: echo "practica 4.2 ,todo lo anterior fue practica 4.1"
+        ^
+tienda=# INSERT INTO tienda.pedidos_p (id_pedido, id_cliente, fecha_pedido, estado, metodo_pago, descuento)
+VALUES (9000001, 3, current_date + 300, 'pagado', 'pse', 0);
+ERROR:  no partition of relation "pedidos_p" found for row
+DETAIL:  Partition key of the failing row contains (fecha_pedido) = (2027-09-24).
+tienda=# \i /sql/4_2_funcion_particion.sql
+CREATE FUNCTION
+CREATE FUNCTION
+tienda=# SELECT tienda.crear_particion_mes(current_date);
+    crear_particion_mes    
+---------------------------
+ creada: pedidos_p_2026_11
+(1 row)
+
+tienda=# SELECT tienda.crear_particion_mes(current_date);
+     crear_particion_mes      
+------------------------------
+ ya existe: pedidos_p_2026_11
+(1 row)
+
+tienda=# SELECT * FROM tienda.crear_particiones_futuras(3);
+  crear_particiones_futuras   
+------------------------------
+ ya existe: pedidos_p_2026_11
+ creada: pedidos_p_2026_12
+ creada: pedidos_p_2027_01
+ creada: pedidos_p_2027_02
+(4 rows)
+
+tienda=# SELECT tienda.crear_particion_mes(current_date + 300);
+    crear_particion_mes    
+---------------------------
+ creada: pedidos_p_2027_09
+(1 row)
+
+tienda=# INSERT INTO tienda.pedidos_p (id_pedido, id_cliente, fecha_pedido, estado, metodo_pago, descuento)
+VALUES (9000001, 3, current_date + 300, 'pagado', 'pse', 0);
+INSERT 0 1
+tienda=# SELECT tableoid::regclass, * FROM tienda.pedidos_p WHERE id_pedido = 9000001;
+         tableoid         | id_pedido | id_cliente | fecha_pedido | estado | metodo_pago | descuento 
+--------------------------+-----------+------------+--------------+--------+-------------+-----------
+ tienda.pedidos_p_2027_09 |   9000001 |          3 | 2027-09-24   | pagado | pse         |     0.000
+(1 row)
+
+tienda=# SELECT cron.schedule('crear-particiones', '* * * * *',
+ $$SELECT tienda.crear_particiones_futuras(3)$$);
+ schedule 
+----------
+        1
+(1 row)
+
+tienda=# SELECT jobid, jobname, schedule, command, username, active FROM cron.job;
+ jobid |      jobname      | schedule  |                  command                   |  username  | active 
+-------+-------------------+-----------+--------------------------------------------+------------+--------
+     1 | crear-particiones | * * * * * | SELECT tienda.crear_particiones_futuras(3) | estudiante | t
+(1 row)
+
+tienda=# SELECT j.jobname, d.status, d.return_message,
+ d.start_time, d.end_time - d.start_time AS duracion
+ FROM cron.job_run_details d JOIN cron.job j USING (jobid)
+ORDER BY d.start_time DESC LIMIT 10;
+      jobname      |  status   | return_message |          start_time           |    duracion     
+-------------------+-----------+----------------+-------------------------------+-----------------
+ crear-particiones | succeeded | SELECT 4       | 2026-11-28 17:29:00.016732+00 | 00:00:00.024406
+ crear-particiones | succeeded | SELECT 4       | 2026-11-28 17:28:00.005067+00 | 00:00:00.01756
+ crear-particiones | succeeded | SELECT 4       | 2026-11-28 17:27:00.009774+00 | 00:00:00.018768
+(3 rows)
+
+tienda=# SELECT cron.schedule('crear-particiones', '0 3 * * *',
+ $$SELECT tienda.crear_particiones_futuras(3)$$);
+ schedule 
+----------
+        1
+(1 row)
+
+tienda=# SELECT cron.schedule('refrescar-recompra', '30 seconds',
+ $$REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra$$);
+ schedule 
+----------
+        3
+(1 row)
+
+tienda=# SELECT cron.schedule('refrescar-recompra', '30 seconds',
+ $$REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra$$);
+ schedule 
+----------
+        3
+(1 row)
+
+tienda=# SELECT j.jobname, d.status, d.return_message,
+ d.start_time, d.end_time - d.start_time AS duracion
+ FROM cron.job_run_details d JOIN cron.job j USING (jobid)
+ORDER BY d.start_time DESC LIMIT 10;
+      jobname       |  status   | return_message |          start_time           |    duracion     
+--------------------+-----------+----------------+-------------------------------+-----------------
+ refrescar-recompra | running   |                | 2026-11-28 17:30:26.10214+00  | 
+ crear-particiones  | succeeded | SELECT 4       | 2026-11-28 17:29:00.016732+00 | 00:00:00.024406
+ crear-particiones  | succeeded | SELECT 4       | 2026-11-28 17:28:00.005067+00 | 00:00:00.01756
+ crear-particiones  | succeeded | SELECT 4       | 2026-11-28 17:27:00.009774+00 | 00:00:00.018768
+(4 rows)
+
+tienda=# SELECT cron.schedule('refrescar-recompra', '0 2 * * *',
+ $$REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra$$);
+ schedule 
+----------
+        3
+(1 row)
+
+tienda=# SELECT cron.schedule('job-roto', '30 seconds',
+ $$REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.vista_que_no_existe$$);
+ schedule 
+----------
+        6
+(1 row)
+
+tienda=# SELECT cron.unschedule('job-roto');
+ unschedule 
+------------
+ t
+(1 row)
+
+tienda=# CREATE TABLE tienda.pedidos_p_default PARTITION OF tienda.pedidos_p DEFAULT;
+CREATE TABLE
+tienda=# INSERT INTO tienda.pedidos_p (id_pedido, id_cliente, fecha_pedido, estado, metodo_pago, descuento)
+VALUES (9000002, 3, current_date + 600, 'pagado', 'pse', 0);
+INSERT 0 1
+tienda=# SELECT tableoid::regclass, id_pedido, fecha_pedido FROM tienda.pedidos_p WHERE id_pedido = 9000002;
+         tableoid         | id_pedido | fecha_pedido 
+--------------------------+-----------+--------------
+ tienda.pedidos_p_default |   9000002 | 2028-07-20
+(1 row)
+
+tienda=# SELECT tienda.crear_particion_mes(current_date + 600);
+ERROR:  updated partition constraint for default partition "pedidos_p_default" would be violated by some row
+CONTEXT:  SQL statement "CREATE TABLE tienda.pedidos_p_2028_07 PARTITION OF tienda.pedidos_p
+           FOR VALUES FROM ('2028-07-01') TO ('2028-08-01')"
+PL/pgSQL function tienda.crear_particion_mes(date) line 13 at EXECUTE
+tienda=# \q
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/4_firma.sql
+Output format is unaligned.
+PARAMETROS|55296|meses_retencion=25
+FIRMA|55296|d53993cf60e6261ffd05e5b9fcf2cf03|particiones=42|jobs=2
+Output format is aligned.
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+tienda=# SELECT cron.schedule('job-roto', '5 seconds', $$REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.vista_que_no_existe$$);
+SELECT pg_sleep(6);
+SELECT cron.unschedule('job-roto');
+
+SELECT COALESCE(j.jobname, '(job eliminado)') AS jobname,
+       d.status,
+       d.return_message,
+       d.start_time,
+       d.end_time - d.start_time AS duracion
+FROM cron.job_run_details d
+LEFT JOIN cron.job j USING (jobid)
+ORDER BY d.start_time DESC
+LIMIT 10;
+ schedule 
+----------
+        7
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ unschedule 
+------------
+ t
+(1 row)
+
+     jobname     | status |                       return_message                        |          start_time           |    duracion     
+-----------------+--------+-------------------------------------------------------------+-------------------------------+-----------------
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:47:15.017902+00 | 00:00:00.006556
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:37:02.224926+00 | 00:00:00.008745
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:36:32.221942+00 | 00:00:01.822517
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:35:51.176137+00 | 00:00:00.006114
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:35:21.174096+00 | 00:00:00.009328
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:34:51.168389+00 | 00:00:00.009515
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:34:21.16339+00  | 00:00:00.007045
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:33:51.158233+00 | 00:00:00.006082
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:33:21.154684+00 | 00:00:00.007907
+ (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:32:51.149368+00 | 00:00:00.008075
+(10 rows)
+
+tienda=# (SELECT j.jobname, d.status, d.return_message, d.start_time, d.end_time - d.start_time AS duracion
+ FROM cron.job_run_details d JOIN cron.job j USING (jobid)
+ WHERE j.jobname = 'crear-particiones' AND d.status = 'succeeded'
+ ORDER BY d.start_time DESC LIMIT 1)
+UNION ALL
+(SELECT j.jobname, d.status, d.return_message, d.start_time, d.end_time - d.start_time AS duracion
+ FROM cron.job_run_details d JOIN cron.job j USING (jobid)
+ WHERE j.jobname = 'refrescar-recompra' AND d.status = 'succeeded'
+ ORDER BY d.start_time DESC LIMIT 1)
+UNION ALL
+(SELECT COALESCE(j.jobname, '(job eliminado)') AS jobname, d.status, d.return_message, d.start_time, d.end_time - d.start_time AS duracion
+ FROM cron.job_run_details d LEFT JOIN cron.job j USING (jobid)
+ WHERE d.status = 'failed'
+ ORDER BY d.start_time DESC LIMIT 1);
+      jobname       |  status   |                       return_message                        |          start_time           |    duracion     
+--------------------+-----------+-------------------------------------------------------------+-------------------------------+-----------------
+ crear-particiones  | succeeded | SELECT 4                                                    | 2026-11-28 17:29:00.016732+00 | 00:00:00.024406
+ refrescar-recompra | succeeded | REFRESH MATERIALIZED VIEW                                   | 2026-11-28 17:30:26.10214+00  | 00:00:25.21307
+ (job eliminado)    | failed    | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:47:15.017902+00 | 00:00:00.006556
+(3 rows)
+
+tienda=# SELECT d.runid,
+       d.jobid,
+       COALESCE(j.jobname, '(job eliminado)') AS jobname,
+       d.status,
+       d.return_message,
+       d.start_time,
+       d.end_time - d.start_time AS duracion
+FROM cron.job_run_details d
+LEFT JOIN cron.job j USING (jobid)
+WHERE d.status = 'failed'
+  AND d.start_time >= now() - interval '24 hours'
+ORDER BY d.start_time DESC;
+ runid | jobid |     jobname     | status |                       return_message                        |          start_time           |    duracion     
+-------+-------+-----------------+--------+-------------------------------------------------------------+-------------------------------+-----------------
+    17 |     7 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:47:15.017902+00 | 00:00:00.006556
+    16 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:37:02.224926+00 | 00:00:00.008745
+    15 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:36:32.221942+00 | 00:00:01.822517
+    14 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:35:51.176137+00 | 00:00:00.006114
+    13 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:35:21.174096+00 | 00:00:00.009328
+    12 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:34:51.168389+00 | 00:00:00.009515
+    11 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:34:21.16339+00  | 00:00:00.007045
+    10 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:33:51.158233+00 | 00:00:00.006082
+     9 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:33:21.154684+00 | 00:00:00.007907
+     8 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:32:51.149368+00 | 00:00:00.008075
+     7 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:32:21.143481+00 | 00:00:00.008284
+     6 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:31:51.138748+00 | 00:00:00.009789
+     5 |     6 | (job eliminado) | failed | ERROR: relation "tienda.vista_que_no_existe" does not exist | 2026-11-28 17:31:21.135516+00 | 00:00:00.011693
+(13 rows)
+
+tienda=# \q
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ systemctl stop docker docker.socket
+santi@srm-debian:~/practicas-admin-db/practica-clase/modulo_bd_u1/postgres$ 
+
+
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=51996.01..51996.02 rows=1 width=8) (actual time=842.093..842.110 rows=1 loops=1)
+   Buffers: shared hit=8909 read=8012
+   ->  Append  (cost=0.00..51971.00 rows=10001 width=0) (actual time=760.696..835.956 rows=67518 loops=1)
+         Buffers: shared hit=8909 read=8012
+         ->  Seq Scan on pedidos_p_2023_01 pedidos_p_1  (cost=0.00..600.72 rows=116 width=0) (actual time=10.616..10.616 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 23127
+               Buffers: shared hit=196
+         ->  Seq Scan on pedidos_p_2023_02 pedidos_p_2  (cost=0.00..751.12 rows=145 width=0) (actual time=12.479..12.479 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 28921
+               Buffers: shared hit=245
+         ->  Seq Scan on pedidos_p_2023_03 pedidos_p_3  (cost=0.00..933.90 rows=180 width=0) (actual time=14.093..14.093 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 35994
+               Buffers: shared hit=304
+         ->  Seq Scan on pedidos_p_2023_04 pedidos_p_4  (cost=0.00..988.14 rows=190 width=0) (actual time=15.013..15.013 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 38065
+               Buffers: shared hit=322
+         ->  Seq Scan on pedidos_p_2023_05 pedidos_p_5  (cost=0.00..1098.53 rows=212 width=0) (actual time=15.807..15.808 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 42316
+               Buffers: shared hit=358
+         ->  Seq Scan on pedidos_p_2023_06 pedidos_p_6  (cost=0.00..1113.84 rows=215 width=0) (actual time=15.514..15.514 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 42905
+               Buffers: shared hit=363
+         ->  Seq Scan on pedidos_p_2023_07 pedidos_p_7  (cost=0.00..1192.18 rows=229 width=0) (actual time=17.273..17.273 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 45896
+               Buffers: shared hit=389
+         ->  Seq Scan on pedidos_p_2023_08 pedidos_p_8  (cost=0.00..1243.18 rows=239 width=0) (actual time=17.502..17.503 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 47896
+               Buffers: shared hit=405
+         ->  Seq Scan on pedidos_p_2023_09 pedidos_p_9  (cost=0.00..1239.15 rows=239 width=0) (actual time=17.500..17.500 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 47723
+               Buffers: shared hit=404
+         ->  Seq Scan on pedidos_p_2023_10 pedidos_p_10  (cost=0.00..1306.50 rows=252 width=0) (actual time=18.293..18.293 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 50314
+               Buffers: shared hit=426
+         ->  Seq Scan on pedidos_p_2023_11 pedidos_p_11  (cost=0.00..1304.69 rows=251 width=0) (actual time=19.514..19.514 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 50268
+               Buffers: shared hit=425
+         ->  Seq Scan on pedidos_p_2023_12 pedidos_p_12  (cost=0.00..1371.14 rows=264 width=0) (actual time=19.553..19.554 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 52808
+               Buffers: shared hit=447
+         ->  Seq Scan on pedidos_p_2024_01 pedidos_p_13  (cost=0.00..1411.35 rows=272 width=0) (actual time=19.385..19.385 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 54363
+               Buffers: shared hit=460
+         ->  Seq Scan on pedidos_p_2024_02 pedidos_p_14  (cost=0.00..1341.49 rows=258 width=0) (actual time=21.381..21.381 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 51685
+               Buffers: shared hit=31 read=406
+         ->  Seq Scan on pedidos_p_2024_03 pedidos_p_15  (cost=0.00..1455.93 rows=281 width=0) (actual time=22.808..22.808 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 56110
+               Buffers: shared read=474
+         ->  Seq Scan on pedidos_p_2024_04 pedidos_p_16  (cost=0.00..1441.55 rows=278 width=0) (actual time=22.555..22.556 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 55517
+               Buffers: shared read=470
+         ->  Seq Scan on pedidos_p_2024_05 pedidos_p_17  (cost=0.00..1501.31 rows=289 width=0) (actual time=23.383..23.383 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 57846
+               Buffers: shared read=489
+         ->  Seq Scan on pedidos_p_2024_06 pedidos_p_18  (cost=0.00..1491.32 rows=287 width=0) (actual time=24.497..24.497 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 57447
+               Buffers: shared read=486
+         ->  Seq Scan on pedidos_p_2024_07 pedidos_p_19  (cost=0.00..1541.87 rows=297 width=0) (actual time=25.671..25.671 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 59421
+               Buffers: shared read=502
+         ->  Seq Scan on pedidos_p_2024_08 pedidos_p_20  (cost=0.00..1568.47 rows=302 width=0) (actual time=24.169..24.169 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 60427
+               Buffers: shared read=511
+         ->  Seq Scan on pedidos_p_2024_09 pedidos_p_21  (cost=0.00..1546.12 rows=298 width=0) (actual time=25.875..25.875 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 59550
+               Buffers: shared read=504
+         ->  Seq Scan on pedidos_p_2024_10 pedidos_p_22  (cost=0.00..1615.20 rows=311 width=0) (actual time=26.812..26.812 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 62240
+               Buffers: shared read=526
+         ->  Seq Scan on pedidos_p_2024_11 pedidos_p_23  (cost=0.00..1584.13 rows=305 width=0) (actual time=25.678..25.678 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 61036
+               Buffers: shared read=516
+         ->  Seq Scan on pedidos_p_2024_12 pedidos_p_24  (cost=0.00..1645.24 rows=317 width=0) (actual time=28.696..28.696 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 63385
+               Buffers: shared read=536
+         ->  Seq Scan on pedidos_p_2025_01 pedidos_p_25  (cost=0.00..1672.58 rows=322 width=0) (actual time=28.802..28.802 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 64433
+               Buffers: shared read=545
+         ->  Seq Scan on pedidos_p_2025_02 pedidos_p_26  (cost=0.00..1519.85 rows=293 width=0) (actual time=25.590..25.590 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 58563
+               Buffers: shared read=495
+         ->  Seq Scan on pedidos_p_2025_03 pedidos_p_27  (cost=0.00..1701.69 rows=328 width=0) (actual time=24.602..24.602 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 65582
+               Buffers: shared hit=536 read=18
+         ->  Seq Scan on pedidos_p_2025_04 pedidos_p_28  (cost=0.00..1666.48 rows=321 width=0) (actual time=24.586..24.586 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 64199
+               Buffers: shared hit=543
+         ->  Seq Scan on pedidos_p_2025_05 pedidos_p_29  (cost=0.00..1725.52 rows=332 width=0) (actual time=30.617..30.617 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 66487
+               Buffers: shared hit=562
+         ->  Seq Scan on pedidos_p_2025_06 pedidos_p_30  (cost=0.00..1685.10 rows=325 width=0) (actual time=30.001..30.001 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+               Rows Removed by Filter: 64920
+               Buffers: shared hit=549
+         ->  Seq Scan on pedidos_p_2025_07 pedidos_p_31  (cost=0.00..1762.92 rows=340 width=0) (actual time=30.870..30.870 rows=0 loops=1)
+               Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+:

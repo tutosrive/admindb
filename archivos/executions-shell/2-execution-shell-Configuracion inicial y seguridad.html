@@ -1,0 +1,230 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">1.0s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.6s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED              STATUS              PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    About a minute ago   Up About a minute   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   About a minute ago   Up About a minute   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE EXTENSION IF NOT EXISTS vector;&quot;
+NOTICE:  extension &quot;vector&quot; already exists, skipping
+CREATE EXTENSION
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE TABLE IF NOT EXISTS productos (id SERIAL PRIMARY KEY, nombre VARCHAR(100), embedding VECTOR(3));&quot;
+CREATE TABLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot; INSERT INTO productos (nombre, embedding) VALUES (&apos;Laptop Gamer&apos;, &apos;[0.9, 0.8, 0.1]&apos;), (&apos;PC Escritorio&apos;, &apos;[0.85, 0.75, 0.2]&apos;), (&apos;Tablet&apos;, &apos;[0.4, 0.3, 0.9]&apos;), (&apos;Smartphone&apos;, &apos;[0.35, 0.25, 0.95]&apos;);&quot;
+INSERT 0 4
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE INDEX idx_productos_embedding ON productos USING hnsw (embedding vector_l2_ops);&quot;
+CREATE INDEX
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT nombre, embedding &lt;-&gt; &apos;[0.8, 0.7, 0.15]&apos; AS distancia FROM productos ORDER BY distancia LIMIT 3;&quot;
+    nombre     |      distancia      
+---------------+---------------------
+ PC Escritorio | 0.08660255016457129
+ Laptop Gamer  | 0.14999999677141504
+ Tablet        |  0.9394147075958746
+(3 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ nano custom-postgres.conf
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cat custom-postgres.conf
+# Ajustes de memoria y conexiones
+shared_buffers = 128MB
+max_connections = 50
+work_mem = 8MB
+# Logging para auditoria basicalogging_collector = on
+log_directory = &apos;log&apos;
+log_filename = &apos;postgresql-%Y-%m-%d_%H%M%S.log&apos;
+log_statement = &apos;mod&apos;
+# Necesario porque config_file reemplaza la ubicacion por defecto
+hba_file = &apos;/var/lib/postgresql/data/pg_hba.conf&apos;
+ident_file = &apos;/var/lib/postgresql/data/pg_ident.conf&apos;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cat docker-compose.yml
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: bda_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: bda_curso
+    ports:
+      - &quot;5432:5432&quot;
+    command: postgres -c config_file=/etc/postgresql/custom.conf
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./custom-postgres.conf:/etc/postgresql/custom.conf
+
+  mongodb:
+    image: mongo:7
+    container_name: bda_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    ports:
+      - &quot;27017:27017&quot;
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  postgres_data:
+  mongo_data:<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 3/3
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.6s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.6s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.9s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    3 seconds ago   Up 2 seconds   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   3 seconds ago   Up 2 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker logs bda_postgres
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-05 04:52:03.193 GMT [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-10-05 04:52:03.195 GMT [1] LOG:  listening on IPv6 address &quot;::1&quot;, port 5432
+2026-10-05 04:52:03.196 GMT [1] LOG:  listening on IPv4 address &quot;127.0.0.1&quot;, port 5432
+2026-10-05 04:52:03.208 GMT [1] LOG:  listening on Unix socket &quot;/var/run/postgresql/.s.PGSQL.5432&quot;
+2026-10-05 04:52:03.222 GMT [30] LOG:  database system was shut down at 2026-10-05 04:51:57 GMT
+2026-10-05 04:52:03.239 GMT [1] LOG:  database system is ready to accept connections
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SHOW max_connections;&quot; &amp;&amp; docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SHOW shared_buffers;&quot;
+ max_connections 
+-----------------
+ 50
+(1 row)
+
+ shared_buffers 
+----------------
+ 128MB
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE USER app_readonly WITH PASSWORD &apos;AppR3ad2026\!&apos;;&quot;
+CREATE ROLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;GRANT CONNECT ON DATABASE bda_curso TO app_readonly;&quot; &amp;&amp; docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;GRANT USAGE ON SCHEMA public TO app_readonly;&quot; &amp;&amp; docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_readonly;&quot;
+GRANT
+GRANT
+GRANT
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U app_readonly -d bda_curso -c &quot;INSERT INTO productos (nombre, embedding) VALUES (&apos;Hacker&apos;, &apos;[0,0,0]&apos;);&quot; &amp;&amp; docker exec -it bda_postgres psql -U app_readonly -d bda_curso -c &quot;SELECT nombre FROM productos LIMIT 2;&quot;
+ERROR:  permission denied for table productos
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM app_readonly;&quot;
+REVOKE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U app_readonly -d bda_curso -c &quot;SELECT nombre FROM productos LIMIT 2;&quot;
+ERROR:  permission denied for table productos
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u admin -p admin123 --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).createUser({ user: &apos;app_mongo_user&apos;, pwd: &apos;MongoApp2026!&apos;, roles: [{ role: &apos;readWrite&apos;, db: &apos;bda_curso&apos; }] })&quot;
+bash: !&apos;,: event not found
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u admin -p admin123 --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).createUser({ user: &apos;app_mongo_user&apos;, pwd: &apos;MongoApp2026\!&apos;, roles: [{ role: &apos;readWrite&apos;, db: &apos;bda_curso&apos; }] })&quot;
+{ ok: <font color="#A2734C">1</font> }
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u app_mongo_user -p MongoApp2026! -- authenticationDatabase bda_curso --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).test.insertOne({ mensaje: &apos;Acceso concedido&apos;, fecha: new Date() }); db.getSiblingDB(&apos;bda_curso&apos;).test.find().limit(1)&quot;
+MongoshUnimplementedError: [COMMON-10001]   <font color="#C01C28"><b>Error parsing command line: unrecognized option:</b></font> <b>--eval</b>
+        
+  $ mongosh [options] [db address] [file names (ending in .js or .mongodb)]
+
+  Options:
+
+    -h, --help                                 Show this usage information
+    -f, --file [arg]                           Load the specified mongosh script
+        --host [arg]                           Server to connect to
+        --port [arg]                           Port to connect to
+        --build-info                           Show build information
+        --version                              Show version information
+        --quiet                                Silence output from the shell during the connection process
+        --shell                                Run the shell after executing files
+        --nodb                                 Don&apos;t connect to mongod on startup - no &apos;db address&apos; [arg] expected
+        --norc                                 Will not run the &apos;.mongoshrc.js&apos; file on start up
+        --eval [arg]                           Evaluate javascript
+        --json[=canonical|relaxed]             Print result of --eval as Extended JSON, including errors
+        --retryWrites[=true|false]             Automatically retry write operations upon transient network errors (Default: true)
+        --deep-inspect[=true|false]           Force full depth inspection of server results (default: true if in interactive mode)
+
+  Authentication Options:
+
+    -u, --username [arg]                       Username for authentication
+    -p, --password [arg]                       Password for authentication
+        --authenticationDatabase [arg]         User source (defaults to dbname)
+        --authenticationMechanism [arg]        Authentication mechanism
+        --awsIamSessionToken [arg]             AWS IAM Temporary Session Token ID
+        --gssapiServiceName [arg]              Service name to use when authenticating using GSSAPI/Kerberos
+        --sspiHostnameCanonicalization [arg]   Specify the SSPI hostname canonicalization (none or forward, available on Windows)
+        --sspiRealmOverride [arg]              Specify the SSPI server realm (available on Windows)
+
+  TLS Options:
+
+        --tls                                  Use TLS for all connections
+        --tlsCertificateKeyFile [arg]          PEM certificate/key file for TLS
+        --tlsCertificateKeyFilePassword [arg]  Password for key in PEM file for TLS
+        --tlsCAFile [arg]                      Certificate Authority file for TLS
+        --tlsAllowInvalidHostnames             Allow connections to servers with non-matching hostnames
+        --tlsAllowInvalidCertificates          Allow connections to servers with invalid certificates
+        --tlsCertificateSelector [arg]         TLS Certificate in system store (Windows and macOS only)
+        --tlsCRLFile [arg]                     Specifies the .pem file that contains the Certificate Revocation List
+        --tlsDisabledProtocols [arg]           Comma separated list of TLS protocols to disable [TLS1_0,TLS1_1,TLS1_2]
+        --tlsFIPSMode                          Enable the system TLS library&apos;s FIPS mode
+
+  API version options:
+
+        --apiVersion [arg]                     Specifies the API version to connect with
+        --apiStrict                            Use strict API version mode
+        --apiDeprecationErrors                 Fail deprecated commands for the specified API version
+
+  FLE Options:
+
+        --awsAccessKeyId [arg]                 AWS Access Key for FLE Amazon KMS
+        --awsSecretAccessKey [arg]             AWS Secret Key for FLE Amazon KMS
+        --awsSessionToken [arg]                Optional AWS Session Token ID
+        --keyVaultNamespace [arg]              database.collection to store encrypted FLE parameters
+        --kmsURL [arg]                         Test parameter to override the URL of the KMS endpoint
+
+  OIDC auth options:
+
+        --oidcFlows[=auth-code,device-auth]    Supported OIDC auth flows
+        --oidcRedirectUri[=url]                Local auth code flow redirect URL [http://localhost:27097/redirect]
+        --oidcTrustedEndpoint                  Treat the cluster/database mongosh as a trusted endpoint
+        --oidcIdTokenAsAccessToken             Use ID tokens in place of access tokens for auth
+        --oidcDumpTokens[=mode]                Debug OIDC by printing tokens to mongosh&apos;s output [redacted|include-secrets]
+        --oidcNoNonce                          Don&apos;t send a nonce argument in the OIDC auth request
+
+  DB Address Examples:
+
+        foo                                    Foo database on local machine
+        192.168.0.5/foo                        Foo database on 192.168.0.5 machine
+        192.168.0.5:9999/foo                   Foo database on 192.168.0.5 machine on port 9999
+        mongodb://192.168.0.5:9999/foo         Connection string URI can also be used
+
+  File Names:
+
+        A list of files to run. Files must end in .js and will exit after unless --shell is specified.
+
+  Examples:
+
+        Start mongosh using &apos;ships&apos; database on specified connection string:
+        $ mongosh mongodb://192.168.0.5:9999/ships
+
+  For more information on usage: https://mongodb.com/docs/mongodb-shell.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u app_mongo_user -p MongoApp2026! --authenticationDatabase bda_curso --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).test.insertOne({ mensaje: &apos;Acceso concedido&apos;, fecha: new Date() }); db.getSiblingDB(&apos;bda_curso&apos;).test.find().limit(1)&quot;
+[
+  {
+    _id: ObjectId(<font color="#26A269">&apos;6ac32e355e1892f8ff04878c&apos;</font>),
+    mensaje: <font color="#26A269">&apos;Acceso concedido&apos;</font>,
+    fecha: ISODate(&apos;2026-10-05T04:57:25.790Z&apos;)
+  }
+]
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+dNAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    5 minutes ago   Up 5 minutes   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   5 minutes ago   Up 5 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 3/3
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ echo &quot;Until here are executio for Configuracion inicial y seguridad.pdf&quot;
+Until here are executio for Configuracion inicial y seguridad.pdf
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ 
+</pre>

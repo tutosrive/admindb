@@ -1,0 +1,77 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            25:25:93:5d:9c:5c:26:f1:91:d4:33:9a:70:6c:3b:1b:54:9a:ae:ac
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=localhost
+        Validity
+            Not Before: Oct  5 05:27:55 2026 GMT
+            Not After : Oct  5 05:27:55 2027 GMT
+        Subject: CN=localhost
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:a5:79:2d:d2:1b:47:07:af:b3:77:56:ce:8e:e7:
+                    69:b9:e8:81:d8:f0:cb:13:7a:86:18:48:93:16:25:
+                    df:33:36:84:ad:70:03:13:bf:bb:bf:2f:25:84:1f:
+                    0e:e2:32:14:cd:63:38:9c:80:66:ad:e5:ba:73:19:
+                    50:44:1a:b0:bc:f4:19:77:c2:fb:38:fb:e8:5d:d7:
+                    f9:f3:c2:6a:44:c9:e7:d7:76:75:fe:e8:da:de:06:
+                    0a:ee:ab:b8:1c:8d:31:0f:69:47:b6:c0:6d:dd:c4:
+                    59:e3:32:3b:c9:ee:8a:1e:45:a4:b4:1c:9d:54:59:
+                    68:88:13:15:49:f1:d9:9d:72:d9:50:a6:78:00:4b:
+                    68:38:d4:c7:1b:f2:b1:53:bd:5b:6d:e5:7f:f1:9b:
+                    bf:07:d3:d5:5d:9e:24:a3:e2:85:c1:fc:ba:2d:0c:
+                    83:a2:5b:0c:75:14:0f:e2:6b:26:3f:bb:5d:3f:ee:
+                    99:30:09:d4:f0:58:ca:b6:69:fd:b0:ff:ea:f7:4d:
+                    24:34:20:64:4d:09:19:4f:de:f8:0e:fc:43:fc:f2:
+                    a9:d6:bd:9e:a6:12:a2:f2:22:0f:e1:98:f2:3e:ea:
+                    9e:37:0e:2b:2c:10:93:4b:40:39:1a:ca:f8:9d:01:
+                    2a:9e:0e:c5:93:33:85:97:92:64:59:4c:e3:ab:49:
+                    61:c5
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                EF:F3:9F:45:45:BA:C7:79:91:30:77:46:81:66:B9:89:74:5C:A4:BA
+            X509v3 Authority Key Identifier: 
+                EF:F3:9F:45:45:BA:C7:79:91:30:77:46:81:66:B9:89:74:5C:A4:BA
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        09:00:99:c3:fc:cf:07:73:52:5a:cc:8e:8a:82:79:c0:99:8d:
+        3b:aa:d3:f4:a4:61:72:56:9e:00:b1:b2:4c:04:d6:b6:7c:43:
+        32:4b:06:ab:35:cf:ca:0d:0b:49:1a:fd:00:b4:7b:28:55:3f:
+        6c:e3:cb:1e:54:fa:fe:b1:48:be:f2:f7:20:82:72:c6:8b:b3:
+        49:38:c9:78:e3:0f:0f:cf:ed:e4:f3:33:fa:d2:42:0c:ac:b2:
+        3f:83:f5:4a:88:8d:06:2a:4b:e4:5d:5b:7c:b8:9a:c2:34:46:
+        8e:4e:46:e0:9c:7b:c3:70:1a:bb:85:d6:63:2d:72:c2:9e:e4:
+        6b:54:a4:3d:27:75:ad:e6:c4:de:e4:6a:fa:5f:be:ad:43:07:
+        f5:20:cf:94:b4:d6:c0:a1:82:6f:c4:d6:1e:dc:86:2d:91:34:
+        fa:e2:3c:6b:b3:5e:dd:cf:b1:f8:29:df:5f:9a:8e:6a:11:e5:
+        e4:f5:8d:d3:92:c2:5d:19:33:20:42:b8:08:35:06:03:e0:f0:
+        ca:be:e7:d0:53:95:27:d7:6c:87:57:1a:03:e5:09:74:ea:f3:
+        21:9a:aa:94:22:70:ed:58:8a:e5:45:11:a9:e8:8c:27:0c:01:
+        11:2a:ea:1c:4c:d6:56:5f:6a:40:18:ab:06:18:d0:95:f2:08:
+        b6:03:36:99
+-----BEGIN CERTIFICATE-----
+MIIDCTCCAfGgAwIBAgIUJSWTXZxcJvGR1DOacGw7G1SarqwwDQYJKoZIhvcNAQEL
+BQAwFDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI2MTAwNTA1Mjc1NVoXDTI3MTAw
+NTA1Mjc1NVowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEApXkt0htHB6+zd1bOjudpueiB2PDLE3qGGEiTFiXfMzaE
+rXADE7+7vy8lhB8O4jIUzWM4nIBmreW6cxlQRBqwvPQZd8L7OPvoXdf588JqRMnn
+13Z1/uja3gYK7qu4HI0xD2lHtsBt3cRZ4zI7ye6KHkWktBydVFloiBMVSfHZnXLZ
+UKZ4AEtoONTHG/KxU71bbeV/8Zu/B9PVXZ4ko+KFwfy6LQyDolsMdRQP4msmP7td
+P+6ZMAnU8FjKtmn9sP/q900kNCBkTQkZT974DvxD/PKp1r2ephKi8iIP4ZjyPuqe
+Nw4rLBCTS0A5Gsr4nQEqng7FkzOFl5JkWUzjq0lhxQIDAQABo1MwUTAdBgNVHQ4E
+FgQU7/OfRUW6x3mRMHdGgWa5iXRcpLowHwYDVR0jBBgwFoAU7/OfRUW6x3mRMHdG
+gWa5iXRcpLowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEACQCZ
+w/zPB3NSWsyOioJ5wJmNO6rT9KRhclaeALGyTATWtnxDMksGqzXPyg0LSRr9ALR7
+KFU/bOPLHlT6/rFIvvL3IIJyxouzSTjJeOMPD8/t5PMz+tJCDKyyP4P1SoiNBipL
+5F1bfLiawjRGjk5G4Jx7w3Aau4XWYy1ywp7ka1SkPSd1rebE3uRq+l++rUMH9SDP
+lLTWwKGCb8TWHtyGLZE0+uI8a7Ne3c+x+CnfX5qOahHl5PWN05LCXRkzIEK4CDUG
+A+Dwyr7n0FOVJ9dsh1caA+UJdOrzIZqqlCJw7ViK5UURqeiMJwwBESrqHEzWVl9q
+QBirBhjQlfIItgM2mQ==
+-----END CERTIFICATE-----

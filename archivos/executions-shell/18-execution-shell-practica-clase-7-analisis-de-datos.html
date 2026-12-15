@@ -1,0 +1,268 @@
+<pre>tienda=# \d tienda.pedidos
+                        Table &quot;tienda.pedidos&quot;
+    Column    |         Type          | Collation | Nullable | Default 
+--------------+-----------------------+-----------+----------+---------
+ id_pedido    | integer               |           | not null | 
+ id_cliente   | integer               |           | not null | 
+ fecha_pedido | date                  |           | not null | 
+ estado       | character varying(20) |           | not null | 
+ metodo_pago  | character varying(20) |           | not null | 
+ descuento    | numeric(4,3)          |           | not null | 0
+Indexes:
+    &quot;pedidos_pkey&quot; PRIMARY KEY, btree (id_pedido)
+    &quot;ix_pedidos_cliente_fecha&quot; btree (id_cliente, fecha_pedido)
+    &quot;ix_pedidos_en_transito&quot; btree (fecha_pedido) WHERE estado::text = &apos;en_transito&apos;::text
+    &quot;ix_pedidos_fecha&quot; btree (fecha_pedido)
+Check constraints:
+    &quot;pedidos_descuento_check&quot; CHECK (descuento &gt;= 0::numeric AND descuento &lt; 1::numeric)
+    &quot;pedidos_estado_check&quot; CHECK (estado::text = ANY (ARRAY[&apos;entregado&apos;::character varying, &apos;cancelado&apos;::character varying, &apos;devuelto&apos;::character varying, &apos;en_transito&apos;::character varying]::text[]))
+    &quot;pedidos_fecha_pedido_check&quot; CHECK (fecha_pedido &gt;= &apos;2023-01-01&apos;::date AND fecha_pedido &lt;= &apos;2025-12-31&apos;::date)
+    &quot;pedidos_metodo_pago_check&quot; CHECK (metodo_pago::text = ANY (ARRAY[&apos;tarjeta_credito&apos;::character varying, &apos;tarjeta_debito&apos;::character varying, &apos;pse&apos;::character varying, &apos;nequi&apos;::character varying, &apos;contraentrega&apos;::character varying]::text[]))
+Foreign-key constraints:
+    &quot;pedidos_id_cliente_fkey&quot; FOREIGN KEY (id_cliente) REFERENCES tienda.clientes(id_cliente)
+Referenced by:
+    TABLE &quot;tienda.detalle_pedido&quot; CONSTRAINT &quot;detalle_pedido_id_pedido_fkey&quot; FOREIGN KEY (id_pedido) REFERENCES tienda.pedidos(id_pedido)
+
+tienda=# \d tienda.detalle_pedido
+                  Table &quot;tienda.detalle_pedido&quot;
+     Column      |     Type      | Collation | Nullable | Default 
+-----------------+---------------+-----------+----------+---------
+ id_pedido       | integer       |           | not null | 
+ id_producto     | integer       |           | not null | 
+ cantidad        | integer       |           | not null | 
+ precio_unitario | numeric(12,2) |           | not null | 
+Indexes:
+    &quot;detalle_pedido_pkey&quot; PRIMARY KEY, btree (id_pedido, id_producto)
+Check constraints:
+    &quot;detalle_pedido_cantidad_check&quot; CHECK (cantidad &gt;= 1)
+    &quot;detalle_pedido_precio_unitario_check&quot; CHECK (precio_unitario &gt; 0::numeric)
+Foreign-key constraints:
+    &quot;detalle_pedido_id_pedido_fkey&quot; FOREIGN KEY (id_pedido) REFERENCES tienda.pedidos(id_pedido)
+    &quot;detalle_pedido_id_producto_fkey&quot; FOREIGN KEY (id_producto) REFERENCES tienda.productos(id_producto)
+
+tienda=# \d tienda.productos
+                        Table &quot;tienda.productos&quot;
+     Column     |         Type          | Collation | Nullable | Default 
+----------------+-----------------------+-----------+----------+---------
+ id_producto    | integer               |           | not null | 
+ nombre         | character varying(80) |           | not null | 
+ categoria      | character varying(30) |           | not null | 
+ precio_lista   | numeric(12,2)         |           | not null | 
+ fecha_creacion | date                  |           | not null | 
+Indexes:
+    &quot;productos_pkey&quot; PRIMARY KEY, btree (id_producto)
+Check constraints:
+    &quot;productos_precio_lista_check&quot; CHECK (precio_lista &gt; 0::numeric)
+Referenced by:
+    TABLE &quot;tienda.detalle_pedido&quot; CONSTRAINT &quot;detalle_pedido_id_producto_fkey&quot; FOREIGN KEY (id_producto) REFERENCES tienda.productos(id_producto)
+    TABLE &quot;tienda.inventario&quot; CONSTRAINT &quot;inventario_id_producto_fkey&quot; FOREIGN KEY (id_producto) REFERENCES tienda.productos(id_producto)
+
+tienda=# alter table tienda.productos alter column precio_lista rename precio;
+ERROR:  syntax error at or near &quot;rename&quot;
+LINE 1: ... table tienda.productos alter column precio_lista rename pre...
+                                                             ^
+tienda=# alter table tienda.productos rename column precio_lista to precio;
+ALTER TABLE
+tienda=# \d tienda.productos
+                        Table &quot;tienda.productos&quot;
+     Column     |         Type          | Collation | Nullable | Default 
+----------------+-----------------------+-----------+----------+---------
+ id_producto    | integer               |           | not null | 
+ nombre         | character varying(80) |           | not null | 
+ categoria      | character varying(30) |           | not null | 
+ precio         | numeric(12,2)         |           | not null | 
+ fecha_creacion | date                  |           | not null | 
+Indexes:
+    &quot;productos_pkey&quot; PRIMARY KEY, btree (id_producto)
+Check constraints:
+    &quot;productos_precio_lista_check&quot; CHECK (precio &gt; 0::numeric)
+Referenced by:
+    TABLE &quot;tienda.detalle_pedido&quot; CONSTRAINT &quot;detalle_pedido_id_producto_fkey&quot; FOREIGN KEY (id_producto) REFERENCES tienda.productos(id_producto)
+    TABLE &quot;tienda.inventario&quot; CONSTRAINT &quot;inventario_id_producto_fkey&quot; FOREIGN KEY (id_producto) REFERENCES tienda.productos(id_producto)
+
+tienda=# \d tienda.clientes
+                          Table &quot;tienda.clientes&quot;
+      Column      |          Type          | Collation | Nullable | Default 
+------------------+------------------------+-----------+----------+---------
+ id_cliente       | integer                |           | not null | 
+ nombre           | character varying(80)  |           | not null | 
+ email            | character varying(120) |           |          | 
+ ciudad           | character varying(40)  |           | not null | 
+ fecha_nacimiento | date                   |           |          | 
+ fecha_registro   | date                   |           | not null | 
+Indexes:
+    &quot;clientes_pkey&quot; PRIMARY KEY, btree (id_cliente)
+    &quot;ix_clientes_email_lower&quot; btree (lower(email::text))
+Referenced by:
+    TABLE &quot;tienda.pedidos&quot; CONSTRAINT &quot;pedidos_id_cliente_fkey&quot; FOREIGN KEY (id_cliente) REFERENCES tienda.clientes(id_cliente)
+
+tienda=# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose build python jupyter
+[+] Building 1498.7s (14/14) FINISHED                                                                                                                 
+<font color="#12488B"> =&gt; [internal] load local bake definitions                                                                                                       0.0s</font>
+<font color="#12488B"> =&gt; =&gt; reading from stdin 1.10kB                                                                                                                 0.0s</font>
+<font color="#12488B"> =&gt; [python internal] load build definition from Dockerfile                                                                                      0.0s</font>
+<font color="#12488B"> =&gt; =&gt; transferring dockerfile: 283B                                                                                                             0.0s</font>
+<font color="#12488B"> =&gt; [jupyter internal] load metadata for docker.io/library/python:3.12-slim                                                                      1.8s</font>
+<font color="#12488B"> =&gt; [python internal] load .dockerignore                                                                                                         0.0s</font>
+<font color="#12488B"> =&gt; =&gt; transferring context: 2B                                                                                                                  0.0s</font>
+<font color="#12488B"> =&gt; [python 1/5] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1                 0.0s</font>
+<font color="#12488B"> =&gt; =&gt; resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1                        0.0s</font>
+<font color="#12488B"> =&gt; [jupyter internal] load build context                                                                                                        0.0s</font>
+<font color="#12488B"> =&gt; =&gt; transferring context: 37B                                                                                                                 0.0s</font>
+<font color="#12488B"> =&gt; CACHED [jupyter 2/5] COPY requirements.txt /tmp/requirements.txt                                                                             0.0s</font>
+<font color="#12488B"> =&gt; CACHED [jupyter 3/5] RUN pip install --no-cache-dir -r /tmp/requirements.txt                                                                 0.0s</font>
+<font color="#12488B"> =&gt; CACHED [jupyter 4/5] WORKDIR /scripts                                                                                                        0.0s</font>
+<font color="#12488B"> =&gt; [python 5/5] RUN pip install --no-cache-dir jupyterlab pandas matplotlib streamlit scikit-learn                                           1383.9s</font>
+<font color="#12488B"> =&gt; [jupyter] exporting to image                                                                                                               102.3s</font>
+<font color="#12488B"> =&gt; =&gt; exporting layers                                                                                                                         76.5s</font>
+<font color="#12488B"> =&gt; =&gt; exporting manifest sha256:f366cdf128fbb9969c4d4876324e4e4aef0ccc84a1f1bf470a7719b43c871555                                                0.1s</font>
+<font color="#12488B"> =&gt; =&gt; exporting config sha256:8eb0bf1f8d6c767e98781af3cc0699204d7a4507298195683ef68a4e006e2ab3                                                  0.1s</font>
+<font color="#12488B"> =&gt; =&gt; exporting attestation manifest sha256:8f67e5fbe5d4d9288b4f25da0bec12d83625f939aae6029bfadbf4c35b7f4e59                                    0.1s</font> 
+<font color="#12488B"> =&gt; =&gt; exporting manifest list sha256:2c3a39675266b6d2b06b917be03088c49275b506d268dd315acbd4c2e075c571                                           0.1s</font> 
+<font color="#12488B"> =&gt; =&gt; naming to docker.io/library/modulo_bd_u3-jupyter:latest                                                                                   0.0s</font>
+<font color="#12488B"> =&gt; =&gt; unpacking to docker.io/library/modulo_bd_u3-jupyter:latest                                                                               24.9s</font>
+<font color="#12488B"> =&gt; [python] exporting to image                                                                                                                102.3s</font>
+<font color="#12488B"> =&gt; =&gt; exporting layers                                                                                                                         76.5s</font>
+<font color="#12488B"> =&gt; =&gt; exporting manifest sha256:9272c53614f05df3e4ca645783b7875b540db3d159dcf2187ac8d8fe04cd77c5                                                0.1s</font>
+<font color="#12488B"> =&gt; =&gt; exporting config sha256:8277d4b3319cfa3e682a7144f0a2ac7e4771c22f533840b5bd192841d7e8679e                                                  0.1s</font>
+<font color="#12488B"> =&gt; =&gt; exporting attestation manifest sha256:3e61640926af3ebf97646d57d31efee30580fb2e343f2ac1df14079523bb2ea5                                    0.1s</font>
+<font color="#12488B"> =&gt; =&gt; exporting manifest list sha256:f40b43227e6c06fdc6cff6c2714e24cee11941eace1948714567a1f7723bfaa4                                           0.1s</font>
+<font color="#12488B"> =&gt; =&gt; naming to docker.io/library/modulo_bd_u3-python:latest                                                                                    0.0s</font>
+<font color="#12488B"> =&gt; =&gt; unpacking to docker.io/library/modulo_bd_u3-python:latest                                                                                25.1s</font>
+<font color="#12488B"> =&gt; [jupyter] resolving provenance for metadata file                                                                                             0.0s</font>
+<font color="#12488B"> =&gt; [python] resolving provenance for metadata file                                                                                              0.9s</font>
+[+] build 2/2
+ <font color="#26A269">✔</font> Image modulo_bd_u3-python  <font color="#26A269">Built</font>                                                                                                            <font color="#12488B">1499.0s</font>
+ <font color="#26A269">✔</font> Image modulo_bd_u3-jupyter <font color="#26A269">Built</font>                                                                                                            <font color="#12488B">1499.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose up -d jupyter
+[+] up 1/1
+ <font color="#26A269">✔</font> Container modulo_bd_u3-jupyter-1 <font color="#26A269">Started</font>                                                                                                       <font color="#12488B">0.6s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose ps
+NAME                     IMAGE                  COMMAND                  SERVICE    CREATED          STATUS          PORTS
+bd_u3_mongo1             mongo:7                &quot;docker-entrypoint.s…&quot;   mongo1     54 minutes ago   Up 54 minutes   27017/tcp
+bd_u3_mongo2             mongo:7                &quot;docker-entrypoint.s…&quot;   mongo2     54 minutes ago   Up 54 minutes   27017/tcp
+bd_u3_mongo3             mongo:7                &quot;docker-entrypoint.s…&quot;   mongo3     54 minutes ago   Up 54 minutes   27017/tcp
+bd_u3_postgres           postgres:16            &quot;docker-entrypoint.s…&quot;   postgres   54 minutes ago   Up 54 minutes   0.0.0.0:5433-&gt;5432/tcp, [::]:5433-&gt;5432/tcp
+modulo_bd_u3-jupyter-1   modulo_bd_u3-jupyter   &quot;jupyter lab --ip=0.…&quot;   jupyter    11 seconds ago   Up 10 seconds   0.0.0.0:8888-&gt;8888/tcp, [::]:8888-&gt;8888/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose run --rm python python /scripts/postgres/exportar_dimensiones.py
+Container modulo_bd_u3-python-run-f227cd750f9b <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-f227cd750f9b <font color="#26A269">Created</font> 
+Exportando clientes -&gt; /salidas/clientes.parquet
+   filas exportadas : 200.000
+   tiempo           : 1.5 s
+   archivo          : /salidas/clientes.parquet  (3.8 MB)
+Exportando productos -&gt; /salidas/productos.parquet
+   filas exportadas : 88
+   tiempo           : 0.0 s
+   archivo          : /salidas/productos.parquet  (0.0 MB)
+Exportando detalle_pedido -&gt; /salidas/detalle_pedido.parquet
+   filas exportadas : 3.299.708
+   tiempo           : 16.5 s
+   archivo          : /salidas/detalle_pedido.parquet  (20.8 MB)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ open .
+gio: file:///home/santi/practicas-admin-db/practica-clase/modulo_bd_u1: Timeout was reached
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker exec -it bd_u3_postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# select * from productos;
+ERROR:  relation &quot;productos&quot; does not exist
+LINE 1: select * from productos;
+                      ^
+tienda=# select * from tienda.productos;
+tienda=# select count(*) from tienda.productos;
+ count 
+-------
+    88
+(1 row)
+
+tienda=# select count(*) from tienda.clientes;
+ count  
+--------
+ 200000
+(1 row)
+
+tienda=# select count(*) from tienda.detalle_pedido;
+  count  
+---------
+ 3299708
+(1 row)
+
+tienda=# DESCRIBE pedidos;
+ERROR:  syntax error at or near &quot;DESCRIBE&quot;
+LINE 1: DESCRIBE pedidos;
+        ^
+tienda=# SUMMARIZE pedidos;
+ERROR:  syntax error at or near &quot;SUMMARIZE&quot;
+LINE 1: SUMMARIZE pedidos;
+        ^
+tienda=# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose run --rm python sh -c &quot;pip install -q duckdb
+&gt; ^C
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose run --rm python sh -c &quot;pip install -q duckdb&quot;
+Container modulo_bd_u3-python-run-d2bd92bc3078 <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-d2bd92bc3078 <font color="#26A269">Created</font> 
+^C^C<font color="#C01C28">ERROR: Operation cancelled by user</font>
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose run --rm python python -c &quot;import duckdb; print(duckdb.__version__)&quot;
+Container modulo_bd_u3-python-run-cb567b5f45b8 <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-cb567b5f45b8 <font color="#26A269">Created</font> 
+Traceback (most recent call last):
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;
+ModuleNotFoundError: No module named &apos;duckdb&apos;
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose stop
+[+] stop 5/5
+ <font color="#26A269">✔</font> Container modulo_bd_u3-jupyter-1 <font color="#26A269">Stopped</font>                                                                                                       <font color="#12488B">1.7s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo2           <font color="#26A269">Stopped</font>                                                                                                      <font color="#12488B">10.5s</font>
+ <font color="#26A269">✔</font> Container bd_u3_postgres         <font color="#26A269">Stopped</font>                                                                                                       <font color="#12488B">0.6s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo3           <font color="#26A269">Stopped</font>                                                                                                      <font color="#12488B">10.4s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo1           <font color="#26A269">Stopped</font>                                                                                                      <font color="#12488B">10.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose build python jupyter
+[+] Building 2001.9s (14/14) FINISHED                                                                                                                 
+<font color="#12488B"> =&gt; [internal] load local bake definitions                                                                                                       0.0s</font>
+<font color="#12488B"> =&gt; =&gt; reading from stdin 1.10kB                                                                                                                 0.0s</font>
+<font color="#12488B"> =&gt; [python internal] load build definition from Dockerfile                                                                                      0.0s</font>
+<font color="#12488B"> =&gt; =&gt; transferring dockerfile: 290B                                                                                                             0.0s</font>
+<font color="#12488B"> =&gt; [python internal] load metadata for docker.io/library/python:3.12-slim                                                                       2.0s</font>
+<font color="#12488B"> =&gt; [jupyter internal] load .dockerignore                                                                                                        0.0s</font>
+<font color="#12488B"> =&gt; =&gt; transferring context: 2B                                                                                                                  0.0s</font>
+<font color="#12488B"> =&gt; [python internal] load build context                                                                                                         0.0s</font>
+<font color="#12488B"> =&gt; =&gt; transferring context: 37B                                                                                                                 0.0s</font>
+<font color="#12488B"> =&gt; [jupyter 1/5] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1                0.0s</font>
+<font color="#12488B"> =&gt; =&gt; resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1                        0.0s</font>
+<font color="#12488B"> =&gt; CACHED [python 2/5] COPY requirements.txt /tmp/requirements.txt                                                                              0.0s</font>
+<font color="#12488B"> =&gt; CACHED [python 3/5] RUN pip install --no-cache-dir -r /tmp/requirements.txt                                                                  0.0s</font>
+<font color="#12488B"> =&gt; CACHED [jupyter 4/5] WORKDIR /scripts                                                                                                        0.0s</font>
+<font color="#12488B"> =&gt; [python 5/5] RUN pip install --no-cache-dir jupyterlab pandas matplotlib streamlit scikit-learn duckdb                                    1893.5s</font>
+<font color="#12488B"> =&gt; [python] exporting to image                                                                                                                 95.8s</font>
+<font color="#12488B"> =&gt; =&gt; exporting layers                                                                                                                         66.8s</font>
+<font color="#12488B"> =&gt; =&gt; exporting manifest sha256:85027729fa31948fc6f0d523212314b92f93fe4908ebd21f883ec0fc1fbe5f3e                                                0.0s</font>
+<font color="#12488B"> =&gt; =&gt; exporting config sha256:24376595472f4342af634f01dd5a9f7185dea3c5e1e8e459bae5e31489712429                                                  0.0s</font>
+<font color="#12488B"> =&gt; =&gt; exporting attestation manifest sha256:cc363adc5798c0667f470f9add2f1fd37964fa35ed867e678c36c19c540e5b53                                    0.0s</font> 
+<font color="#12488B"> =&gt; =&gt; exporting manifest list sha256:b89b29470842052e8031fe57d41ee13b7cfc2097e85685f60326fcbe8d599440                                           0.0s</font> 
+<font color="#12488B"> =&gt; =&gt; naming to docker.io/library/modulo_bd_u3-python:latest                                                                                    0.0s</font>
+<font color="#12488B"> =&gt; =&gt; unpacking to docker.io/library/modulo_bd_u3-python:latest                                                                                28.3s</font>
+<font color="#12488B"> =&gt; [jupyter] exporting to image                                                                                                                95.9s</font>
+<font color="#12488B"> =&gt; =&gt; exporting layers                                                                                                                         66.8s</font>
+<font color="#12488B"> =&gt; =&gt; exporting manifest sha256:e825cf1107f1da58fde8e9942557d021af7dbd9ab78384b2014ed4ea3d658446                                                0.0s</font>
+<font color="#12488B"> =&gt; =&gt; exporting config sha256:d433f88adbf3851a83ba77652226728f14837414e416ced730ea120bde82ece4                                                  0.0s</font>
+<font color="#12488B"> =&gt; =&gt; exporting attestation manifest sha256:2a76ed5e4ae9defb4ddc56b9348e4161a2cfcd21ddced1d27d98f9e0ee55d7b8                                    0.0s</font>
+<font color="#12488B"> =&gt; =&gt; exporting manifest list sha256:32a394064d2b762ff003a4fa1723bb08d1001ba5a2d0831fce0eeeea384d4ecb                                           0.0s</font>
+<font color="#12488B"> =&gt; =&gt; naming to docker.io/library/modulo_bd_u3-jupyter:latest                                                                                   0.0s</font>
+<font color="#12488B"> =&gt; =&gt; unpacking to docker.io/library/modulo_bd_u3-jupyter:latest                                                                               28.3s</font>
+<font color="#12488B"> =&gt; [python] resolving provenance for metadata file                                                                                              0.4s</font>
+<font color="#12488B"> =&gt; [jupyter] resolving provenance for metadata file                                                                                             0.2s</font>
+[+] build 2/2
+ <font color="#26A269">✔</font> Image modulo_bd_u3-python  <font color="#26A269">Built</font>                                                                                                            <font color="#12488B">2002.2s</font>
+ <font color="#26A269">✔</font> Image modulo_bd_u3-jupyter <font color="#26A269">Built</font>                                                                                                            <font color="#12488B">2002.4s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose up -d
+[+] up 5/5
+ <font color="#26A269">✔</font> Container modulo_bd_u3-jupyter-1 <font color="#26A269">Started</font>                                                                                                      <font color="#12488B">10.8s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo2           <font color="#26A269">Started</font>                                                                                                       <font color="#12488B">0.7s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo3           <font color="#26A269">Started</font>                                                                                                       <font color="#12488B">1.1s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo1           <font color="#26A269">Started</font>                                                                                                       <font color="#12488B">1.7s</font>
+ <font color="#26A269">✔</font> Container bd_u3_postgres         <font color="#26A269">Started</font>                                                                                                       <font color="#12488B">2.1s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ 
+</pre>

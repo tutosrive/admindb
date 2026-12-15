@@ -1,0 +1,16 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres pgbench -U estudiante -n -f /sql/3_3_insertar_pedidos.sql -c 1 -T 300 tienda
+pgbench (16.15 (Debian 16.15-1.pgdg13+2))
+transaction type: /sql/3_3_insertar_pedidos.sql
+scaling factor: 1
+query mode: simple
+number of clients: 1
+number of threads: 1
+maximum number of tries: 1
+duration: 300 s
+number of transactions actually processed: 1458
+number of failed transactions: 0 (0.000%)
+latency average = 205.765 ms
+initial connection time = 8.152 ms
+tps = 4.859916 (without initial connection time)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ 
+</pre>

@@ -1,0 +1,594 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.9s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    5 seconds ago   Up 4 seconds   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   5 seconds ago   Up 4 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT COUNT(*) FROM productos;&quot;
+ count 
+-------
+     4
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose restart postgres
+[+] restart 0/1
+ <font color="#A2734C">⠦</font> Container bda_postgres Restarting                                                                                                              <font color="#12488B">0.7s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;INSERT INTO productos (nombre, embedding) VALUES (&apos;Servidor&apos;, &apos;[0.7, 0.6, 0.3]&apos;);&quot;
+INSERT 0 1
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U app_readonly -d bda_curso -c &quot;DELETE FROM productos WHERE id=1;&quot;
+ERROR:  permission denied for table productos
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT * FROM productos WHERE nombre = &apos;Tablet&apos;;&quot;
+ id | nombre |   embedding   
+----+--------+---------------
+  3 | Tablet | [0.4,0.3,0.9]
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;ls -lt /var/lib/postgresql/data/log/ | head -5&quot;
+total 16
+-rw------- 1 postgres postgres 1093 Oct  5 05:23 postgresql-2026-10-05_052240.log
+-rw------- 1 postgres postgres 1363 Oct  5 05:22 postgresql-2026-10-05_052204.log
+-rw------- 1 postgres postgres 1712 Oct  5 05:21 postgresql-2026-10-05_051623.log
+-rw------- 1 postgres postgres 2927 Oct  5 05:14 postgresql-2026-10-05_050648.log
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;tail -n 30 /var/lib/postgresql/data/log/postgresql-$(date +%Y-%m-%d)_*.log&quot;
+==&gt; /var/lib/postgresql/data/log/postgresql-2026-10-05_050648.log &lt;==
+2026-10-05 05:06:48.647 GMT [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-10-05 05:06:48.648 GMT [1] LOG:  listening on IPv6 address &quot;::1&quot;, port 5432
+2026-10-05 05:06:48.648 GMT [1] LOG:  listening on IPv4 address &quot;127.0.0.1&quot;, port 5432
+2026-10-05 05:06:48.652 GMT [1] LOG:  listening on Unix socket &quot;/var/run/postgresql/.s.PGSQL.5432&quot;
+2026-10-05 05:06:48.660 GMT [30] LOG:  database system was shut down at 2026-10-05 04:57:48 GMT
+2026-10-05 05:06:48.672 GMT [1] LOG:  database system is ready to accept connections
+2026-10-05 05:09:22.255 GMT [61] LOG:  statement: CREATE USER pasante_dev WITH SUPERUSER PASSWORD &apos;temporal123&apos;;
+2026-10-05 05:10:54.766 GMT [96] LOG:  statement: REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM pasante_dev;
+2026-10-05 05:10:54.940 GMT [103] LOG:  statement: ALTER ROLE pasante_dev WITH NOSUPERUSER; ALTER ROLE pasante_dev NOLOGIN;
+2026-10-05 05:11:34.704 GMT [126] LOG:  statement: create table test(name text);
+2026-10-05 05:11:48.756 GMT [28] LOG:  checkpoint starting: time
+2026-10-05 05:11:51.097 GMT [28] LOG:  checkpoint complete: wrote 26 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.320 s, sync=0.009 s, total=2.342 s; sync files=25, longest=0.004 s, average=0.001 s; distance=109 kB, estimate=109 kB; lsn=0/1AA1860, redo lsn=0/1AA1828
+2026-10-05 05:12:02.904 GMT [134] LOG:  statement: CREATE USER analista_bi WITH PASSWORD &apos;analista123&apos;;
+2026-10-05 05:12:13.747 GMT [142] LOG:  statement: GRANt CONNECT ON DATABASE bda_curso TO analista_bi;
+2026-10-05 05:12:24.376 GMT [149] LOG:  statement: GRANt USAGE ON SCHEMA PUBLIC TO analista_bi;
+2026-10-05 05:12:49.989 GMT [158] LOG:  statement: GRANt SELECT ON ALL TABLES IN SCHEMA PUBLIC TO analista_bi;
+2026-10-05 05:12:59.844 GMT [165] LOG:  statement: INSERT INTO test VALUES (&apos;test1&apos;), (&apos;test2&apos;);
+2026-10-05 05:12:59.847 GMT [165] ERROR:  permission denied for table test
+2026-10-05 05:12:59.847 GMT [165] STATEMENT:  INSERT INTO test VALUES (&apos;test1&apos;), (&apos;test2&apos;);
+2026-10-05 05:14:27.893 GMT [183] FATAL:  role &quot;pasante_dev&quot; is not permitted to log in
+2026-10-05 05:14:49.168 GMT [1] LOG:  received fast shutdown request
+2026-10-05 05:14:49.170 GMT [1] LOG:  aborting any active transactions
+2026-10-05 05:14:49.174 GMT [1] LOG:  background worker &quot;logical replication launcher&quot; (PID 33) exited with exit code 1
+2026-10-05 05:14:49.177 GMT [28] LOG:  shutting down
+2026-10-05 05:14:49.181 GMT [28] LOG:  checkpoint starting: shutdown immediate
+2026-10-05 05:14:49.217 GMT [28] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.011 s, sync=0.005 s, total=0.040 s; sync files=11, longest=0.004 s, average=0.001 s; distance=12 kB, estimate=99 kB; lsn=0/1AA4948, redo lsn=0/1AA4948
+2026-10-05 05:14:49.224 GMT [1] LOG:  database system is shut down
+
+==&gt; /var/lib/postgresql/data/log/postgresql-2026-10-05_051623.log &lt;==
+2026-10-05 05:16:23.608 GMT [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-10-05 05:16:23.609 GMT [1] LOG:  listening on IPv6 address &quot;::1&quot;, port 5432
+2026-10-05 05:16:23.609 GMT [1] LOG:  listening on IPv4 address &quot;127.0.0.1&quot;, port 5432
+2026-10-05 05:16:23.616 GMT [1] LOG:  listening on Unix socket &quot;/var/run/postgresql/.s.PGSQL.5432&quot;
+2026-10-05 05:16:23.628 GMT [30] LOG:  database system was shut down at 2026-10-05 05:14:49 GMT
+2026-10-05 05:16:23.639 GMT [1] LOG:  database system is ready to accept connections
+2026-10-05 05:21:23.691 GMT [28] LOG:  checkpoint starting: time
+2026-10-05 05:21:23.920 GMT [28] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.208 s, sync=0.007 s, total=0.230 s; sync files=4, longest=0.004 s, average=0.002 s; distance=3 kB, estimate=3 kB; lsn=0/1AA5950, redo lsn=0/1AA5918
+2026-10-05 05:21:37.037 GMT [1] LOG:  received fast shutdown request
+2026-10-05 05:21:37.039 GMT [1] LOG:  aborting any active transactions
+2026-10-05 05:21:37.043 GMT [1] LOG:  background worker &quot;logical replication launcher&quot; (PID 33) exited with exit code 1
+2026-10-05 05:21:37.048 GMT [28] LOG:  shutting down
+2026-10-05 05:21:37.051 GMT [28] LOG:  checkpoint starting: shutdown immediate
+2026-10-05 05:21:37.076 GMT [28] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.001 s, total=0.029 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=3 kB; lsn=0/1AA5A00, redo lsn=0/1AA5A00
+2026-10-05 05:21:37.083 GMT [1] LOG:  database system is shut down
+
+==&gt; /var/lib/postgresql/data/log/postgresql-2026-10-05_052204.log &lt;==
+2026-10-05 05:22:04.981 GMT [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-10-05 05:22:04.981 GMT [1] LOG:  listening on IPv6 address &quot;::1&quot;, port 5432
+2026-10-05 05:22:04.981 GMT [1] LOG:  listening on IPv4 address &quot;127.0.0.1&quot;, port 5432
+2026-10-05 05:22:04.987 GMT [1] LOG:  listening on Unix socket &quot;/var/run/postgresql/.s.PGSQL.5432&quot;
+2026-10-05 05:22:05.001 GMT [30] LOG:  database system was shut down at 2026-10-05 05:21:37 GMT
+2026-10-05 05:22:05.015 GMT [1] LOG:  database system is ready to accept connections
+2026-10-05 05:22:39.965 GMT [1] LOG:  received fast shutdown request
+2026-10-05 05:22:39.968 GMT [1] LOG:  aborting any active transactions
+2026-10-05 05:22:39.972 GMT [1] LOG:  background worker &quot;logical replication launcher&quot; (PID 33) exited with exit code 1
+2026-10-05 05:22:39.972 GMT [28] LOG:  shutting down
+2026-10-05 05:22:39.975 GMT [28] LOG:  checkpoint starting: shutdown immediate
+2026-10-05 05:22:39.993 GMT [28] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.002 s, total=0.021 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1AA5AB0, redo lsn=0/1AA5AB0
+2026-10-05 05:22:39.999 GMT [1] LOG:  database system is shut down
+
+==&gt; /var/lib/postgresql/data/log/postgresql-2026-10-05_052240.log &lt;==
+2026-10-05 05:22:40.701 GMT [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-10-05 05:22:40.701 GMT [1] LOG:  listening on IPv6 address &quot;::1&quot;, port 5432
+2026-10-05 05:22:40.701 GMT [1] LOG:  listening on IPv4 address &quot;127.0.0.1&quot;, port 5432
+2026-10-05 05:22:40.707 GMT [1] LOG:  listening on Unix socket &quot;/var/run/postgresql/.s.PGSQL.5432&quot;
+2026-10-05 05:22:40.716 GMT [30] LOG:  database system was shut down at 2026-10-05 05:22:39 GMT
+2026-10-05 05:22:40.726 GMT [1] LOG:  database system is ready to accept connections
+2026-10-05 05:22:50.430 GMT [40] LOG:  statement: INSERT INTO productos (nombre, embedding) VALUES (&apos;Servidor&apos;, &apos;[0.7, 0.6, 0.3]&apos;);
+2026-10-05 05:22:58.487 GMT [47] LOG:  statement: DELETE FROM productos WHERE id=1;
+2026-10-05 05:22:58.492 GMT [47] ERROR:  permission denied for table productos
+2026-10-05 05:22:58.492 GMT [47] STATEMENT:  DELETE FROM productos WHERE id=1;
+2026-10-05 05:23:12.388 GMT [55] LOG:  statement: SELECT * FROM productos WHERE nombre = &apos;Tablet&apos;;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    3 minutes ago   Up 3 minutes   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   3 minutes ago   Up 3 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 3/3
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.9s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.6s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    3 seconds ago   Up 2 seconds   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   3 seconds ago   Up 2 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u admin -p admin123 --eval &quot; db = db.getSiblingDB(&apos;bda_curso&apos;); db.setProfilingLevel(2);&quot;
+{ was: <font color="#A2734C">0</font>, slowms: <font color="#A2734C">100</font>, sampleRate: <font color="#A2734C">1</font>, ok: <font color="#A2734C">1</font> }
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u app_mongo_user -p MongoApp2026! -- authenticationDatabase bda_curso --eval &quot; db = db.getSiblingDB(&apos;bda_curso&apos;); db.ventas.insertOne({ producto: &apos;Laptop&apos;, total: 2500000, fecha: new Date() }); db.ventas.find({ producto: &apos;Laptop&apos; });&quot;
+MongoshUnimplementedError: [COMMON-10001]   <font color="#C01C28"><b>Error parsing command line: unrecognized option:</b></font> <b>--eval</b>
+        
+  $ mongosh [options] [db address] [file names (ending in .js or .mongodb)]
+
+  Options:
+
+    -h, --help                                 Show this usage information
+    -f, --file [arg]                           Load the specified mongosh script
+        --host [arg]                           Server to connect to
+        --port [arg]                           Port to connect to
+        --build-info                           Show build information
+        --version                              Show version information
+        --quiet                                Silence output from the shell during the connection process
+        --shell                                Run the shell after executing files
+        --nodb                                 Don&apos;t connect to mongod on startup - no &apos;db address&apos; [arg] expected
+        --norc                                 Will not run the &apos;.mongoshrc.js&apos; file on start up
+        --eval [arg]                           Evaluate javascript
+        --json[=canonical|relaxed]             Print result of --eval as Extended JSON, including errors
+        --retryWrites[=true|false]             Automatically retry write operations upon transient network errors (Default: true)
+        --deep-inspect[=true|false]           Force full depth inspection of server results (default: true if in interactive mode)
+
+  Authentication Options:
+
+    -u, --username [arg]                       Username for authentication
+    -p, --password [arg]                       Password for authentication
+        --authenticationDatabase [arg]         User source (defaults to dbname)
+        --authenticationMechanism [arg]        Authentication mechanism
+        --awsIamSessionToken [arg]             AWS IAM Temporary Session Token ID
+        --gssapiServiceName [arg]              Service name to use when authenticating using GSSAPI/Kerberos
+        --sspiHostnameCanonicalization [arg]   Specify the SSPI hostname canonicalization (none or forward, available on Windows)
+        --sspiRealmOverride [arg]              Specify the SSPI server realm (available on Windows)
+
+  TLS Options:
+
+        --tls                                  Use TLS for all connections
+        --tlsCertificateKeyFile [arg]          PEM certificate/key file for TLS
+        --tlsCertificateKeyFilePassword [arg]  Password for key in PEM file for TLS
+        --tlsCAFile [arg]                      Certificate Authority file for TLS
+        --tlsAllowInvalidHostnames             Allow connections to servers with non-matching hostnames
+        --tlsAllowInvalidCertificates          Allow connections to servers with invalid certificates
+        --tlsCertificateSelector [arg]         TLS Certificate in system store (Windows and macOS only)
+        --tlsCRLFile [arg]                     Specifies the .pem file that contains the Certificate Revocation List
+        --tlsDisabledProtocols [arg]           Comma separated list of TLS protocols to disable [TLS1_0,TLS1_1,TLS1_2]
+        --tlsFIPSMode                          Enable the system TLS library&apos;s FIPS mode
+
+  API version options:
+
+        --apiVersion [arg]                     Specifies the API version to connect with
+        --apiStrict                            Use strict API version mode
+        --apiDeprecationErrors                 Fail deprecated commands for the specified API version
+
+  FLE Options:
+
+        --awsAccessKeyId [arg]                 AWS Access Key for FLE Amazon KMS
+        --awsSecretAccessKey [arg]             AWS Secret Key for FLE Amazon KMS
+        --awsSessionToken [arg]                Optional AWS Session Token ID
+        --keyVaultNamespace [arg]              database.collection to store encrypted FLE parameters
+        --kmsURL [arg]                         Test parameter to override the URL of the KMS endpoint
+
+  OIDC auth options:
+
+        --oidcFlows[=auth-code,device-auth]    Supported OIDC auth flows
+        --oidcRedirectUri[=url]                Local auth code flow redirect URL [http://localhost:27097/redirect]
+        --oidcTrustedEndpoint                  Treat the cluster/database mongosh as a trusted endpoint
+        --oidcIdTokenAsAccessToken             Use ID tokens in place of access tokens for auth
+        --oidcDumpTokens[=mode]                Debug OIDC by printing tokens to mongosh&apos;s output [redacted|include-secrets]
+        --oidcNoNonce                          Don&apos;t send a nonce argument in the OIDC auth request
+
+  DB Address Examples:
+
+        foo                                    Foo database on local machine
+        192.168.0.5/foo                        Foo database on 192.168.0.5 machine
+        192.168.0.5:9999/foo                   Foo database on 192.168.0.5 machine on port 9999
+        mongodb://192.168.0.5:9999/foo         Connection string URI can also be used
+
+  File Names:
+
+        A list of files to run. Files must end in .js and will exit after unless --shell is specified.
+
+  Examples:
+
+        Start mongosh using &apos;ships&apos; database on specified connection string:
+        $ mongosh mongodb://192.168.0.5:9999/ships
+
+  For more information on usage: https://mongodb.com/docs/mongodb-shell.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u app_mongo_user -p MongoApp2026! --authenticationDatabase bda_curso --eval &quot;db = db.getSiblingDB(&apos;bda_curso&apos;); db.ventas.insertOne({ producto: &apos;Laptop&apos;, total: 2500000, fecha: new Date() }); db.ventas.find({ producto: &apos;Laptop&apos; });&quot;
+[
+  {
+    _id: ObjectId(<font color="#26A269">&apos;6ac3351d1686973969579b28&apos;</font>),
+    producto: <font color="#26A269">&apos;Laptop&apos;</font>,
+    total: <font color="#A2734C">2500000</font>,
+    fecha: ISODate(&apos;2026-10-05T05:26:53.399Z&apos;)
+  }
+]
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u admin -p admin123 --eval &quot;db = db.getSiblingDB(&apos;bda_curso&apos;); db.system.profile.find().sort({ ts: -1 }).limit(3).forEach(printjson);&quot;
+{
+  op: <font color="#26A269">&apos;query&apos;</font>,
+  ns: <font color="#26A269">&apos;bda_curso.ventas&apos;</font>,
+  command: {
+    find: <font color="#26A269">&apos;ventas&apos;</font>,
+    filter: {
+      producto: <font color="#26A269">&apos;Laptop&apos;</font>
+    },
+    lsid: {
+      id: UUID(&apos;1365e977-9f8c-4b2b-871d-d1f6118fbcb7&apos;)
+    },
+    <font color="#26A269">&apos;$db&apos;</font>: <font color="#26A269">&apos;bda_curso&apos;</font>
+  },
+  keysExamined: <font color="#A2734C">0</font>,
+  docsExamined: <font color="#A2734C">1</font>,
+  nBatches: <font color="#A2734C">1</font>,
+  cursorExhausted: <font color="#A2734C">true</font>,
+  numYield: <font color="#A2734C">0</font>,
+  nreturned: <font color="#A2734C">1</font>,
+  queryHash: <font color="#26A269">&apos;071802F7&apos;</font>,
+  planCacheKey: <font color="#26A269">&apos;071802F7&apos;</font>,
+  queryFramework: <font color="#26A269">&apos;classic&apos;</font>,
+  locks: {
+    FeatureCompatibilityVersion: {
+      acquireCount: {
+        r: Long(<font color="#26A269">&apos;1&apos;</font>)
+      }
+    },
+    Global: {
+      acquireCount: {
+        r: Long(<font color="#26A269">&apos;1&apos;</font>)
+      }
+    }
+  },
+  flowControl: {},
+  responseLength: <font color="#A2734C">177</font>,
+  protocol: <font color="#26A269">&apos;op_msg&apos;</font>,
+  cpuNanos: <font color="#A2734C">341904</font>,
+  millis: <font color="#A2734C">0</font>,
+  planSummary: <font color="#26A269">&apos;COLLSCAN&apos;</font>,
+  planningTimeMicros: <font color="#A2734C">168</font>,
+  execStats: {
+    stage: <font color="#26A269">&apos;COLLSCAN&apos;</font>,
+    filter: {
+      producto: {
+        <font color="#26A269">&apos;$eq&apos;</font>: <font color="#26A269">&apos;Laptop&apos;</font>
+      }
+    },
+    nReturned: <font color="#A2734C">1</font>,
+    executionTimeMillisEstimate: <font color="#A2734C">0</font>,
+    works: <font color="#A2734C">2</font>,
+    advanced: <font color="#A2734C">1</font>,
+    needTime: <font color="#A2734C">0</font>,
+    needYield: <font color="#A2734C">0</font>,
+    saveState: <font color="#A2734C">0</font>,
+    restoreState: <font color="#A2734C">0</font>,
+    isEOF: <font color="#A2734C">1</font>,
+    direction: <font color="#26A269">&apos;forward&apos;</font>,
+    docsExamined: <font color="#A2734C">1</font>
+  },
+  ts: ISODate(&apos;2026-10-05T05:26:53.451Z&apos;),
+  client: <font color="#26A269">&apos;127.0.0.1&apos;</font>,
+  appName: <font color="#26A269">&apos;mongosh 2.12.0&apos;</font>,
+  allUsers: [
+    {
+      user: <font color="#26A269">&apos;app_mongo_user&apos;</font>,
+      db: <font color="#26A269">&apos;bda_curso&apos;</font>
+    }
+  ],
+  user: <font color="#26A269">&apos;app_mongo_user@bda_curso&apos;</font>
+}
+{
+  op: <font color="#26A269">&apos;insert&apos;</font>,
+  ns: <font color="#26A269">&apos;bda_curso.ventas&apos;</font>,
+  command: {
+    insert: <font color="#26A269">&apos;ventas&apos;</font>,
+    documents: [
+      {
+        producto: <font color="#26A269">&apos;Laptop&apos;</font>,
+        total: <font color="#A2734C">2500000</font>,
+        fecha: ISODate(&apos;2026-10-05T05:26:53.399Z&apos;),
+        _id: ObjectId(<font color="#26A269">&apos;6ac3351d1686973969579b28&apos;</font>)
+      }
+    ],
+    ordered: <font color="#A2734C">true</font>,
+    lsid: {
+      id: UUID(&apos;1365e977-9f8c-4b2b-871d-d1f6118fbcb7&apos;)
+    },
+    <font color="#26A269">&apos;$db&apos;</font>: <font color="#26A269">&apos;bda_curso&apos;</font>
+  },
+  ninserted: <font color="#A2734C">1</font>,
+  keysInserted: <font color="#A2734C">1</font>,
+  numYield: <font color="#A2734C">0</font>,
+  locks: {
+    ParallelBatchWriterMode: {
+      acquireCount: {
+        r: Long(<font color="#26A269">&apos;3&apos;</font>)
+      }
+    },
+    FeatureCompatibilityVersion: {
+      acquireCount: {
+        w: Long(<font color="#26A269">&apos;3&apos;</font>)
+      }
+    },
+    ReplicationStateTransition: {
+      acquireCount: {
+        w: Long(<font color="#26A269">&apos;3&apos;</font>)
+      }
+    },
+    Global: {
+      acquireCount: {
+        w: Long(<font color="#26A269">&apos;3&apos;</font>)
+      }
+    },
+    Database: {
+      acquireCount: {
+        w: Long(<font color="#26A269">&apos;3&apos;</font>)
+      }
+    },
+    Collection: {
+      acquireCount: {
+        w: Long(<font color="#26A269">&apos;3&apos;</font>)
+      }
+    },
+    Mutex: {
+      acquireCount: {
+        r: Long(<font color="#26A269">&apos;1&apos;</font>)
+      }
+    }
+  },
+  flowControl: {
+    acquireCount: Long(<font color="#26A269">&apos;3&apos;</font>)
+  },
+  responseLength: <font color="#A2734C">45</font>,
+  protocol: <font color="#26A269">&apos;op_msg&apos;</font>,
+  cpuNanos: <font color="#A2734C">9318759</font>,
+  millis: <font color="#A2734C">20</font>,
+  ts: ISODate(&apos;2026-10-05T05:26:53.443Z&apos;),
+  client: <font color="#26A269">&apos;127.0.0.1&apos;</font>,
+  appName: <font color="#26A269">&apos;mongosh 2.12.0&apos;</font>,
+  allUsers: [
+    {
+      user: <font color="#26A269">&apos;app_mongo_user&apos;</font>,
+      db: <font color="#26A269">&apos;bda_curso&apos;</font>
+    }
+  ],
+  user: <font color="#26A269">&apos;app_mongo_user@bda_curso&apos;</font>
+}
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ mkdir -p ssl
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ openssl req -new -x509 -days 365 -nodes -text -out ssl/server.crt -keyout ssl/server.key -subj &quot;/CN=localhost&quot;
+...+.......+.........+...+..+...+...+.........+....+................................+....+......+...+.....+.+........+......+......+.+..+.+++++++++++++++++++++++++++++++++++++++*..+..........+..+...+.......+...+..+++++++++++++++++++++++++++++++++++++++*.....+.+.........+...+..+......+.........+......+.........+.+......+...+..+.........+.+...+...+..............+..........+...+..................+..+......+.........+.......+.....+.+.....+...+.+.....+.+.....+.......+......+.....+......+....+......+........+.+..............+..........+...+..+.......+......+..+......+.++++++
+.................+...+...+...........+.+..+.+...............+..+...+.........+...+..........+...+.....+.+......+..+...+...+.........+..........+..+.........+....+........+.......+.....+.+.........+........+....+........+.+.....+.+........+.+.........+...+............+...+...+..+...+......+.+...+...........+...+.+............+.....+....+........+.+.................+...+....+...+........+.+...........+...+.......+.....+.......+++++++++++++++++++++++++++++++++++++++*.+..........+..+.+.........+..+...+.+..+....+...+...+.....+...+.+++++++++++++++++++++++++++++++++++++++*..+..............+.+......+.........+.....+.............+..+...+.......+........+.......+...+.....+.......+...+...+...+...............+..+...+.+......+............+..+....+..+.........+.+............+.....+......................+.....+.+...+.....+............+...+.+......+............+........+.......+.....+.......+...+......+..+...+............+............+.+.....+......+.+..+.......+...+..+.+..+............+................+..+.+......+...+.....+.......+........+.+.....+.......+........+.+.........+...........+.+.........+.....+....+..+.......+...+..+.+.........+...........+....+............+.....+................+........+....+..+.........+.......+...+............+....................+....+........+.+..+...+.+.........+.....+.+...........+.........+.........+.+.....+...................+......+........+.......+..............+....+..+.+........+......+...+...+.......+...+........+......+......++++++
+-----
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ sudo chown 999:999 ssl/server.key
+[sudo] password for santi: 
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ sudo chmod 600 ssl/server.key
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ sudo chmod 644 ssl/server.crt
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ sudo chmod 755 ssl
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 3/3
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+dNAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.8s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    6 seconds ago   Up 6 seconds   0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   6 seconds ago   Up 6 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SHOW ssl;&quot;
+ ssl 
+-----
+ on
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot; SELECT ssl_version, ssl_cipher, ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid();&quot;
+ERROR:  column &quot;ssl_version&quot; does not exist
+LINE 1:  SELECT ssl_version, ssl_cipher, ssl FROM pg_stat_ssl WHERE ...
+                ^
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql &quot;sslmode=require host=localhost dbname=bda_curso user=admin&quot; -c &quot;SELECT version, cipher, ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid();&quot;
+ version |         cipher         | ssl 
+---------+------------------------+-----
+ TLSv1.3 | TLS_AES_256_GCM_SHA384 | t
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres pg_dump -U admin -d bda_curso -Fc -f /tmp/bda_curso_backup.dump
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp bda_postgres:/tmp/bda_curso_backup.dump ./bda_curso_backup.dump
+Successfully copied 5.02kB (transferred 6.66kB) to /home/santi/bda-clase/bda_curso_backup.dump
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ ls
+bda_curso_backup.dump  custom-postgres.conf  docker-compose.yml  <font color="#12488B"><b>ssl</b></font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ ls -lh bda_curso_backup.dump
+-rw-r--r-- 1 santi santi 5.0K Oct  5 00:32 bda_curso_backup.dump
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;DROP TABLE productos;&quot;
+DROP TABLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT * FROM productos;&quot;
+ERROR:  relation &quot;productos&quot; does not exist
+LINE 1: SELECT * FROM productos;
+                      ^
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp ./bda_curso_backup.dump bda_postgres:/tmp/ docker exec -it bda_postgres pg_restore -U admin -d bda_curso --clean /tmp/bda_curso_backup.dump
+unknown shorthand flag: &apos;i&apos; in -it
+
+Usage:  docker cp [OPTIONS] CONTAINER:SRC_PATH DEST_PATH|-
+	docker cp [OPTIONS] SRC_PATH|- CONTAINER:DEST_PATH
+
+Run &apos;docker cp --help&apos; for more information
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp ./bda_curso_backup.dump bda_postgres:/tmp/ docker exec -it bda_postgres pg_restore -U admin -d bda_curso --clean ./tmp/bda_curso_backup.dump
+unknown shorthand flag: &apos;i&apos; in -it
+
+Usage:  docker cp [OPTIONS] CONTAINER:SRC_PATH DEST_PATH|-
+	docker cp [OPTIONS] SRC_PATH|- CONTAINER:DEST_PATH
+
+Run &apos;docker cp --help&apos; for more information
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp ./bda_curso_backup.dump bda_postgres:/tmp/
+Successfully copied 5.02kB (transferred 6.66kB) to bda_postgres:/tmp/
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres pg_restore -U admin -d bda_curso --clean /tmp/bda_curso_backup.dump
+pg_restore: error: could not execute query: ERROR:  index &quot;idx_productos_embedding&quot; does not exist
+Command was: DROP INDEX public.idx_productos_embedding;
+pg_restore: error: could not execute query: ERROR:  relation &quot;public.productos&quot; does not exist
+Command was: ALTER TABLE ONLY public.productos DROP CONSTRAINT productos_pkey;
+pg_restore: error: could not execute query: ERROR:  relation &quot;public.productos&quot; does not exist
+Command was: ALTER TABLE public.productos ALTER COLUMN id DROP DEFAULT;
+pg_restore: error: could not execute query: ERROR:  sequence &quot;productos_id_seq&quot; does not exist
+Command was: DROP SEQUENCE public.productos_id_seq;
+pg_restore: error: could not execute query: ERROR:  table &quot;productos&quot; does not exist
+Command was: DROP TABLE public.productos;
+pg_restore: warning: errors ignored on restore: 5
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT COUNT(*) FROM productos;&quot;
+ count 
+-------
+     5
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongodump -u admin -p admin123 --db bda_curso --out /tmp/mongo_backup
+2026-10-05T05:39:25.500+0000	Failed: can&apos;t create session: failed to connect to mongodb://localhost/: connection() error occurred during connection handshake: auth error: sasl conversation error: unable to authenticate using mechanism &quot;SCRAM-SHA-1&quot;: (AuthenticationFailed) Authentication failed.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongodump -u admin -p admin123 --authenticationDatabase bda_curso --out /tmp/mongo_backup
+2026-10-05T05:40:24.849+0000	Failed: can&apos;t create session: failed to connect to mongodb://localhost/: connection() error occurred during connection handshake: auth error: sasl conversation error: unable to authenticate using mechanism &quot;SCRAM-SHA-1&quot;: (AuthenticationFailed) Authentication failed.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongodump -u admin -p admin123 --authenticationDatabase admin --db bda_curso --out /tmp/mongo_backup
+2026-10-05T05:41:21.244+0000	writing `bda_curso.test` to `/tmp/mongo_backup/bda_curso/test.bson`
+2026-10-05T05:41:21.244+0000	writing `bda_curso.ventas` to `/tmp/mongo_backup/bda_curso/ventas.bson`
+2026-10-05T05:41:21.251+0000	done dumping `bda_curso.test` (1 document)
+2026-10-05T05:41:21.254+0000	done dumping `bda_curso.ventas` (1 document)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp bda_mongo:/tmp/mongo_backup ./mongo_backup
+Successfully copied 7.17kB to /home/santi/bda-clase/mongo_backup
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosg -U admin -p admin123 --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).ventas.drop()&quot;
+OCI runtime exec failed: exec failed: unable to start container process: exec: &quot;mongosg&quot;: executable file not found in $PATH
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -U admin -p admin123 --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).ventas.drop()&quot;
+MongoshUnimplementedError: [COMMON-10001]   <font color="#C01C28"><b>Error parsing command line: unrecognized option:</b></font> <b>-U</b>
+        
+  $ mongosh [options] [db address] [file names (ending in .js or .mongodb)]
+
+  Options:
+
+    -h, --help                                 Show this usage information
+    -f, --file [arg]                           Load the specified mongosh script
+        --host [arg]                           Server to connect to
+        --port [arg]                           Port to connect to
+        --build-info                           Show build information
+        --version                              Show version information
+        --quiet                                Silence output from the shell during the connection process
+        --shell                                Run the shell after executing files
+        --nodb                                 Don&apos;t connect to mongod on startup - no &apos;db address&apos; [arg] expected
+        --norc                                 Will not run the &apos;.mongoshrc.js&apos; file on start up
+        --eval [arg]                           Evaluate javascript
+        --json[=canonical|relaxed]             Print result of --eval as Extended JSON, including errors
+        --retryWrites[=true|false]             Automatically retry write operations upon transient network errors (Default: true)
+        --deep-inspect[=true|false]           Force full depth inspection of server results (default: true if in interactive mode)
+
+  Authentication Options:
+
+    -u, --username [arg]                       Username for authentication
+    -p, --password [arg]                       Password for authentication
+        --authenticationDatabase [arg]         User source (defaults to dbname)
+        --authenticationMechanism [arg]        Authentication mechanism
+        --awsIamSessionToken [arg]             AWS IAM Temporary Session Token ID
+        --gssapiServiceName [arg]              Service name to use when authenticating using GSSAPI/Kerberos
+        --sspiHostnameCanonicalization [arg]   Specify the SSPI hostname canonicalization (none or forward, available on Windows)
+        --sspiRealmOverride [arg]              Specify the SSPI server realm (available on Windows)
+
+  TLS Options:
+
+        --tls                                  Use TLS for all connections
+        --tlsCertificateKeyFile [arg]          PEM certificate/key file for TLS
+        --tlsCertificateKeyFilePassword [arg]  Password for key in PEM file for TLS
+        --tlsCAFile [arg]                      Certificate Authority file for TLS
+        --tlsAllowInvalidHostnames             Allow connections to servers with non-matching hostnames
+        --tlsAllowInvalidCertificates          Allow connections to servers with invalid certificates
+        --tlsCertificateSelector [arg]         TLS Certificate in system store (Windows and macOS only)
+        --tlsCRLFile [arg]                     Specifies the .pem file that contains the Certificate Revocation List
+        --tlsDisabledProtocols [arg]           Comma separated list of TLS protocols to disable [TLS1_0,TLS1_1,TLS1_2]
+        --tlsFIPSMode                          Enable the system TLS library&apos;s FIPS mode
+
+  API version options:
+
+        --apiVersion [arg]                     Specifies the API version to connect with
+        --apiStrict                            Use strict API version mode
+        --apiDeprecationErrors                 Fail deprecated commands for the specified API version
+
+  FLE Options:
+
+        --awsAccessKeyId [arg]                 AWS Access Key for FLE Amazon KMS
+        --awsSecretAccessKey [arg]             AWS Secret Key for FLE Amazon KMS
+        --awsSessionToken [arg]                Optional AWS Session Token ID
+        --keyVaultNamespace [arg]              database.collection to store encrypted FLE parameters
+        --kmsURL [arg]                         Test parameter to override the URL of the KMS endpoint
+
+  OIDC auth options:
+
+        --oidcFlows[=auth-code,device-auth]    Supported OIDC auth flows
+        --oidcRedirectUri[=url]                Local auth code flow redirect URL [http://localhost:27097/redirect]
+        --oidcTrustedEndpoint                  Treat the cluster/database mongosh as a trusted endpoint
+        --oidcIdTokenAsAccessToken             Use ID tokens in place of access tokens for auth
+        --oidcDumpTokens[=mode]                Debug OIDC by printing tokens to mongosh&apos;s output [redacted|include-secrets]
+        --oidcNoNonce                          Don&apos;t send a nonce argument in the OIDC auth request
+
+  DB Address Examples:
+
+        foo                                    Foo database on local machine
+        192.168.0.5/foo                        Foo database on 192.168.0.5 machine
+        192.168.0.5:9999/foo                   Foo database on 192.168.0.5 machine on port 9999
+        mongodb://192.168.0.5:9999/foo         Connection string URI can also be used
+
+  File Names:
+
+        A list of files to run. Files must end in .js and will exit after unless --shell is specified.
+
+  Examples:
+
+        Start mongosh using &apos;ships&apos; database on specified connection string:
+        $ mongosh mongodb://192.168.0.5:9999/ships
+
+  For more information on usage: https://mongodb.com/docs/mongodb-shell.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u admin -p admin123 --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).ventas.drop()&quot;
+<font color="#A2734C">true</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp ./mongo_backup bda_mongo:/tmp/ &amp;&amp; docker exec -it bda_mongo mongorestore -u admin -p admin123 --db bda_curso /tmp/mongo_backup/bda_curso
+Successfully copied 531B (transferred 7.17kB) to bda_mongo:/tmp/
+2026-10-05T05:42:51.565+0000	error connecting to host: failed to connect to mongodb://localhost/: connection() error occurred during connection handshake: auth error: sasl conversation error: unable to authenticate using mechanism &quot;SCRAM-SHA-1&quot;: (AuthenticationFailed) Authentication failed.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp ./mongo_backup bda_mongo:/tmp/ &amp;&amp; docker exec -it bda_mongo mongorestore -u admin -p admin123 --authenticationDatabase admin --db bda_curso /tmp/mongo_backup/bda_curso
+Successfully copied 531B (transferred 7.17kB) to bda_mongo:/tmp/
+2026-10-05T05:43:30.922+0000	The --db and --collection flags are deprecated for this use-case; please use --nsInclude instead, i.e. with --nsInclude=${DATABASE}.${COLLECTION}
+2026-10-05T05:43:30.923+0000	building a list of collections to restore from `/tmp/mongo_backup/bda_curso` dir
+2026-10-05T05:43:30.923+0000	don&apos;t know what to do with file `/tmp/mongo_backup/bda_curso/prelude.json`, skipping...
+2026-10-05T05:43:30.923+0000	reading metadata for `bda_curso.test` from `/tmp/mongo_backup/bda_curso/test.metadata.json`
+2026-10-05T05:43:30.924+0000	reading metadata for `bda_curso.ventas` from `/tmp/mongo_backup/bda_curso/ventas.metadata.json`
+2026-10-05T05:43:30.926+0000	restoring to existing collection `bda_curso.test` without dropping
+2026-10-05T05:43:30.926+0000	restoring `bda_curso.test` from `/tmp/mongo_backup/bda_curso/test.bson`
+2026-10-05T05:43:30.946+0000	continuing through error: E11000 duplicate key error collection: bda_curso.test index: _id_ dup key: { _id: ObjectId(&apos;6ac32e355e1892f8ff04878c&apos;) }
+2026-10-05T05:43:30.946+0000	finished restoring `bda_curso.test` (0 documents, 1 failure)
+2026-10-05T05:43:30.958+0000	restoring `bda_curso.ventas` from `/tmp/mongo_backup/bda_curso/ventas.bson`
+2026-10-05T05:43:30.970+0000	finished restoring `bda_curso.ventas` (1 document, 0 failures)
+2026-10-05T05:43:30.970+0000	no indexes to restore for collection `bda_curso.test`
+2026-10-05T05:43:30.970+0000	no indexes to restore for collection `bda_curso.ventas`
+2026-10-05T05:43:30.970+0000	1 document(s) restored successfully. 1 document(s) failed to restore.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo mongosh -u admin -p admin123 --eval &quot;db.getSiblingDB(&apos;bda_curso&apos;).ventas.countDocuments()&quot;
+<font color="#A2734C">1</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 3/3
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.4s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.5s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Removed</font>                                                                                                              <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ echo &quot;Until here execution for Clase 3. Taller práctico.pdf&quot;
+Until here execution for Clase 3. Taller práctico.pdf
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ 
+</pre>

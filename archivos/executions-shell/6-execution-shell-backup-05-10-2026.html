@@ -1,0 +1,78 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -t bda_postgres pg_dumpall -U admin -f /tmp/postgres_full_backup.sql
+Error response from daemon: container 13b72ef785ba9498ab749998eeb847f52c87b6a900a70d2f099999de465e0e7b is not running
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME                   IMAGE                    COMMAND                  SERVICE            CREATED          STATUS          PORTS
+bda_mongo_rs1          mongo:7                  &quot;docker-entrypoint.s…&quot;   mongo-rs1          37 minutes ago   Up 32 minutes   27017/tcp, 0.0.0.0:27018-&gt;27018/tcp, [::]:27018-&gt;27018/tcp
+bda_mongo_rs2          mongo:7                  &quot;docker-entrypoint.s…&quot;   mongo-rs2          37 minutes ago   Up 37 minutes   27017/tcp, 0.0.0.0:27019-&gt;27019/tcp, [::]:27019-&gt;27019/tcp
+bda_mongo_rs3          mongo:7                  &quot;docker-entrypoint.s…&quot;   mongo-rs3          37 minutes ago   Up 37 minutes   27017/tcp, 0.0.0.0:27020-&gt;27020/tcp, [::]:27020-&gt;27020/tcp
+bda_postgres_replica   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres-replica   56 minutes ago   Up 43 minutes   5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose down
+[+] down 6/6
+ <font color="#26A269">✔</font> Container bda_mongo_rs2        <font color="#26A269">Removed</font>                                                                                                        <font color="#12488B">10.6s</font>
+ <font color="#26A269">✔</font> Container bda_postgres         <font color="#26A269">Removed</font>                                                                                                         <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres_replica <font color="#26A269">Removed</font>                                                                                                         <font color="#12488B">0.3s</font>
+ <font color="#26A269">✔</font> Container bda_mongo_rs1        <font color="#26A269">Removed</font>                                                                                                        <font color="#12488B">10.7s</font>
+ <font color="#26A269">✔</font> Container bda_mongo_rs3        <font color="#26A269">Removed</font>                                                                                                        <font color="#12488B">10.5s</font>
+ <font color="#26A269">✔</font> Network bda-clase_default      <font color="#26A269">Removed</font>                                                                                                         <font color="#12488B">0.2s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d bda_postgres
+no such service: bda_postgres
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d postgres
+<font color="#A2734C">WARN</font>[0000] Found orphan containers (bda_mongo) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up. 
+[+] up 2/2
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.8s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED          STATUS          PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   15 seconds ago   Up 15 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -t bda_postgres pg_dumpall -U admin -f /tmp/postgres_full_backup.sql
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp bda_postgres:/tmp/postgres_full_backup.sql ./postgres_full_backup.sql
+Successfully copied 7.65kB (transferred 9.22kB) to /home/santi/bda-clase/postgres_full_backup.sql
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d mongo-rs1
+<font color="#A2734C">WARN</font>[0000] Found orphan containers (bda_mongo) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up. 
+[+] up 1/1
+ <font color="#26A269">✔</font> Container bda_mongo_rs1 <font color="#26A269">Started</font>                                                                                                                <font color="#12488B">0.6s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -t bda_mongo_rs1 mongodump --port 27018 --out /tmp/mongo_rs_backup
+2026-10-06T02:17:36.699+0000	writing `admin.system.version` to `/tmp/mongo_rs_backup/admin/system.version.bson`
+2026-10-06T02:17:36.703+0000	done dumping `admin.system.version` (1 document)
+2026-10-06T02:17:36.705+0000	writing `tienda.ordenes` to `/tmp/mongo_rs_backup/tienda/ordenes.bson`
+2026-10-06T02:17:36.709+0000	done dumping `tienda.ordenes` (2 documents)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker cp bda_mongo_rs1:/tmp/mongo_rs_backup ./mongo_rs_backup
+Successfully copied 7.68kB to /home/santi/bda-clase/mongo_rs_backup
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ sudo tar -czvf configuracion_bda_clase.tar.gz docker-compose.yml custom-postgres.conf ssl/ .env
+[sudo] password for santi: 
+docker-compose.yml
+custom-postgres.conf
+ssl/
+ssl/server.key
+ssl/server.crt
+.env
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cd ..
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~</b></font>$ sudo tar -czvf backup-full-05-10-2026.tar.gz ./bda-clase
+./bda-clase/
+./bda-clase/docker-compose.yml
+./bda-clase/.env
+./bda-clase/.gitignore
+./bda-clase/custom-postgres.conf
+./bda-clase/postgres_full_backup.sql
+./bda-clase/configuracion_bda_clase.tar.gz
+./bda-clase/mongo_backup/
+./bda-clase/mongo_backup/bda_curso/
+./bda-clase/mongo_backup/bda_curso/test.metadata.json
+./bda-clase/mongo_backup/bda_curso/prelude.json
+./bda-clase/mongo_backup/bda_curso/test.bson
+./bda-clase/mongo_backup/bda_curso/ventas.bson
+./bda-clase/mongo_backup/bda_curso/ventas.metadata.json
+./bda-clase/bda_curso_backup.dump
+./bda-clase/ssl/
+./bda-clase/ssl/server.key
+./bda-clase/ssl/server.crt
+./bda-clase/mongo_rs_backup/
+./bda-clase/mongo_rs_backup/prelude.json
+./bda-clase/mongo_rs_backup/tienda/
+./bda-clase/mongo_rs_backup/tienda/ordenes.bson
+./bda-clase/mongo_rs_backup/tienda/ordenes.metadata.json
+./bda-clase/mongo_rs_backup/admin/
+./bda-clase/mongo_rs_backup/admin/system.version.bson
+./bda-clase/mongo_rs_backup/admin/system.version.metadata.json
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~</b></font>$ 
+</pre>

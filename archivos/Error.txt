@@ -1,0 +1,5 @@
+mel@Mel bda-clase % docker compose up -d
+failed to parse /Users/mel/bda-clase/docker-compose.yml: yaml: construct errors: line 1: line 15: mapping key "image" already defined at line 3
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"

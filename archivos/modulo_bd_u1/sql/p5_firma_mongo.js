@@ -1,0 +1,3 @@
+// Parcial ABD 2026-2 - Firma de MongoDB (Ticket 5)
+// Pegue esta línea en la consola del grupo (consola.sh), cambiando SU_CODIGO:
+(function(c){const d=db.getSiblingDB('parcial').pedidos_rs;const s=rs.status();const p=s.members.find(m=>m.stateStr==='PRIMARY');const ids=d.find({codigo:c},{_id:1}).sort({_id:1}).toArray().map(x=>String(x._id)).join(',');const h=require('crypto').createHash('md5').update(c+'|'+ids).digest('hex').slice(0,12);print(['FIRMA_MONGO',c,'antes='+d.countDocuments({codigo:c,fase:'antes'}),'despues='+d.countDocuments({codigo:c,fase:'despues'}),'primario='+(p?p.name:'ninguno'),'term='+s.term,s.members.map(m=>m.name.split(':')[0]+'='+m.stateStr).join(','),h].join('|'));})('SU_CODIGO')

@@ -1,0 +1,185 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres pgbench -U estudiante -n -f /sql/3_2_oltp.sql -c 4 -T 60 -P 5 tienda
+pgbench (16.15 (Debian 16.15-1.pgdg13+2))
+progress: 5.0 s, 2325.5 tps, lat 1.700 ms stddev 1.173, 0 failed
+progress: 10.0 s, 4356.3 tps, lat 0.909 ms stddev 2.512, 0 failed
+progress: 15.0 s, 5130.2 tps, lat 0.771 ms stddev 2.861, 0 failed
+progress: 20.0 s, 4773.4 tps, lat 0.829 ms stddev 2.559, 0 failed
+progress: 25.0 s, 3600.8 tps, lat 1.099 ms stddev 1.889, 0 failed
+progress: 30.0 s, 4310.4 tps, lat 0.918 ms stddev 2.434, 0 failed
+progress: 35.0 s, 5094.2 tps, lat 0.776 ms stddev 2.722, 0 failed
+progress: 40.0 s, 4942.0 tps, lat 0.801 ms stddev 2.744, 0 failed
+progress: 45.0 s, 2674.0 tps, lat 1.488 ms stddev 5.366, 0 failed
+progress: 50.0 s, 2190.9 tps, lat 1.811 ms stddev 5.438, 0 failed
+progress: 55.0 s, 2710.7 tps, lat 1.469 ms stddev 5.607, 0 failed
+progress: 60.0 s, 2282.6 tps, lat 1.738 ms stddev 5.430, 0 failed
+transaction type: /sql/3_2_oltp.sql
+scaling factor: 1
+query mode: simple
+number of clients: 4
+number of threads: 1
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 221959
+number of failed transactions: 0 (0.000%)
+latency average = 1.071 ms
+latency stddev = 3.414 ms
+initial connection time = 27.369 ms
+tps = 3700.940886 (without initial connection time)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose run --rm python python /scripts/postgres/extraccion.py offset
+Container modulo_bd_u3-python-run-277fc4ee91e2 <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-277fc4ee91e2 <font color="#26A269">Created</font> 
+Estrategia: offset   (lote de 10.000 filas)
+   página   1:   0.08 s
+   página  40:   0.11 s
+   página  80:   0.17 s
+   página 120:   0.23 s
+   página 160:   0.33 s
+   página 200:   0.47 s
+   filas extraídas : 2.000.000
+   tiempo total    : 45.8 s
+   memoria máxima  : 102 MB
+   archivo         : /salidas/pedidos_offset.parquet  (24.7 MB)
+   verificación    : suma de id_pedido = 2000001000000
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose run --rm python python /scripts/postgres/extraccion.py keyset
+Container modulo_bd_u3-python-run-64b436511c2a <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-64b436511c2a <font color="#26A269">Created</font> 
+Estrategia: keyset   (lote de 10.000 filas)
+Traceback (most recent call last):
+  File &quot;/scripts/postgres/extraccion.py&quot;, line 140, in &lt;module&gt;
+    main()
+  File &quot;/scripts/postgres/extraccion.py&quot;, line 125, in main
+    filas = ESTRATEGIAS[nombre](conn, escritor)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/scripts/postgres/extraccion.py&quot;, line 80, in por_keyset
+    raise NotImplementedError(&quot;Falta escribir la consulta de por_keyset (vea la TAREA en el código)&quot;)
+NotImplementedError: Falta escribir la consulta de por_keyset (vea la TAREA en el código)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose run --rm python python /scripts/postgres/extraccion.py keyset
+Container modulo_bd_u3-python-run-f9aff83d149c <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-f9aff83d149c <font color="#26A269">Created</font> 
+Estrategia: keyset   (lote de 10.000 filas)
+   página   1:   0.06 s
+   página  40:   0.05 s
+   página  80:   0.06 s
+   página 120:   0.05 s
+   página 160:   0.05 s
+   página 200:   0.05 s
+   filas extraídas : 2.000.000
+   tiempo total    : 10.7 s
+   memoria máxima  : 102 MB
+   archivo         : /salidas/pedidos_keyset.parquet  (24.7 MB)
+   verificación    : suma de id_pedido = 2000001000000
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose run --rm python python /scripts/postgres/extraccion.py offsetdocker compose run --rm python python /scripts/postgres/extraccion.py copy
+Container modulo_bd_u3-python-run-ea6be2028bbf <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-ea6be2028bbf <font color="#26A269">Created</font> 
+Uso: python extraccion.py [offset | keyset | copy]
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose run --rm python python /scripts/postgres/extraccion.py copy
+Container modulo_bd_u3-python-run-83f3ba47f949 <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-83f3ba47f949 <font color="#26A269">Created</font> 
+Estrategia: copy   (lote de 10.000 filas)
+   filas extraídas : 2.000.000
+   tiempo total    : 9.9 s
+   memoria máxima  : 173 MB
+   archivo         : /salidas/pedidos_copy.parquet  (24.8 MB)
+   verificación    : suma de id_pedido = 2000001000000
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose run --rm -e LOTE=50000 python python /scripts/postgres/extraccion.py offset
+Container modulo_bd_u3-python-run-2abf78ddc478 <font color="#26A269">Creating</font> 
+Container modulo_bd_u3-python-run-2abf78ddc478 <font color="#26A269">Created</font> 
+Estrategia: offset   (lote de 50.000 filas)
+   página   1:   0.27 s
+   página  40:   0.74 s
+   filas extraídas : 2.000.000
+   tiempo total    : 18.7 s
+   memoria máxima  : 175 MB
+   archivo         : /salidas/pedidos_offset.parquet  (24.4 MB)
+   verificación    : suma de id_pedido = 2000001000000
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;\timing on&quot; -f /sql/3_2_consulta_pesada.sql
+Timing is on.
+ clientes | frecuencia_media | pct_recompra 
+----------+------------------+--------------
+   199690 |             8.07 |         26.3
+(1 row)
+
+Time: 3836.054 ms (00:03.836)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;\timing on&quot; -f /sql/3_2_vista_materializada.sql
+Timing is on.
+psql:/sql/3_2_vista_materializada.sql:11: NOTICE:  materialized view &quot;mv_dataset_recompra&quot; does not exist, skipping
+DROP MATERIALIZED VIEW
+Time: 1.746 ms
+SELECT 199690
+Time: 9155.163 ms (00:09.155)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# \timing on
+Timing is on.
+tienda=# SELECT count(*) AS clientes, round(avg(frecuencia), 2) AS frecuencia_media,
+       round(100.0 * avg(recompra_30d::int), 1) AS pct_recompra
+FROM tienda.mv_dataset_recompra;
+ clientes | frecuencia_media | pct_recompra 
+----------+------------------+--------------
+   199690 |             8.07 |         26.3
+(1 row)
+
+Time: 47.370 ms
+tienda=# REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra;
+ERROR:  cannot refresh materialized view &quot;tienda.mv_dataset_recompra&quot; concurrently
+HINT:  Create a unique index with no WHERE clause on one or more columns of the materialized view.
+Time: 3.542 ms
+tienda=# \d tienda.mv_dataset_recompra
+            Materialized view &quot;tienda.mv_dataset_recompra&quot;
+          Column           |  Type   | Collation | Nullable | Default 
+---------------------------+---------+-----------+----------+---------
+ id_cliente                | integer |           |          | 
+ frecuencia                | bigint  |           |          | 
+ monto_total               | numeric |           |          | 
+ ticket_promedio           | numeric |           |          | 
+ recencia_dias             | integer |           |          | 
+ pct_pedidos_con_descuento | numeric |           |          | 
+ recompra_30d              | boolean |           |          | 
+
+tienda=# CREATE UNIQUE INDEX ix_mv_dataset_recompra_cliente ON tienda.mv_dataset_recompra (id_cliente);
+CREATE INDEX
+Time: 167.650 ms
+tienda=# REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra;
+REFRESH MATERIALIZED VIEW
+Time: 12979.633 ms (00:12.980)
+tienda=# REFRESH MATERIALIZED VIEW tienda.mv_dataset_recompra;
+REFRESH MATERIALIZED VIEW
+Time: 9272.984 ms (00:09.273)
+tienda=# BEGIN;
+REFRESH MATERIALIZED VIEW tienda.mv_dataset_recompra;
+BEGIN
+Time: 0.337 ms
+REFRESH MATERIALIZED VIEW
+Time: 10137.801 ms (00:10.138)
+tienda=*# COMMIT;
+COMMIT
+Time: 10.405 ms
+tienda=# BEGIN;
+REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra;
+BEGIN
+Time: 0.452 ms
+REFRESH MATERIALIZED VIEW
+Time: 13676.469 ms (00:13.676)
+tienda=*# COMMIT;
+COMMIT
+Time: 7.032 ms
+tienda=# BEGIN;
+REFRESH MATERIALIZED VIEW CONCURRENTLY tienda.mv_dataset_recompra;
+BEGIN
+Time: 0.391 ms
+REFRESH MATERIALIZED VIEW
+Time: 13384.882 ms (00:13.385)
+tienda=*# COMMIT;
+COMMIT
+Time: 9.610 ms
+tienda=# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/firma.sql
+FIRMA|55296|base=7694757824668659748|iniciada=2026-10-10 00:46|fecha=2026-10-10 02:53|verificacion=5dc553654e
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/firma.sql
+FIRMA|55296|base=7694757824668659748|iniciada=2026-10-10 00:46|fecha=2026-10-10 02:58|verificacion=5dc553654e
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ 
+</pre>

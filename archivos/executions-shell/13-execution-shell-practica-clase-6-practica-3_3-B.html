@@ -1,0 +1,63 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# \echo Terminal B
+Terminal B
+tienda=# BEGIN;
+BEGIN
+tienda=*# SELECT existencias FROM
+tienda.inventario WHERE
+id_producto = 1;
+ existencias 
+-------------
+          10
+(1 row)
+
+tienda=*# UPDATE tienda.inventario
+SET existencias = 9 WHERE
+id_producto = 1;
+UPDATE 1
+tienda=*# COMMIT;
+COMMIT
+tienda=# BEGIN;
+BEGIN
+tienda=*# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 1;
+UPDATE 1
+tienda=*# COMMIT;
+COMMIT
+tienda=# BEGIN;
+BEGIN
+tienda=*# SELECT existencias FROM
+tienda.inventario WHERE
+id_producto = 1 FOR
+UPDATE;
+ existencias 
+-------------
+           9
+(1 row)
+
+tienda=*# UPDATE tienda.inventario SET existencias = 8 WHERE id_producto = 1;
+UPDATE 1
+tienda=*# COMMIT;
+COMMIT
+tienda=# \echo Fin escenario 2
+
+Fin escenario 2
+tienda=# 
+tienda=# BEGIN;
+BEGIN
+tienda=*# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 2;
+UPDATE 1
+tienda=*# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 1;
+ERROR:  deadlock detected
+DETAIL:  Process 46 waits for ShareLock on transaction 817; blocked by process 39.
+Process 39 waits for ShareLock on transaction 818; blocked by process 46.
+HINT:  See server log for query details.
+CONTEXT:  while updating tuple (0,102) in relation &quot;inventario&quot;
+tienda=!# ROLLBACK;
+ROLLBACK
+tienda=#
+tienda=# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 1;
+UPDATE 1
+tienda=# </pre>

@@ -1,0 +1,1488 @@
+id_resena,id_pedido,id_producto,calificacion,texto,fecha_resena
+1,1,20,5,Buena relación calidad precio.,2024-01-13
+2,8,42,5,Cumple con lo prometido.,2024-06-10
+3,10,26,4,Cumple con lo prometido.,2024-07-02
+4,12,36,4,Buena relación calidad precio.,2024-10-02
+5,14,66,4,Cumple con lo prometido.,2024-12-02
+6,19,30,5,"Me encantó, volvería a comprar.",2025-03-12
+7,26,70,3,"Está bien, nada especial.",2025-06-13
+8,36,34,3,El producto es correcto pero la entrega tardó.,2025-11-22
+9,37,30,2,Muy caro para lo que ofrece.,2025-12-17
+10,41,86,5,El empaque venía perfecto y el producto funciona muy bien.,2025-03-01
+11,45,17,2,Muy caro para lo que ofrece.,2025-10-31
+12,49,16,4,Cumple con lo prometido.,2024-07-22
+13,49,42,5,"Excelente producto, llegó antes de lo esperado.",2024-07-13
+14,50,35,5,"Me encantó, volvería a comprar.",2024-08-20
+15,50,33,4,"Excelente producto, llegó antes de lo esperado.",2024-08-08
+16,51,25,5,Cumple con lo prometido.,2025-01-23
+17,55,43,5,"Me encantó, volvería a comprar.",2025-09-06
+18,58,78,4,Buena relación calidad precio.,2024-07-17
+19,66,79,3,"Normal, hace lo que dice.",2025-01-17
+20,76,13,3,"Normal, hace lo que dice.",2024-09-28
+21,77,53,5,Cumple con lo prometido.,2024-10-25
+22,85,13,5,"Excelente producto, llegó antes de lo esperado.",2025-11-11
+23,88,3,3,El producto es correcto pero la entrega tardó.,2024-04-09
+24,88,37,5,El empaque venía perfecto y el producto funciona muy bien.,2024-03-21
+25,90,70,5,"Muy buena calidad, lo recomiendo.",2024-03-27
+26,90,31,5,Buena relación calidad precio.,2024-04-09
+27,90,88,4,El empaque venía perfecto y el producto funciona muy bien.,2024-04-05
+28,93,42,4,"Me encantó, volvería a comprar.",2024-06-11
+29,97,48,3,El producto es correcto pero la entrega tardó.,2024-10-28
+30,99,47,4,El empaque venía perfecto y el producto funciona muy bien.,2024-11-14
+31,101,41,5,Buena relación calidad precio.,2025-01-13
+32,103,26,4,"Excelente producto, llegó antes de lo esperado.",2025-02-13
+33,103,37,1,Muy caro para lo que ofrece.,2025-02-09
+34,105,15,3,"Normal, hace lo que dice.",2025-03-25
+35,109,5,5,"Muy buena calidad, lo recomiendo.",2025-05-30
+36,110,42,4,Cumple con lo prometido.,2025-09-21
+37,116,76,5,Cumple con lo prometido.,2024-01-25
+38,117,50,5,Cumple con lo prometido.,2024-11-12
+39,124,3,4,"Me encantó, volvería a comprar.",2025-11-14
+40,125,15,3,"Normal, hace lo que dice.",2025-12-13
+41,125,77,4,"Excelente producto, llegó antes de lo esperado.",2025-12-20
+42,126,68,3,"Normal, hace lo que dice.",2024-06-23
+43,128,72,2,"Mala calidad, se dañó en pocos días.",2024-11-26
+44,129,69,5,Buena relación calidad precio.,2025-01-07
+45,130,68,2,"Mala calidad, se dañó en pocos días.",2025-01-08
+46,132,20,4,Cumple con lo prometido.,2025-03-26
+47,133,26,3,"Cumple, aunque esperaba un poco más.",2025-04-03
+48,134,66,4,"Excelente producto, llegó antes de lo esperado.",2025-04-14
+49,136,19,2,Llegó dañado y el cambio fue demorado.,2025-07-21
+50,143,41,1,Llegó dañado y el cambio fue demorado.,2024-08-16
+51,146,81,2,"Mala calidad, se dañó en pocos días.",2024-11-14
+52,151,71,4,Buena relación calidad precio.,2025-12-21
+53,156,11,5,"Muy buena calidad, lo recomiendo.",2026-01-01
+54,158,63,4,"Muy buena calidad, lo recomiendo.",2024-05-04
+55,165,53,5,Buena relación calidad precio.,2024-07-12
+56,173,30,5,"Excelente producto, llegó antes de lo esperado.",2024-04-29
+57,176,31,4,"Excelente producto, llegó antes de lo esperado.",2024-10-17
+58,181,70,5,"Excelente producto, llegó antes de lo esperado.",2025-04-24
+59,186,76,4,"Muy buena calidad, lo recomiendo.",2025-11-03
+60,187,43,5,"Excelente producto, llegó antes de lo esperado.",2025-12-12
+61,191,57,3,"Está bien, nada especial.",2024-12-24
+62,197,87,4,"Muy buena calidad, lo recomiendo.",2025-01-12
+63,203,51,5,"Excelente producto, llegó antes de lo esperado.",2024-01-20
+64,204,19,5,"Excelente producto, llegó antes de lo esperado.",2024-02-03
+65,205,7,4,"Muy buena calidad, lo recomiendo.",2024-02-01
+66,207,34,3,El producto es correcto pero la entrega tardó.,2024-05-20
+67,208,48,3,"Cumple, aunque esperaba un poco más.",2024-06-25
+68,217,68,3,El producto es correcto pero la entrega tardó.,2024-08-06
+69,221,84,4,"Me encantó, volvería a comprar.",2024-10-25
+70,227,83,4,El empaque venía perfecto y el producto funciona muy bien.,2025-01-24
+71,228,67,5,"Excelente producto, llegó antes de lo esperado.",2025-01-29
+72,232,84,4,"Muy buena calidad, lo recomiendo.",2025-03-08
+73,232,83,4,"Excelente producto, llegó antes de lo esperado.",2025-03-04
+74,233,81,5,Buena relación calidad precio.,2025-04-09
+75,234,88,3,El producto es correcto pero la entrega tardó.,2025-04-05
+76,236,87,5,Buena relación calidad precio.,2025-04-08
+77,239,83,4,"Me encantó, volvería a comprar.",2025-04-27
+78,241,75,4,"Me encantó, volvería a comprar.",2025-08-17
+79,244,88,5,Cumple con lo prometido.,2025-10-07
+80,246,82,4,"Me encantó, volvería a comprar.",2025-09-28
+81,250,82,4,"Me encantó, volvería a comprar.",2024-08-12
+82,253,71,3,"Cumple, aunque esperaba un poco más.",2025-01-28
+83,255,67,4,El empaque venía perfecto y el producto funciona muy bien.,2025-07-07
+84,256,74,3,El producto es correcto pero la entrega tardó.,2025-09-12
+85,265,84,2,Llegó dañado y el cambio fue demorado.,2024-07-07
+86,266,43,4,Cumple con lo prometido.,2024-09-09
+87,272,82,5,"Muy buena calidad, lo recomiendo.",2025-05-26
+88,274,30,5,"Muy buena calidad, lo recomiendo.",2025-08-24
+89,275,85,4,Buena relación calidad precio.,2025-09-14
+90,277,81,5,"Muy buena calidad, lo recomiendo.",2025-11-06
+91,281,18,5,Cumple con lo prometido.,2025-06-20
+92,283,12,4,"Me encantó, volvería a comprar.",2025-07-26
+93,298,63,4,Cumple con lo prometido.,2025-09-26
+94,298,57,4,Cumple con lo prometido.,2025-10-01
+95,300,6,3,"Cumple, aunque esperaba un poco más.",2025-11-13
+96,304,66,5,"Me encantó, volvería a comprar.",2025-12-23
+97,304,42,1,No corresponde a la descripción.,2026-01-01
+98,308,81,3,"Normal, hace lo que dice.",2025-10-04
+99,310,73,5,Buena relación calidad precio.,2024-04-30
+100,319,1,4,Buena relación calidad precio.,2024-08-19
+101,323,77,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-11
+102,323,78,3,"Cumple, aunque esperaba un poco más.",2025-04-07
+103,326,78,2,El pedido llegó incompleto.,2025-09-14
+104,337,45,4,"Muy buena calidad, lo recomiendo.",2025-08-25
+105,338,87,4,El empaque venía perfecto y el producto funciona muy bien.,2024-01-27
+106,344,19,4,"Me encantó, volvería a comprar.",2024-07-19
+107,348,30,3,"Normal, hace lo que dice.",2024-08-27
+108,349,54,4,"Me encantó, volvería a comprar.",2024-09-29
+109,350,16,5,"Excelente producto, llegó antes de lo esperado.",2024-10-07
+110,351,8,1,Llegó dañado y el cambio fue demorado.,2024-10-21
+111,353,48,4,El empaque venía perfecto y el producto funciona muy bien.,2024-12-12
+112,354,84,2,El pedido llegó incompleto.,2025-01-07
+113,355,82,2,"Mala calidad, se dañó en pocos días.",2025-02-11
+114,356,87,1,El pedido llegó incompleto.,2025-02-20
+115,357,68,4,Buena relación calidad precio.,2025-02-26
+116,358,88,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-28
+117,358,82,4,"Muy buena calidad, lo recomiendo.",2025-04-26
+118,373,85,4,"Me encantó, volvería a comprar.",2024-11-19
+119,377,23,3,El producto es correcto pero la entrega tardó.,2025-02-01
+120,378,88,5,Buena relación calidad precio.,2025-03-18
+121,383,54,4,Cumple con lo prometido.,2025-05-29
+122,385,28,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-19
+123,393,23,5,El empaque venía perfecto y el producto funciona muy bien.,2025-09-10
+124,397,81,5,Cumple con lo prometido.,2025-11-12
+125,405,68,5,"Muy buena calidad, lo recomiendo.",2025-01-23
+126,406,74,3,"Normal, hace lo que dice.",2025-04-28
+127,407,85,4,El empaque venía perfecto y el producto funciona muy bien.,2025-09-14
+128,407,71,3,"Cumple, aunque esperaba un poco más.",2025-09-14
+129,413,28,4,"Me encantó, volvería a comprar.",2024-03-28
+130,414,38,5,Cumple con lo prometido.,2024-04-13
+131,414,14,2,No corresponde a la descripción.,2024-04-02
+132,415,67,4,"Muy buena calidad, lo recomiendo.",2024-12-02
+133,417,79,3,"Está bien, nada especial.",2024-01-15
+134,418,72,5,"Excelente producto, llegó antes de lo esperado.",2024-01-31
+135,419,65,5,"Muy buena calidad, lo recomiendo.",2024-05-23
+136,426,66,3,"Normal, hace lo que dice.",2025-05-04
+137,428,72,3,El producto es correcto pero la entrega tardó.,2025-11-17
+138,431,51,2,El pedido llegó incompleto.,2025-07-06
+139,435,19,5,"Me encantó, volvería a comprar.",2024-02-05
+140,436,88,5,"Me encantó, volvería a comprar.",2024-02-03
+141,449,8,3,"Normal, hace lo que dice.",2024-08-06
+142,452,12,5,"Excelente producto, llegó antes de lo esperado.",2024-08-28
+143,452,18,2,Llegó dañado y el cambio fue demorado.,2024-09-17
+144,454,41,5,"Muy buena calidad, lo recomiendo.",2024-10-01
+145,454,67,3,"Normal, hace lo que dice.",2024-09-24
+146,460,21,3,"Está bien, nada especial.",2025-01-04
+147,463,4,4,"Me encantó, volvería a comprar.",2025-02-02
+148,467,9,4,"Muy buena calidad, lo recomiendo.",2025-03-05
+149,469,74,3,"Normal, hace lo que dice.",2025-03-24
+150,473,14,3,"Cumple, aunque esperaba un poco más.",2025-06-17
+151,477,23,4,"Muy buena calidad, lo recomiendo.",2025-06-19
+152,479,11,2,El pedido llegó incompleto.,2025-07-31
+153,479,23,5,"Excelente producto, llegó antes de lo esperado.",2025-08-03
+154,480,2,4,Buena relación calidad precio.,2025-07-28
+155,481,11,5,"Me encantó, volvería a comprar.",2025-08-25
+156,482,2,3,"Normal, hace lo que dice.",2025-09-01
+157,482,4,4,Buena relación calidad precio.,2025-08-16
+158,484,18,4,"Me encantó, volvería a comprar.",2025-09-01
+159,491,17,5,Buena relación calidad precio.,2025-11-19
+160,492,18,5,Buena relación calidad precio.,2025-11-14
+161,497,12,5,"Excelente producto, llegó antes de lo esperado.",2025-12-07
+162,498,4,4,El empaque venía perfecto y el producto funciona muy bien.,2025-12-14
+163,499,2,5,El empaque venía perfecto y el producto funciona muy bien.,2025-12-31
+164,503,48,4,Cumple con lo prometido.,2025-04-24
+165,504,27,2,"Mala calidad, se dañó en pocos días.",2025-12-02
+166,507,76,2,El pedido llegó incompleto.,2025-01-27
+167,509,8,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-05
+168,511,42,5,,2025-08-16
+169,514,22,3,"Normal, hace lo que dice.",2025-10-15
+170,516,72,5,"Muy buena calidad, lo recomiendo.",2024-07-14
+171,523,26,5,Buena relación calidad precio.,2024-03-16
+172,526,51,3,"Normal, hace lo que dice.",2024-06-25
+173,528,52,2,Muy caro para lo que ofrece.,2024-03-25
+174,531,1,5,El empaque venía perfecto y el producto funciona muy bien.,2024-09-08
+175,536,6,4,Cumple con lo prometido.,2024-02-04
+176,536,22,4,"Me encantó, volvería a comprar.",2024-01-28
+177,537,61,4,Cumple con lo prometido.,2024-08-17
+178,539,17,4,Buena relación calidad precio.,2024-11-06
+179,539,2,5,Buena relación calidad precio.,2024-11-06
+180,541,12,1,No corresponde a la descripción.,2024-12-04
+181,541,23,3,El producto es correcto pero la entrega tardó.,2024-11-27
+182,544,47,2,Llegó dañado y el cambio fue demorado.,2025-02-18
+183,544,76,4,"Me encantó, volvería a comprar.",2025-02-26
+184,546,70,5,El empaque venía perfecto y el producto funciona muy bien.,2025-08-26
+185,547,41,4,El empaque venía perfecto y el producto funciona muy bien.,2025-09-12
+186,549,74,5,"Me encantó, volvería a comprar.",2024-01-08
+187,555,19,4,"Excelente producto, llegó antes de lo esperado.",2025-06-17
+188,556,29,3,"Cumple, aunque esperaba un poco más.",2025-07-29
+189,556,80,4,Buena relación calidad precio.,2025-07-22
+190,556,18,5,Cumple con lo prometido.,2025-07-20
+191,558,75,4,"Muy buena calidad, lo recomiendo.",2025-03-05
+192,571,41,3,"Cumple, aunque esperaba un poco más.",2025-08-13
+193,579,74,5,"Muy buena calidad, lo recomiendo.",2025-11-22
+194,579,2,4,Buena relación calidad precio.,2025-12-05
+195,580,74,4,Cumple con lo prometido.,2025-12-03
+196,585,42,4,"Muy buena calidad, lo recomiendo.",2025-02-27
+197,587,42,1,"Mala calidad, se dañó en pocos días.",2025-05-03
+198,591,31,5,"Me encantó, volvería a comprar.",2025-09-04
+199,592,37,5,El empaque venía perfecto y el producto funciona muy bien.,2025-10-07
+200,592,40,4,Buena relación calidad precio.,2025-10-07
+201,593,11,5,,2025-11-25
+202,596,18,5,"Muy buena calidad, lo recomiendo.",2025-03-10
+203,598,54,4,Buena relación calidad precio.,2025-03-22
+204,600,62,4,"Muy buena calidad, lo recomiendo.",2025-05-30
+205,601,46,1,No corresponde a la descripción.,2025-06-01
+206,607,6,5,"Me encantó, volvería a comprar.",2025-10-13
+207,608,59,4,Buena relación calidad precio.,2025-10-09
+208,609,49,4,Cumple con lo prometido.,2025-10-10
+209,609,65,3,"Normal, hace lo que dice.",2025-10-02
+210,611,58,5,Buena relación calidad precio.,2025-11-05
+211,612,60,5,El empaque venía perfecto y el producto funciona muy bien.,2025-11-01
+212,615,66,5,Buena relación calidad precio.,2024-12-24
+213,615,65,5,Buena relación calidad precio.,2025-01-01
+214,616,67,5,El empaque venía perfecto y el producto funciona muy bien.,2024-12-29
+215,621,10,4,"Muy buena calidad, lo recomiendo.",2025-07-09
+216,623,33,1,El pedido llegó incompleto.,2025-08-18
+217,635,56,3,"Está bien, nada especial.",2025-02-27
+218,637,35,5,"Me encantó, volvería a comprar.",2025-02-17
+219,638,87,4,"Muy buena calidad, lo recomiendo.",2025-03-26
+220,638,54,5,Cumple con lo prometido.,2025-04-10
+221,642,54,5,"Me encantó, volvería a comprar.",2026-01-10
+222,646,9,3,"Normal, hace lo que dice.",2025-07-28
+223,648,5,5,"Muy buena calidad, lo recomiendo.",2025-12-13
+224,654,16,4,El empaque venía perfecto y el producto funciona muy bien.,2025-08-12
+225,654,77,4,,2025-08-30
+226,658,11,5,"Me encantó, volvería a comprar.",2024-09-06
+227,665,64,1,Muy caro para lo que ofrece.,2024-12-20
+228,670,18,4,"Muy buena calidad, lo recomiendo.",2025-05-08
+229,680,85,2,Llegó dañado y el cambio fue demorado.,2024-12-24
+230,682,84,3,El producto es correcto pero la entrega tardó.,2025-02-18
+231,682,51,3,El producto es correcto pero la entrega tardó.,2025-02-19
+232,689,88,5,El empaque venía perfecto y el producto funciona muy bien.,2025-05-23
+233,704,5,5,"Muy buena calidad, lo recomiendo.",2025-12-23
+234,704,9,4,Cumple con lo prometido.,2025-12-08
+235,713,58,5,"Muy buena calidad, lo recomiendo.",2025-02-05
+236,713,57,2,Llegó dañado y el cambio fue demorado.,2025-01-23
+237,718,63,4,Cumple con lo prometido.,2025-04-13
+238,722,38,4,"Me encantó, volvería a comprar.",2025-09-01
+239,722,60,5,El empaque venía perfecto y el producto funciona muy bien.,2025-09-05
+240,723,85,2,Muy caro para lo que ofrece.,2025-09-13
+241,729,25,2,No corresponde a la descripción.,2024-03-22
+242,734,71,3,"Cumple, aunque esperaba un poco más.",2024-07-12
+243,738,61,5,Cumple con lo prometido.,2024-08-04
+244,742,23,4,Cumple con lo prometido.,2024-09-29
+245,742,24,5,Buena relación calidad precio.,2024-09-14
+246,744,16,4,"Excelente producto, llegó antes de lo esperado.",2024-12-31
+247,745,11,5,"Excelente producto, llegó antes de lo esperado.",2024-12-26
+248,747,7,3,"Está bien, nada especial.",2025-01-20
+249,751,1,5,"Excelente producto, llegó antes de lo esperado.",2025-03-15
+250,764,37,3,"Cumple, aunque esperaba un poco más.",2025-08-17
+251,769,3,4,"Me encantó, volvería a comprar.",2025-12-26
+252,774,81,1,"Mala calidad, se dañó en pocos días.",2024-10-21
+253,778,73,4,Cumple con lo prometido.,2025-10-01
+254,785,71,4,"Muy buena calidad, lo recomiendo.",2025-03-16
+255,786,68,5,El empaque venía perfecto y el producto funciona muy bien.,2025-09-08
+256,787,67,5,Buena relación calidad precio.,2025-09-26
+257,789,29,4,Cumple con lo prometido.,2025-11-24
+258,791,30,4,El empaque venía perfecto y el producto funciona muy bien.,2025-07-06
+259,797,49,5,Buena relación calidad precio.,2025-04-10
+260,798,45,5,Cumple con lo prometido.,2025-04-13
+261,799,9,5,"Excelente producto, llegó antes de lo esperado.",2025-08-31
+262,806,30,5,Cumple con lo prometido.,2024-02-03
+263,807,25,3,"Cumple, aunque esperaba un poco más.",2024-03-03
+264,807,38,5,"Excelente producto, llegó antes de lo esperado.",2024-03-03
+265,809,38,5,Buena relación calidad precio.,2024-04-15
+266,818,9,2,No corresponde a la descripción.,2025-05-11
+267,819,74,4,Buena relación calidad precio.,2025-09-30
+268,823,9,3,El producto es correcto pero la entrega tardó.,2025-06-23
+269,829,82,5,"Excelente producto, llegó antes de lo esperado.",2024-06-24
+270,830,84,5,"Excelente producto, llegó antes de lo esperado.",2024-11-28
+271,831,82,1,El pedido llegó incompleto.,2025-01-04
+272,834,52,4,"Excelente producto, llegó antes de lo esperado.",2025-02-09
+273,834,87,5,El empaque venía perfecto y el producto funciona muy bien.,2025-02-11
+274,834,86,4,Cumple con lo prometido.,2025-02-10
+275,836,86,3,"Está bien, nada especial.",2025-07-06
+276,836,20,2,No corresponde a la descripción.,2025-07-06
+277,838,39,4,"Excelente producto, llegó antes de lo esperado.",2024-06-28
+278,844,46,4,"Me encantó, volvería a comprar.",2025-03-21
+279,852,2,5,"Me encantó, volvería a comprar.",2024-03-15
+280,855,22,3,"Cumple, aunque esperaba un poco más.",2024-07-28
+281,859,32,5,El empaque venía perfecto y el producto funciona muy bien.,2024-12-02
+282,859,58,5,Buena relación calidad precio.,2024-12-17
+283,877,68,5,"Excelente producto, llegó antes de lo esperado.",2025-10-23
+284,889,4,4,"Excelente producto, llegó antes de lo esperado.",2025-02-04
+285,889,9,5,Cumple con lo prometido.,2025-01-27
+286,889,19,3,"Normal, hace lo que dice.",2025-01-30
+287,890,20,5,"Me encantó, volvería a comprar.",2025-02-13
+288,894,32,3,"Está bien, nada especial.",2025-10-27
+289,894,58,1,Muy caro para lo que ofrece.,2025-10-24
+290,898,25,4,Cumple con lo prometido.,2024-11-01
+291,902,27,1,Llegó dañado y el cambio fue demorado.,2025-04-12
+292,903,71,3,"Cumple, aunque esperaba un poco más.",2025-08-21
+293,913,21,5,"Me encantó, volvería a comprar.",2024-04-22
+294,915,68,5,"Excelente producto, llegó antes de lo esperado.",2024-05-22
+295,917,41,5,"Me encantó, volvería a comprar.",2024-07-04
+296,918,84,4,Buena relación calidad precio.,2024-09-02
+297,921,66,4,"Muy buena calidad, lo recomiendo.",2024-11-07
+298,921,59,5,,2024-11-05
+299,927,6,5,"Me encantó, volvería a comprar.",2025-01-05
+300,932,65,5,"Excelente producto, llegó antes de lo esperado.",2025-06-01
+301,937,70,5,Buena relación calidad precio.,2025-07-30
+302,946,72,4,"Me encantó, volvería a comprar.",2025-11-30
+303,951,70,5,El empaque venía perfecto y el producto funciona muy bien.,2025-03-27
+304,958,78,5,"Me encantó, volvería a comprar.",2025-05-01
+305,959,46,4,"Me encantó, volvería a comprar.",2025-05-19
+306,960,75,3,"Está bien, nada especial.",2025-09-20
+307,960,41,4,Buena relación calidad precio.,2025-09-20
+308,961,87,2,El pedido llegó incompleto.,2025-10-04
+309,965,23,4,Buena relación calidad precio.,2024-09-23
+310,965,5,5,"Me encantó, volvería a comprar.",2024-09-09
+311,969,77,5,"Muy buena calidad, lo recomiendo.",2025-06-27
+312,973,52,5,Cumple con lo prometido.,2024-10-24
+313,976,35,5,Buena relación calidad precio.,2025-06-28
+314,979,55,3,"Cumple, aunque esperaba un poco más.",2025-04-02
+315,979,57,5,Cumple con lo prometido.,2025-04-13
+316,979,83,4,Cumple con lo prometido.,2025-04-11
+317,987,88,4,"Excelente producto, llegó antes de lo esperado.",2025-12-24
+318,989,64,3,"Cumple, aunque esperaba un poco más.",2025-08-21
+319,989,75,5,"Excelente producto, llegó antes de lo esperado.",2025-08-16
+320,989,52,2,Llegó dañado y el cambio fue demorado.,2025-08-23
+321,993,31,5,Buena relación calidad precio.,2025-04-11
+322,993,34,4,"Excelente producto, llegó antes de lo esperado.",2025-04-07
+323,995,32,5,Buena relación calidad precio.,2025-06-08
+324,995,85,3,"Cumple, aunque esperaba un poco más.",2025-06-06
+325,998,39,4,Buena relación calidad precio.,2025-06-18
+326,1001,46,4,"Excelente producto, llegó antes de lo esperado.",2025-07-13
+327,1004,42,5,"Muy buena calidad, lo recomiendo.",2025-09-11
+328,1004,35,3,"Cumple, aunque esperaba un poco más.",2025-09-19
+329,1008,53,4,"Excelente producto, llegó antes de lo esperado.",2025-11-01
+330,1011,82,5,Buena relación calidad precio.,2025-01-27
+331,1014,82,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-28
+332,1018,81,3,"Cumple, aunque esperaba un poco más.",2025-08-28
+333,1021,86,3,"Normal, hace lo que dice.",2025-11-11
+334,1023,34,4,"Muy buena calidad, lo recomiendo.",2024-03-26
+335,1028,15,2,Llegó dañado y el cambio fue demorado.,2024-06-22
+336,1028,64,4,"Muy buena calidad, lo recomiendo.",2024-06-26
+337,1029,4,2,El pedido llegó incompleto.,2024-08-07
+338,1030,63,4,"Me encantó, volvería a comprar.",2024-09-03
+339,1037,28,5,"Me encantó, volvería a comprar.",2024-09-30
+340,1038,21,1,"Mala calidad, se dañó en pocos días.",2024-10-17
+341,1040,64,5,"Excelente producto, llegó antes de lo esperado.",2024-12-21
+342,1041,69,5,Cumple con lo prometido.,2025-01-15
+343,1041,78,4,Buena relación calidad precio.,2025-01-21
+344,1052,67,5,Cumple con lo prometido.,2025-08-01
+345,1055,81,5,"Me encantó, volvería a comprar.",2025-09-26
+346,1055,85,4,Buena relación calidad precio.,2025-10-05
+347,1055,74,4,Cumple con lo prometido.,2025-09-30
+348,1056,71,4,"Me encantó, volvería a comprar.",2025-10-05
+349,1058,77,4,El empaque venía perfecto y el producto funciona muy bien.,2025-12-05
+350,1058,40,5,"Muy buena calidad, lo recomiendo.",2025-11-27
+351,1063,40,4,Cumple con lo prometido.,2025-12-13
+352,1065,23,5,Cumple con lo prometido.,2025-10-17
+353,1071,67,5,"Me encantó, volvería a comprar.",2024-07-06
+354,1074,68,4,Cumple con lo prometido.,2025-05-12
+355,1075,68,5,"Muy buena calidad, lo recomiendo.",2025-05-20
+356,1081,35,5,"Muy buena calidad, lo recomiendo.",2025-12-27
+357,1084,47,1,El pedido llegó incompleto.,2025-05-18
+358,1087,20,3,"Normal, hace lo que dice.",2025-01-01
+359,1089,81,4,"Excelente producto, llegó antes de lo esperado.",2025-02-20
+360,1091,46,5,Buena relación calidad precio.,2025-02-21
+361,1092,6,1,"Mala calidad, se dañó en pocos días.",2025-04-03
+362,1094,37,4,Buena relación calidad precio.,2025-07-14
+363,1095,53,4,"Me encantó, volvería a comprar.",2025-07-31
+364,1097,32,1,Llegó dañado y el cambio fue demorado.,2025-08-20
+365,1098,66,5,Buena relación calidad precio.,2025-10-03
+366,1102,37,5,El empaque venía perfecto y el producto funciona muy bien.,2024-12-11
+367,1103,59,4,"Me encantó, volvería a comprar.",2024-12-22
+368,1109,86,5,"Me encantó, volvería a comprar.",2024-07-31
+369,1110,65,5,"Excelente producto, llegó antes de lo esperado.",2025-03-27
+370,1111,35,2,Llegó dañado y el cambio fue demorado.,2025-10-11
+371,1112,31,3,"Está bien, nada especial.",2025-12-11
+372,1114,83,5,Buena relación calidad precio.,2024-04-18
+373,1117,86,5,El empaque venía perfecto y el producto funciona muy bien.,2024-08-28
+374,1119,20,5,"Muy buena calidad, lo recomiendo.",2025-02-11
+375,1124,47,4,"Muy buena calidad, lo recomiendo.",2024-03-18
+376,1128,42,4,"Excelente producto, llegó antes de lo esperado.",2024-08-13
+377,1128,55,4,"Muy buena calidad, lo recomiendo.",2024-08-12
+378,1131,33,5,El empaque venía perfecto y el producto funciona muy bien.,2024-11-10
+379,1136,78,5,El empaque venía perfecto y el producto funciona muy bien.,2025-06-13
+380,1136,16,5,El empaque venía perfecto y el producto funciona muy bien.,2025-06-17
+381,1144,30,5,Cumple con lo prometido.,2025-01-24
+382,1147,36,5,El empaque venía perfecto y el producto funciona muy bien.,2025-04-08
+383,1149,25,4,"Me encantó, volvería a comprar.",2025-05-22
+384,1154,41,5,Cumple con lo prometido.,2025-02-20
+385,1157,14,1,El pedido llegó incompleto.,2025-11-05
+386,1168,33,4,"Muy buena calidad, lo recomiendo.",2025-10-07
+387,1170,54,5,Cumple con lo prometido.,2025-10-06
+388,1180,65,5,El empaque venía perfecto y el producto funciona muy bien.,2025-09-25
+389,1183,35,5,Cumple con lo prometido.,2025-12-14
+390,1185,88,4,"Me encantó, volvería a comprar.",2025-02-04
+391,1188,85,1,No corresponde a la descripción.,2025-03-14
+392,1189,15,4,"Excelente producto, llegó antes de lo esperado.",2025-03-24
+393,1202,87,4,Buena relación calidad precio.,2025-11-09
+394,1212,77,5,"Excelente producto, llegó antes de lo esperado.",2025-10-13
+395,1212,50,4,Buena relación calidad precio.,2025-11-03
+396,1217,24,4,"Muy buena calidad, lo recomiendo.",2024-02-19
+397,1218,7,5,"Muy buena calidad, lo recomiendo.",2024-03-09
+398,1220,74,4,Cumple con lo prometido.,2024-03-25
+399,1223,25,2,No corresponde a la descripción.,2024-09-08
+400,1225,36,5,"Muy buena calidad, lo recomiendo.",2025-02-20
+401,1225,18,3,El producto es correcto pero la entrega tardó.,2025-02-20
+402,1227,47,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-13
+403,1229,27,4,El empaque venía perfecto y el producto funciona muy bien.,2025-07-20
+404,1229,68,4,"Me encantó, volvería a comprar.",2025-07-25
+405,1239,22,3,"Cumple, aunque esperaba un poco más.",2025-10-14
+406,1241,20,4,"Muy buena calidad, lo recomiendo.",2025-06-11
+407,1247,4,4,Cumple con lo prometido.,2025-09-30
+408,1248,2,1,No corresponde a la descripción.,2025-11-12
+409,1248,28,5,"Muy buena calidad, lo recomiendo.",2025-11-13
+410,80001,7,2,El pedido llegó incompleto.,2025-12-23
+411,1257,74,5,Buena relación calidad precio.,2025-01-10
+412,1259,4,5,Cumple con lo prometido.,2025-04-15
+413,1264,80,1,No corresponde a la descripción.,2025-11-15
+414,1264,74,4,Buena relación calidad precio.,2025-11-20
+415,1265,48,2,Llegó dañado y el cambio fue demorado.,2025-01-07
+416,1269,26,3,"Está bien, nada especial.",2024-10-28
+417,1274,18,2,El pedido llegó incompleto.,2025-01-19
+418,1279,58,2,El pedido llegó incompleto.,2025-03-28
+419,1280,39,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-06
+420,1287,54,5,El empaque venía perfecto y el producto funciona muy bien.,2025-11-04
+421,1297,19,5,Cumple con lo prometido.,2024-05-18
+422,1299,72,4,El empaque venía perfecto y el producto funciona muy bien.,2024-07-15
+423,1306,67,4,Cumple con lo prometido.,2024-11-02
+424,1306,71,5,"Muy buena calidad, lo recomiendo.",2024-10-24
+425,1307,67,4,,2024-11-25
+426,1311,16,5,El empaque venía perfecto y el producto funciona muy bien.,2025-02-22
+427,1314,17,1,Llegó dañado y el cambio fue demorado.,2025-03-30
+428,1322,70,5,"Excelente producto, llegó antes de lo esperado.",2025-09-20
+429,1323,12,5,Buena relación calidad precio.,2025-10-07
+430,1324,68,3,El producto es correcto pero la entrega tardó.,2025-10-10
+431,1325,67,3,"Está bien, nada especial.",2025-10-27
+432,1327,62,4,"Me encantó, volvería a comprar.",2025-12-26
+433,1329,18,4,"Me encantó, volvería a comprar.",2024-12-12
+434,1341,14,4,"Muy buena calidad, lo recomiendo.",2025-01-20
+435,1343,19,4,Cumple con lo prometido.,2025-09-09
+436,1344,83,5,"Excelente producto, llegó antes de lo esperado.",2025-09-18
+437,1346,87,5,"Excelente producto, llegó antes de lo esperado.",2025-11-07
+438,1353,65,4,"Me encantó, volvería a comprar.",2024-03-08
+439,1355,59,3,"Está bien, nada especial.",2024-03-13
+440,1357,1,4,El empaque venía perfecto y el producto funciona muy bien.,2024-04-19
+441,1362,22,5,El empaque venía perfecto y el producto funciona muy bien.,2024-06-21
+442,1363,65,5,Buena relación calidad precio.,2024-07-28
+443,1368,14,4,El empaque venía perfecto y el producto funciona muy bien.,2024-09-18
+444,1368,65,5,Buena relación calidad precio.,2024-09-24
+445,1378,67,3,"Normal, hace lo que dice.",2025-02-13
+446,1380,70,4,Cumple con lo prometido.,2025-03-16
+447,1381,6,5,"Me encantó, volvería a comprar.",2025-04-14
+448,1384,46,3,"Cumple, aunque esperaba un poco más.",2025-04-20
+449,1386,16,3,"Está bien, nada especial.",2025-06-09
+450,1387,67,1,El pedido llegó incompleto.,2025-06-17
+451,1388,69,4,"Excelente producto, llegó antes de lo esperado.",2025-06-16
+452,1388,72,5,El empaque venía perfecto y el producto funciona muy bien.,2025-06-15
+453,1391,19,5,Cumple con lo prometido.,2025-09-01
+454,1397,21,2,Llegó dañado y el cambio fue demorado.,2025-10-24
+455,1397,1,5,Cumple con lo prometido.,2025-10-25
+456,1402,4,3,"Está bien, nada especial.",2024-03-25
+457,1404,13,5,"Me encantó, volvería a comprar.",2024-05-30
+458,1415,67,5,"Muy buena calidad, lo recomiendo.",2025-05-17
+459,1422,32,5,Buena relación calidad precio.,2025-08-17
+460,1422,25,3,"Normal, hace lo que dice.",2025-08-08
+461,1428,73,4,"Me encantó, volvería a comprar.",2025-11-25
+462,1430,67,4,"Me encantó, volvería a comprar.",2024-06-01
+463,1434,65,4,Cumple con lo prometido.,2024-11-06
+464,1439,15,2,El pedido llegó incompleto.,2025-08-10
+465,1442,40,2,No corresponde a la descripción.,2024-09-04
+466,1447,86,4,Buena relación calidad precio.,2025-09-20
+467,1451,79,5,El empaque venía perfecto y el producto funciona muy bien.,2025-01-20
+468,1451,72,5,El empaque venía perfecto y el producto funciona muy bien.,2025-01-30
+469,1455,35,4,Cumple con lo prometido.,2024-11-21
+470,1457,62,4,El empaque venía perfecto y el producto funciona muy bien.,2024-12-26
+471,1458,7,5,"Me encantó, volvería a comprar.",2025-02-09
+472,1459,58,5,El empaque venía perfecto y el producto funciona muy bien.,2025-03-15
+473,1461,53,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-29
+474,1462,21,4,Cumple con lo prometido.,2025-04-29
+475,1470,4,4,"Excelente producto, llegó antes de lo esperado.",2025-01-24
+476,1475,28,4,Buena relación calidad precio.,2025-10-21
+477,1477,76,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-29
+478,1477,72,3,"Normal, hace lo que dice.",2025-05-13
+479,1483,88,4,El empaque venía perfecto y el producto funciona muy bien.,2025-08-24
+480,1487,79,4,Buena relación calidad precio.,2026-01-07
+481,1487,77,5,Buena relación calidad precio.,2025-12-19
+482,1489,29,4,Cumple con lo prometido.,2025-01-19
+483,1492,21,3,"Cumple, aunque esperaba un poco más.",2025-03-12
+484,1497,8,3,El producto es correcto pero la entrega tardó.,2025-05-30
+485,1501,7,5,"Muy buena calidad, lo recomiendo.",2025-09-01
+486,1502,24,3,"Normal, hace lo que dice.",2025-09-25
+487,1510,83,5,"Excelente producto, llegó antes de lo esperado.",2024-04-16
+488,1513,17,3,"Está bien, nada especial.",2024-05-28
+489,1514,7,3,El producto es correcto pero la entrega tardó.,2024-06-03
+490,1518,41,5,Cumple con lo prometido.,2024-08-29
+491,1524,15,5,Cumple con lo prometido.,2025-01-29
+492,1524,17,4,El empaque venía perfecto y el producto funciona muy bien.,2025-02-07
+493,1525,18,4,"Muy buena calidad, lo recomiendo.",2025-02-16
+494,1526,23,5,Cumple con lo prometido.,2025-02-14
+495,1531,4,4,"Me encantó, volvería a comprar.",2025-04-28
+496,1534,55,4,"Muy buena calidad, lo recomiendo.",2025-05-30
+497,1535,10,4,"Muy buena calidad, lo recomiendo.",2025-06-02
+498,1537,60,3,"Está bien, nada especial.",2025-07-08
+499,1538,3,4,"Me encantó, volvería a comprar.",2025-08-24
+500,1542,3,5,El empaque venía perfecto y el producto funciona muy bien.,2025-10-22
+501,1545,76,5,"Excelente producto, llegó antes de lo esperado.",2025-12-29
+502,1546,6,5,Buena relación calidad precio.,2024-02-14
+503,1546,33,2,No corresponde a la descripción.,2024-02-27
+504,1559,37,4,"Me encantó, volvería a comprar.",2026-01-05
+505,1561,83,5,"Me encantó, volvería a comprar.",2025-12-19
+506,1562,32,5,"Me encantó, volvería a comprar.",2024-10-27
+507,1563,29,4,Buena relación calidad precio.,2024-11-15
+508,1565,79,3,El producto es correcto pero la entrega tardó.,2025-02-14
+509,1573,51,5,Buena relación calidad precio.,2025-06-16
+510,1577,54,4,Cumple con lo prometido.,2025-08-23
+511,1579,46,1,"Mala calidad, se dañó en pocos días.",2025-11-06
+512,1583,22,3,"Normal, hace lo que dice.",2024-07-13
+513,1585,50,5,"Me encantó, volvería a comprar.",2024-11-26
+514,1586,58,5,"Excelente producto, llegó antes de lo esperado.",2025-05-12
+515,1591,41,2,Muy caro para lo que ofrece.,2025-09-28
+516,1591,61,3,"Cumple, aunque esperaba un poco más.",2025-09-22
+517,1591,63,2,Muy caro para lo que ofrece.,2025-09-22
+518,1593,68,5,El empaque venía perfecto y el producto funciona muy bien.,2024-12-25
+519,1596,74,4,"Muy buena calidad, lo recomiendo.",2025-04-12
+520,1596,73,4,"Me encantó, volvería a comprar.",2025-04-08
+521,1597,80,5,"Muy buena calidad, lo recomiendo.",2025-05-19
+522,1599,55,5,Cumple con lo prometido.,2025-11-04
+523,1602,6,3,"Está bien, nada especial.",2025-07-06
+524,1602,55,1,Llegó dañado y el cambio fue demorado.,2025-07-28
+525,1610,78,4,"Me encantó, volvería a comprar.",2025-04-07
+526,1612,53,5,Cumple con lo prometido.,2025-05-07
+527,1616,59,4,"Muy buena calidad, lo recomiendo.",2025-07-25
+528,1617,52,2,"Mala calidad, se dañó en pocos días.",2025-10-09
+529,1619,25,5,"Muy buena calidad, lo recomiendo.",2024-08-04
+530,1620,36,3,"Normal, hace lo que dice.",2024-08-19
+531,1621,21,4,"Excelente producto, llegó antes de lo esperado.",2024-11-17
+532,1623,20,5,Cumple con lo prometido.,2025-02-03
+533,1624,17,5,Cumple con lo prometido.,2025-03-22
+534,1627,18,5,El empaque venía perfecto y el producto funciona muy bien.,2025-06-06
+535,1631,31,5,Cumple con lo prometido.,2025-10-24
+536,1636,56,5,"Me encantó, volvería a comprar.",2024-08-17
+537,1642,59,3,"Normal, hace lo que dice.",2025-04-23
+538,1642,43,4,Buena relación calidad precio.,2025-04-21
+539,1648,7,3,El producto es correcto pero la entrega tardó.,2024-02-07
+540,1648,24,4,Buena relación calidad precio.,2024-02-03
+541,1650,2,5,Cumple con lo prometido.,2024-02-28
+542,1651,50,5,Buena relación calidad precio.,2024-03-25
+543,1654,10,4,Cumple con lo prometido.,2024-05-04
+544,1659,79,1,Llegó dañado y el cambio fue demorado.,2024-07-06
+545,1660,20,4,"Me encantó, volvería a comprar.",2024-07-14
+546,1662,17,5,Buena relación calidad precio.,2024-08-05
+547,1667,22,5,"Me encantó, volvería a comprar.",2025-02-10
+548,1669,19,5,Buena relación calidad precio.,2025-03-16
+549,1671,24,4,Buena relación calidad precio.,2025-05-21
+550,1676,2,4,"Excelente producto, llegó antes de lo esperado.",2025-07-21
+551,1682,58,1,El pedido llegó incompleto.,2025-11-09
+552,1683,50,4,"Me encantó, volvería a comprar.",2025-11-23
+553,1689,44,5,"Excelente producto, llegó antes de lo esperado.",2025-05-30
+554,1697,55,5,"Me encantó, volvería a comprar.",2025-06-11
+555,1698,73,3,"Normal, hace lo que dice.",2025-08-17
+556,1703,71,3,"Normal, hace lo que dice.",2025-10-18
+557,1707,1,2,"Mala calidad, se dañó en pocos días.",2025-06-10
+558,1710,8,5,Cumple con lo prometido.,2025-10-15
+559,1713,8,1,Muy caro para lo que ofrece.,2026-01-07
+560,1716,48,3,"Cumple, aunque esperaba un poco más.",2024-10-04
+561,1717,54,5,"Excelente producto, llegó antes de lo esperado.",2024-10-08
+562,1724,8,4,"Excelente producto, llegó antes de lo esperado.",2025-06-16
+563,1726,77,1,Llegó dañado y el cambio fue demorado.,2025-09-19
+564,1728,24,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-26
+565,1728,46,5,Cumple con lo prometido.,2025-04-25
+566,1729,71,5,"Me encantó, volvería a comprar.",2025-05-24
+567,1733,54,1,El pedido llegó incompleto.,2025-10-11
+568,1735,45,5,Cumple con lo prometido.,2025-06-24
+569,1736,31,4,"Muy buena calidad, lo recomiendo.",2025-06-20
+570,1737,48,4,"Excelente producto, llegó antes de lo esperado.",2025-07-19
+571,1738,56,4,Buena relación calidad precio.,2025-08-02
+572,1739,62,4,Cumple con lo prometido.,2025-08-23
+573,1745,36,1,Muy caro para lo que ofrece.,2026-01-03
+574,1747,81,5,El empaque venía perfecto y el producto funciona muy bien.,2024-05-06
+575,1754,82,4,"Excelente producto, llegó antes de lo esperado.",2025-04-20
+576,1755,86,5,Cumple con lo prometido.,2025-09-06
+577,1757,66,5,"Excelente producto, llegó antes de lo esperado.",2025-06-23
+578,1759,18,3,"Está bien, nada especial.",2025-04-09
+579,1764,74,5,,2024-05-17
+580,1767,50,2,No corresponde a la descripción.,2025-05-27
+581,1770,49,4,Buena relación calidad precio.,2025-10-04
+582,1771,54,2,El pedido llegó incompleto.,2025-11-29
+583,1773,4,5,Buena relación calidad precio.,2024-05-21
+584,1774,38,5,"Me encantó, volvería a comprar.",2024-07-19
+585,1777,65,5,Cumple con lo prometido.,2025-02-14
+586,1777,73,4,El empaque venía perfecto y el producto funciona muy bien.,2025-02-10
+587,1781,87,2,No corresponde a la descripción.,2025-09-11
+588,1783,57,5,Buena relación calidad precio.,2025-12-17
+589,1786,78,4,Cumple con lo prometido.,2025-07-09
+590,1789,14,5,"Muy buena calidad, lo recomiendo.",2025-09-25
+591,1795,10,5,"Muy buena calidad, lo recomiendo.",2024-12-22
+592,1803,57,2,Muy caro para lo que ofrece.,2024-08-19
+593,1804,22,5,El empaque venía perfecto y el producto funciona muy bien.,2024-08-13
+594,1805,88,4,El empaque venía perfecto y el producto funciona muy bien.,2024-08-15
+595,1810,22,5,Cumple con lo prometido.,2024-11-10
+596,1810,3,4,"Me encantó, volvería a comprar.",2024-11-30
+597,1812,46,3,El producto es correcto pero la entrega tardó.,2025-02-08
+598,1813,22,5,El empaque venía perfecto y el producto funciona muy bien.,2025-02-11
+599,1813,13,2,Muy caro para lo que ofrece.,2025-02-22
+600,1814,21,5,"Muy buena calidad, lo recomiendo.",2025-02-26
+601,1817,14,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-14
+602,1819,4,3,"Cumple, aunque esperaba un poco más.",2025-06-07
+603,1827,39,5,Buena relación calidad precio.,2025-09-24
+604,1829,21,4,Buena relación calidad precio.,2025-12-03
+605,1830,46,4,"Me encantó, volvería a comprar.",2025-12-27
+606,1831,61,5,El empaque venía perfecto y el producto funciona muy bien.,2024-09-12
+607,1838,17,5,"Excelente producto, llegó antes de lo esperado.",2025-08-03
+608,1840,35,4,Cumple con lo prometido.,2025-08-28
+609,1849,71,4,Buena relación calidad precio.,2024-04-12
+610,1856,77,4,El empaque venía perfecto y el producto funciona muy bien.,2025-02-09
+611,1859,61,4,Buena relación calidad precio.,2024-03-20
+612,1878,21,4,Buena relación calidad precio.,2025-01-23
+613,1879,9,2,No corresponde a la descripción.,2025-01-26
+614,1879,1,4,Buena relación calidad precio.,2025-01-20
+615,1884,24,5,"Excelente producto, llegó antes de lo esperado.",2025-04-12
+616,1884,69,4,"Muy buena calidad, lo recomiendo.",2025-04-22
+617,1885,2,4,"Excelente producto, llegó antes de lo esperado.",2025-04-29
+618,1893,83,5,"Muy buena calidad, lo recomiendo.",2024-03-30
+619,1894,42,4,Cumple con lo prometido.,2024-04-16
+620,1898,76,5,"Muy buena calidad, lo recomiendo.",2024-10-17
+621,1899,59,3,"Cumple, aunque esperaba un poco más.",2024-10-29
+622,1900,75,2,Llegó dañado y el cambio fue demorado.,2024-11-12
+623,1905,64,4,Cumple con lo prometido.,2025-06-04
+624,1912,28,5,"Me encantó, volvería a comprar.",2024-02-03
+625,1914,59,3,El producto es correcto pero la entrega tardó.,2024-04-02
+626,1917,24,3,"Normal, hace lo que dice.",2024-04-16
+627,1921,68,2,"Mala calidad, se dañó en pocos días.",2024-07-31
+628,1928,69,1,"Mala calidad, se dañó en pocos días.",2025-01-26
+629,1928,41,4,Cumple con lo prometido.,2025-01-17
+630,1930,69,5,"Muy buena calidad, lo recomiendo.",2025-01-19
+631,1932,52,4,Cumple con lo prometido.,2025-02-28
+632,1932,69,5,Buena relación calidad precio.,2025-02-18
+633,1937,67,4,"Muy buena calidad, lo recomiendo.",2025-04-02
+634,1939,70,5,Cumple con lo prometido.,2025-06-10
+635,1939,79,5,El empaque venía perfecto y el producto funciona muy bien.,2025-06-04
+636,1940,51,5,"Excelente producto, llegó antes de lo esperado.",2025-06-09
+637,1941,17,3,"Cumple, aunque esperaba un poco más.",2025-05-31
+638,1949,21,5,El empaque venía perfecto y el producto funciona muy bien.,2024-10-27
+639,1950,75,3,El producto es correcto pero la entrega tardó.,2024-10-24
+640,1960,35,4,Buena relación calidad precio.,2024-12-31
+641,1962,22,4,"Me encantó, volvería a comprar.",2025-02-07
+642,1965,74,4,El empaque venía perfecto y el producto funciona muy bien.,2025-08-20
+643,1972,68,3,El producto es correcto pero la entrega tardó.,2024-11-04
+644,1972,46,5,Cumple con lo prometido.,2024-11-09
+645,1978,32,4,"Me encantó, volvería a comprar.",2025-01-26
+646,1980,12,3,"Normal, hace lo que dice.",2025-02-19
+647,1983,66,1,El pedido llegó incompleto.,2025-03-21
+648,1985,20,5,Cumple con lo prometido.,2025-04-10
+649,1986,13,5,"Muy buena calidad, lo recomiendo.",2025-04-22
+650,1987,12,5,Buena relación calidad precio.,2025-04-26
+651,1990,22,2,"Mala calidad, se dañó en pocos días.",2025-07-05
+652,1995,10,4,"Muy buena calidad, lo recomiendo.",2025-09-30
+653,2001,77,3,"Normal, hace lo que dice.",2024-08-09
+654,2002,46,4,Cumple con lo prometido.,2024-08-21
+655,2012,30,2,"Mala calidad, se dañó en pocos días.",2025-01-26
+656,2013,22,5,"Me encantó, volvería a comprar.",2025-02-26
+657,2014,58,5,Buena relación calidad precio.,2025-03-13
+658,2014,72,4,"Me encantó, volvería a comprar.",2025-03-10
+659,2015,36,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-04
+660,2018,60,5,"Me encantó, volvería a comprar.",2025-07-24
+661,2021,52,5,"Excelente producto, llegó antes de lo esperado.",2025-09-13
+662,2023,54,3,El producto es correcto pero la entrega tardó.,2025-09-21
+663,2023,53,3,"Normal, hace lo que dice.",2025-10-09
+664,2028,14,1,"Mala calidad, se dañó en pocos días.",2024-04-12
+665,2028,11,3,"Está bien, nada especial.",2024-03-24
+666,2029,64,5,"Me encantó, volvería a comprar.",2024-05-23
+667,2030,67,1,El pedido llegó incompleto.,2024-05-18
+668,2033,72,1,El pedido llegó incompleto.,2024-08-30
+669,2037,84,2,Llegó dañado y el cambio fue demorado.,2025-03-24
+670,2040,88,5,"Me encantó, volvería a comprar.",2025-05-17
+671,2040,67,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-25
+672,2040,80,5,"Me encantó, volvería a comprar.",2025-06-02
+673,2045,83,5,"Excelente producto, llegó antes de lo esperado.",2025-09-11
+674,2045,27,4,"Me encantó, volvería a comprar.",2025-09-05
+675,2046,53,4,"Muy buena calidad, lo recomiendo.",2025-10-04
+676,2046,88,4,"Excelente producto, llegó antes de lo esperado.",2025-09-17
+677,2047,85,1,"Mala calidad, se dañó en pocos días.",2025-09-19
+678,2049,13,5,El empaque venía perfecto y el producto funciona muy bien.,2025-02-24
+679,2054,9,2,No corresponde a la descripción.,2025-05-19
+680,2055,84,4,"Muy buena calidad, lo recomiendo.",2025-06-11
+681,2058,11,4,"Muy buena calidad, lo recomiendo.",2025-07-09
+682,2059,81,5,,2025-07-13
+683,2059,2,1,Muy caro para lo que ofrece.,2025-07-05
+684,2063,86,5,Cumple con lo prometido.,2025-10-08
+685,2064,87,4,"Me encantó, volvería a comprar.",2025-10-31
+686,2070,21,5,El empaque venía perfecto y el producto funciona muy bien.,2024-12-18
+687,2070,60,3,"Está bien, nada especial.",2024-12-05
+688,2072,2,5,"Muy buena calidad, lo recomiendo.",2025-06-13
+689,2075,23,4,Buena relación calidad precio.,2025-06-16
+690,2077,7,4,Buena relación calidad precio.,2025-09-09
+691,2084,58,5,Cumple con lo prometido.,2025-05-10
+692,2085,45,4,"Me encantó, volvería a comprar.",2025-06-14
+693,2086,77,5,Cumple con lo prometido.,2024-03-08
+694,2088,49,4,Buena relación calidad precio.,2024-08-09
+695,2092,17,5,El empaque venía perfecto y el producto funciona muy bien.,2024-10-10
+696,2094,11,4,"Me encantó, volvería a comprar.",2025-02-23
+697,2097,79,5,"Excelente producto, llegó antes de lo esperado.",2025-09-08
+698,2102,81,3,"Normal, hace lo que dice.",2024-07-21
+699,2102,87,4,Buena relación calidad precio.,2024-07-22
+700,2105,30,1,"Mala calidad, se dañó en pocos días.",2024-09-07
+701,2106,55,4,Buena relación calidad precio.,2024-11-19
+702,2108,19,4,"Muy buena calidad, lo recomiendo.",2025-06-19
+703,2112,14,5,El empaque venía perfecto y el producto funciona muy bien.,2024-05-06
+704,2115,58,5,"Excelente producto, llegó antes de lo esperado.",2024-06-15
+705,2119,70,5,Buena relación calidad precio.,2025-04-12
+706,2128,40,5,"Me encantó, volvería a comprar.",2025-10-07
+707,2130,26,4,"Muy buena calidad, lo recomiendo.",2025-05-01
+708,2131,77,3,"Normal, hace lo que dice.",2025-06-05
+709,2139,69,1,No corresponde a la descripción.,2025-10-19
+710,2140,84,4,Buena relación calidad precio.,2025-10-16
+711,2146,61,1,El pedido llegó incompleto.,2024-08-27
+712,2148,50,5,"Muy buena calidad, lo recomiendo.",2024-10-08
+713,2148,27,5,"Muy buena calidad, lo recomiendo.",2024-10-18
+714,2149,49,5,Buena relación calidad precio.,2024-05-30
+715,2149,27,5,"Excelente producto, llegó antes de lo esperado.",2024-05-29
+716,2156,83,4,Buena relación calidad precio.,2025-11-24
+717,2159,29,5,El empaque venía perfecto y el producto funciona muy bien.,2025-07-09
+718,2160,50,2,El pedido llegó incompleto.,2025-08-30
+719,2165,48,2,Muy caro para lo que ofrece.,2024-06-20
+720,2166,57,4,Cumple con lo prometido.,2024-08-18
+721,2168,4,1,"Mala calidad, se dañó en pocos días.",2025-01-16
+722,2168,85,3,"Normal, hace lo que dice.",2025-01-22
+723,2174,17,5,Cumple con lo prometido.,2024-06-22
+724,2180,2,4,Cumple con lo prometido.,2024-11-04
+725,2181,25,4,"Me encantó, volvería a comprar.",2024-11-24
+726,2181,26,4,"Excelente producto, llegó antes de lo esperado.",2024-11-26
+727,2184,87,3,El producto es correcto pero la entrega tardó.,2024-12-01
+728,2190,87,4,Buena relación calidad precio.,2025-04-02
+729,2192,44,5,Cumple con lo prometido.,2025-04-10
+730,2194,86,1,Muy caro para lo que ofrece.,2025-06-07
+731,2199,81,4,Buena relación calidad precio.,2025-07-13
+732,2201,81,3,"Está bien, nada especial.",2025-08-13
+733,2203,54,4,Cumple con lo prometido.,2025-10-05
+734,2207,82,3,"Cumple, aunque esperaba un poco más.",2025-10-13
+735,2207,84,4,El empaque venía perfecto y el producto funciona muy bien.,2025-10-20
+736,2208,87,5,Cumple con lo prometido.,2025-11-02
+737,2209,85,4,"Muy buena calidad, lo recomiendo.",2024-02-11
+738,2212,51,3,El producto es correcto pero la entrega tardó.,2025-07-30
+739,2215,16,5,Buena relación calidad precio.,2025-06-11
+740,2220,76,5,Buena relación calidad precio.,2024-07-21
+741,2222,84,5,"Me encantó, volvería a comprar.",2025-05-19
+742,2222,76,5,"Muy buena calidad, lo recomiendo.",2025-04-29
+743,2223,25,5,"Muy buena calidad, lo recomiendo.",2025-05-07
+744,2232,36,3,"Cumple, aunque esperaba un poco más.",2025-09-22
+745,2234,86,5,El empaque venía perfecto y el producto funciona muy bien.,2025-11-29
+746,2234,85,5,El empaque venía perfecto y el producto funciona muy bien.,2025-11-29
+747,2235,38,3,"Normal, hace lo que dice.",2025-04-07
+748,2237,45,4,Buena relación calidad precio.,2025-04-21
+749,2237,60,4,Cumple con lo prometido.,2025-04-30
+750,2238,58,3,"Normal, hace lo que dice.",2025-04-26
+751,2239,53,5,"Excelente producto, llegó antes de lo esperado.",2025-05-30
+752,2240,15,4,Cumple con lo prometido.,2025-07-12
+753,2244,52,5,"Muy buena calidad, lo recomiendo.",2025-12-07
+754,2244,48,5,Cumple con lo prometido.,2025-11-18
+755,2247,88,3,El producto es correcto pero la entrega tardó.,2025-02-09
+756,2250,87,1,No corresponde a la descripción.,2024-09-29
+757,2251,60,4,"Me encantó, volvería a comprar.",2024-10-23
+758,2253,81,4,Buena relación calidad precio.,2024-12-15
+759,2254,5,4,"Muy buena calidad, lo recomiendo.",2025-01-04
+760,2261,81,5,Buena relación calidad precio.,2025-06-19
+761,2262,82,2,El pedido llegó incompleto.,2025-06-22
+762,2264,82,4,El empaque venía perfecto y el producto funciona muy bien.,2025-07-13
+763,2264,34,5,"Muy buena calidad, lo recomiendo.",2025-07-06
+764,2279,34,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-26
+765,2280,4,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-24
+766,2280,39,3,"Está bien, nada especial.",2025-04-25
+767,2284,39,1,El pedido llegó incompleto.,2025-10-02
+768,2285,2,2,Llegó dañado y el cambio fue demorado.,2025-10-23
+769,2293,51,3,"Normal, hace lo que dice.",2024-01-11
+770,2302,66,5,"Muy buena calidad, lo recomiendo.",2025-11-22
+771,2304,3,5,"Muy buena calidad, lo recomiendo.",2025-12-22
+772,2319,60,3,"Normal, hace lo que dice.",2025-02-01
+773,2322,13,3,"Cumple, aunque esperaba un poco más.",2025-03-31
+774,2323,72,3,"Normal, hace lo que dice.",2025-04-21
+775,2325,61,4,Buena relación calidad precio.,2025-09-04
+776,2327,5,4,Buena relación calidad precio.,2025-12-25
+777,2328,66,2,El pedido llegó incompleto.,2024-04-13
+778,2332,72,4,Buena relación calidad precio.,2025-08-25
+779,2333,42,5,"Muy buena calidad, lo recomiendo.",2025-09-04
+780,2338,80,3,"Cumple, aunque esperaba un poco más.",2024-06-20
+781,2339,73,5,Cumple con lo prometido.,2024-08-13
+782,2340,26,3,"Cumple, aunque esperaba un poco más.",2024-10-25
+783,2344,76,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-29
+784,2344,42,5,"Me encantó, volvería a comprar.",2025-06-10
+785,2346,74,5,"Me encantó, volvería a comprar.",2025-10-21
+786,2351,40,7,El pedido llegó incompleto.,2025-11-23
+787,2351,79,4,El empaque venía perfecto y el producto funciona muy bien.,2025-12-13
+788,2351,73,4,"Muy buena calidad, lo recomiendo.",2025-11-26
+789,2357,54,3,"Está bien, nada especial.",2025-01-27
+790,2359,56,5,"Me encantó, volvería a comprar.",2025-04-01
+791,2360,52,5,Buena relación calidad precio.,2025-06-05
+792,2362,29,4,El empaque venía perfecto y el producto funciona muy bien.,2025-08-13
+793,2368,15,4,El empaque venía perfecto y el producto funciona muy bien.,2025-03-06
+794,2378,14,5,"Me encantó, volvería a comprar.",2025-08-13
+795,2381,17,3,"Normal, hace lo que dice.",2026-01-06
+796,2382,39,5,Cumple con lo prometido.,2025-08-01
+797,2385,60,3,El producto es correcto pero la entrega tardó.,2025-06-28
+798,2390,61,4,El empaque venía perfecto y el producto funciona muy bien.,2024-05-28
+799,2393,34,5,"Muy buena calidad, lo recomiendo.",2024-10-22
+800,2396,4,2,"Mala calidad, se dañó en pocos días.",2025-01-27
+801,2401,53,5,"Me encantó, volvería a comprar.",2025-12-07
+802,2403,82,3,"Normal, hace lo que dice.",2024-06-06
+803,2407,74,5,"Me encantó, volvería a comprar.",2024-04-27
+804,2412,75,4,"Me encantó, volvería a comprar.",2025-12-15
+805,2418,61,5,"Muy buena calidad, lo recomiendo.",2025-06-21
+806,2418,65,3,"Está bien, nada especial.",2025-06-13
+807,2419,67,4,Buena relación calidad precio.,2025-07-02
+808,2424,36,4,Buena relación calidad precio.,2025-12-06
+809,2424,31,3,"Está bien, nada especial.",2025-12-02
+810,2425,5,4,Cumple con lo prometido.,2025-06-10
+811,2433,37,4,"Excelente producto, llegó antes de lo esperado.",2025-10-05
+812,2434,65,5,Cumple con lo prometido.,2025-02-07
+813,2436,78,4,"Me encantó, volvería a comprar.",2025-02-11
+814,2436,31,4,"Excelente producto, llegó antes de lo esperado.",2025-02-06
+815,2447,19,1,"Mala calidad, se dañó en pocos días.",2025-08-27
+816,90000,77,4,"Excelente producto, llegó antes de lo esperado.",2025-09-30
+817,2457,18,2,Llegó dañado y el cambio fue demorado.,2024-03-06
+818,2458,11,5,"Muy buena calidad, lo recomiendo.",2024-04-20
+819,2460,15,5,Buena relación calidad precio.,2024-08-14
+820,2462,86,4,"Excelente producto, llegó antes de lo esperado.",2024-09-12
+821,2463,80,5,Cumple con lo prometido.,2024-10-08
+822,2464,3,3,El producto es correcto pero la entrega tardó.,2024-12-20
+823,2472,19,2,No corresponde a la descripción.,2025-11-08
+824,2472,3,4,"Excelente producto, llegó antes de lo esperado.",2025-11-13
+825,2474,44,3,El producto es correcto pero la entrega tardó.,2025-12-12
+826,2477,66,5,"Excelente producto, llegó antes de lo esperado.",2024-06-22
+827,2483,68,5,"Me encantó, volvería a comprar.",2025-03-30
+828,2489,68,4,"Me encantó, volvería a comprar.",2025-08-07
+829,2495,48,5,El empaque venía perfecto y el producto funciona muy bien.,2025-03-02
+830,2495,27,5,Buena relación calidad precio.,2025-03-19
+831,2498,12,5,"Me encantó, volvería a comprar.",2025-11-05
+832,2499,38,3,El producto es correcto pero la entrega tardó.,2025-09-28
+833,2501,29,2,"Mala calidad, se dañó en pocos días.",2026-01-09
+834,2505,3,5,Cumple con lo prometido.,2025-05-22
+835,2510,17,5,"Excelente producto, llegó antes de lo esperado.",2024-08-09
+836,2512,14,1,Muy caro para lo que ofrece.,2024-11-16
+837,2513,30,4,"Muy buena calidad, lo recomiendo.",2024-10-31
+838,2513,5,3,"Está bien, nada especial.",2024-11-03
+839,2524,53,5,"Excelente producto, llegó antes de lo esperado.",2024-11-21
+840,2526,16,5,"Me encantó, volvería a comprar.",2025-01-15
+841,2527,37,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-08
+842,2529,17,4,"Excelente producto, llegó antes de lo esperado.",2025-11-16
+843,2531,28,3,"Está bien, nada especial.",2025-03-27
+844,2535,67,3,"Está bien, nada especial.",2025-07-21
+845,2537,66,1,El pedido llegó incompleto.,2025-09-22
+846,2538,47,4,Cumple con lo prometido.,2025-09-22
+847,2538,79,1,No corresponde a la descripción.,2025-10-02
+848,2543,68,1,Muy caro para lo que ofrece.,2025-11-17
+849,2544,58,4,Buena relación calidad precio.,2025-11-14
+850,2547,63,5,"Me encantó, volvería a comprar.",2025-12-22
+851,2548,23,4,,2025-07-02
+852,2551,2,5,"Muy buena calidad, lo recomiendo.",2025-09-08
+853,2554,8,4,Buena relación calidad precio.,2024-06-11
+854,2554,1,2,Muy caro para lo que ofrece.,2024-06-29
+855,2555,6,4,Buena relación calidad precio.,2024-06-09
+856,2558,13,4,"Excelente producto, llegó antes de lo esperado.",2024-09-13
+857,2559,88,3,"Cumple, aunque esperaba un poco más.",2024-10-01
+858,2563,87,2,Muy caro para lo que ofrece.,2024-12-18
+859,2564,16,2,"Mala calidad, se dañó en pocos días.",2025-01-02
+860,2568,75,5,Buena relación calidad precio.,2025-02-20
+861,2570,6,5,Buena relación calidad precio.,2025-02-27
+862,2571,60,3,El producto es correcto pero la entrega tardó.,2025-03-24
+863,2575,72,5,"Muy buena calidad, lo recomiendo.",2025-06-28
+864,2576,8,4,"Excelente producto, llegó antes de lo esperado.",2025-07-02
+865,2578,6,4,Cumple con lo prometido.,2025-07-08
+866,2579,13,4,Buena relación calidad precio.,2025-08-02
+867,2582,85,3,"Está bien, nada especial.",2025-10-15
+868,2582,14,2,No corresponde a la descripción.,2025-10-06
+869,2585,61,5,Cumple con lo prometido.,2025-12-14
+870,2591,82,1,Llegó dañado y el cambio fue demorado.,2025-12-14
+871,2592,85,3,"Normal, hace lo que dice.",2024-05-16
+872,2594,81,5,Buena relación calidad precio.,2025-03-26
+873,2601,88,3,El producto es correcto pero la entrega tardó.,2025-02-28
+874,2603,6,5,Buena relación calidad precio.,2025-04-23
+875,2606,55,2,Llegó dañado y el cambio fue demorado.,2025-10-08
+876,2607,86,5,"Excelente producto, llegó antes de lo esperado.",2025-10-20
+877,2607,59,3,El producto es correcto pero la entrega tardó.,2025-10-26
+878,2615,65,4,Cumple con lo prometido.,2024-08-23
+879,2616,70,5,Cumple con lo prometido.,2024-10-10
+880,2616,22,5,"Excelente producto, llegó antes de lo esperado.",2024-10-17
+881,2622,71,4,"Me encantó, volvería a comprar.",2025-03-30
+882,2622,67,3,El producto es correcto pero la entrega tardó.,2025-03-25
+883,2624,72,5,Cumple con lo prometido.,2025-04-18
+884,2625,5,5,"Muy buena calidad, lo recomiendo.",2025-09-21
+885,2629,54,4,"Me encantó, volvería a comprar.",2025-05-30
+886,2632,22,5,"Excelente producto, llegó antes de lo esperado.",2024-07-31
+887,2635,45,4,El empaque venía perfecto y el producto funciona muy bien.,2024-09-12
+888,2638,70,4,"Muy buena calidad, lo recomiendo.",2024-01-26
+889,2643,18,4,El empaque venía perfecto y el producto funciona muy bien.,2024-03-30
+890,2646,38,4,"Excelente producto, llegó antes de lo esperado.",2024-06-11
+891,2648,29,4,"Muy buena calidad, lo recomiendo.",2024-06-16
+892,2649,88,5,Cumple con lo prometido.,2024-07-07
+893,2652,85,3,El producto es correcto pero la entrega tardó.,2024-09-08
+894,2653,84,4,El empaque venía perfecto y el producto funciona muy bien.,2024-09-24
+895,2653,4,4,"Excelente producto, llegó antes de lo esperado.",2024-09-21
+896,2662,47,5,"Muy buena calidad, lo recomiendo.",2024-12-25
+897,2663,86,4,Cumple con lo prometido.,2024-12-26
+898,2664,85,5,"Me encantó, volvería a comprar.",2025-01-15
+899,2665,60,4,"Excelente producto, llegó antes de lo esperado.",2025-01-27
+900,2673,88,4,"Me encantó, volvería a comprar.",2025-06-18
+901,2675,85,5,"Me encantó, volvería a comprar.",2025-08-07
+902,2682,4,5,"Me encantó, volvería a comprar.",2025-10-28
+903,2687,36,5,"Excelente producto, llegó antes de lo esperado.",2025-12-09
+904,2690,40,3,"Está bien, nada especial.",2025-02-12
+905,2695,56,2,El pedido llegó incompleto.,2025-04-20
+906,2698,26,5,"Excelente producto, llegó antes de lo esperado.",2024-11-27
+907,2700,24,5,Buena relación calidad precio.,2025-01-22
+908,2701,7,5,Buena relación calidad precio.,2025-01-18
+909,2702,77,2,Llegó dañado y el cambio fue demorado.,2025-05-04
+910,2703,61,5,"Excelente producto, llegó antes de lo esperado.",2024-02-18
+911,2705,63,3,"Cumple, aunque esperaba un poco más.",2024-04-28
+912,2710,45,5,Buena relación calidad precio.,2025-12-01
+913,2720,78,4,"Me encantó, volvería a comprar.",2025-07-05
+914,2720,32,5,El empaque venía perfecto y el producto funciona muy bien.,2025-07-01
+915,2721,48,4,"Excelente producto, llegó antes de lo esperado.",2025-07-28
+916,2723,8,5,"Muy buena calidad, lo recomiendo.",2025-06-04
+917,2728,38,5,"Excelente producto, llegó antes de lo esperado.",2024-02-15
+918,2730,1,5,Cumple con lo prometido.,2024-03-22
+919,2740,34,4,"Excelente producto, llegó antes de lo esperado.",2024-07-10
+920,2741,65,4,Cumple con lo prometido.,2024-09-12
+921,2741,26,2,Llegó dañado y el cambio fue demorado.,2024-09-08
+922,2743,67,3,"Normal, hace lo que dice.",2024-10-09
+923,2746,69,5,Cumple con lo prometido.,2025-03-04
+924,2748,70,4,"Excelente producto, llegó antes de lo esperado.",2025-06-04
+925,2750,31,3,"Cumple, aunque esperaba un poco más.",2025-07-12
+926,2752,42,4,"Excelente producto, llegó antes de lo esperado.",2025-08-23
+927,2755,72,4,El empaque venía perfecto y el producto funciona muy bien.,2025-11-25
+928,2759,9,3,"Está bien, nada especial.",2025-04-20
+929,2759,82,5,Buena relación calidad precio.,2025-05-06
+930,2763,44,4,"Excelente producto, llegó antes de lo esperado.",2025-07-22
+931,2765,34,2,"Mala calidad, se dañó en pocos días.",2025-10-13
+932,2776,45,5,El empaque venía perfecto y el producto funciona muy bien.,2024-02-04
+933,2777,1,3,El producto es correcto pero la entrega tardó.,2024-02-07
+934,2779,74,5,"Excelente producto, llegó antes de lo esperado.",2024-02-12
+935,2779,14,5,"Muy buena calidad, lo recomiendo.",2024-02-20
+936,2779,75,4,Buena relación calidad precio.,2024-02-04
+937,2780,73,3,"Normal, hace lo que dice.",2024-03-06
+938,2780,4,4,Buena relación calidad precio.,2024-03-10
+939,2780,7,3,El producto es correcto pero la entrega tardó.,2024-03-01
+940,2781,76,5,Cumple con lo prometido.,2024-03-30
+941,2791,84,4,"Me encantó, volvería a comprar.",2024-11-18
+942,2791,80,4,Cumple con lo prometido.,2024-11-04
+943,2792,79,3,"Cumple, aunque esperaba un poco más.",2024-11-13
+944,2793,71,3,"Cumple, aunque esperaba un poco más.",2024-11-29
+945,2799,48,5,"Me encantó, volvería a comprar.",2025-03-27
+946,2803,77,5,"Me encantó, volvería a comprar.",2025-05-06
+947,2806,77,2,El pedido llegó incompleto.,2025-06-26
+948,2809,50,5,El empaque venía perfecto y el producto funciona muy bien.,2025-07-11
+949,2810,75,4,"Excelente producto, llegó antes de lo esperado.",2025-07-15
+950,2811,8,4,"Excelente producto, llegó antes de lo esperado.",2025-07-31
+951,2812,81,3,"Cumple, aunque esperaba un poco más.",2025-08-12
+952,2812,78,4,Buena relación calidad precio.,2025-08-18
+953,2815,74,2,Muy caro para lo que ofrece.,2025-09-01
+954,2818,78,4,"Muy buena calidad, lo recomiendo.",2025-10-04
+955,2827,60,5,"Me encantó, volvería a comprar.",2024-10-26
+956,2831,47,5,Buena relación calidad precio.,2024-07-27
+957,2837,33,5,"Muy buena calidad, lo recomiendo.",2024-02-29
+958,2843,35,3,"Normal, hace lo que dice.",2025-07-02
+959,2846,69,2,El pedido llegó incompleto.,2025-11-05
+960,2847,69,1,Muy caro para lo que ofrece.,2024-06-21
+961,2849,14,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-18
+962,2851,84,5,"Me encantó, volvería a comprar.",2024-03-29
+963,2854,85,1,No corresponde a la descripción.,2024-05-17
+964,2856,64,5,El empaque venía perfecto y el producto funciona muy bien.,2024-11-12
+965,2859,39,4,"Muy buena calidad, lo recomiendo.",2025-04-18
+966,2859,38,5,"Excelente producto, llegó antes de lo esperado.",2025-04-24
+967,2865,27,3,El producto es correcto pero la entrega tardó.,2025-09-12
+968,2867,65,4,El empaque venía perfecto y el producto funciona muy bien.,2025-11-08
+969,2867,67,5,"Me encantó, volvería a comprar.",2025-11-07
+970,2871,35,5,El empaque venía perfecto y el producto funciona muy bien.,2024-12-29
+971,2872,82,4,Cumple con lo prometido.,2025-01-12
+972,2880,54,5,"Me encantó, volvería a comprar.",2024-10-28
+973,2888,1,1,No corresponde a la descripción.,2025-04-24
+974,2889,53,2,"Mala calidad, se dañó en pocos días.",2025-05-30
+975,2889,55,3,"Está bien, nada especial.",2025-05-29
+976,2889,44,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-15
+977,2890,46,5,Cumple con lo prometido.,2025-06-02
+978,2894,69,4,"Excelente producto, llegó antes de lo esperado.",2025-08-19
+979,2901,50,4,El empaque venía perfecto y el producto funciona muy bien.,2025-10-09
+980,2906,25,4,"Muy buena calidad, lo recomiendo.",2025-05-07
+981,2907,83,5,"Me encantó, volvería a comprar.",2025-07-10
+982,2908,18,4,Buena relación calidad precio.,2024-04-10
+983,2910,45,4,Buena relación calidad precio.,2024-05-05
+984,2911,16,5,Cumple con lo prometido.,2025-05-18
+985,2911,84,2,Muy caro para lo que ofrece.,2025-05-08
+986,2911,35,4,Buena relación calidad precio.,2025-05-02
+987,2914,59,4,El empaque venía perfecto y el producto funciona muy bien.,2024-12-31
+988,2916,80,3,"Normal, hace lo que dice.",2025-03-24
+989,2927,74,5,Cumple con lo prometido.,2024-11-27
+990,2930,76,4,Cumple con lo prometido.,2025-03-13
+991,2931,12,4,"Me encantó, volvería a comprar.",2025-03-20
+992,2935,6,0,Buena relación calidad precio.,2025-08-15
+993,2939,10,3,"Está bien, nada especial.",2025-12-22
+994,2939,77,5,Buena relación calidad precio.,2025-12-09
+995,2941,79,1,Llegó dañado y el cambio fue demorado.,2026-01-02
+996,2948,33,4,El empaque venía perfecto y el producto funciona muy bien.,2024-12-28
+997,2960,85,4,Buena relación calidad precio.,2025-12-04
+998,2962,88,4,"Excelente producto, llegó antes de lo esperado.",2025-12-13
+999,2966,51,1,Llegó dañado y el cambio fue demorado.,2024-04-27
+1000,2969,36,4,El empaque venía perfecto y el producto funciona muy bien.,2024-07-05
+1001,2971,65,5,"Excelente producto, llegó antes de lo esperado.",2024-12-16
+1002,2973,15,5,"Excelente producto, llegó antes de lo esperado.",2025-04-12
+1003,2975,14,5,"Muy buena calidad, lo recomiendo.",2025-06-11
+1004,2975,67,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-08
+1005,2976,76,5,"Me encantó, volvería a comprar.",2025-08-02
+1006,2976,72,5,El empaque venía perfecto y el producto funciona muy bien.,2025-08-16
+1007,2988,58,4,"Muy buena calidad, lo recomiendo.",2025-02-13
+1008,2993,31,5,"Muy buena calidad, lo recomiendo.",2025-08-14
+1009,2995,68,5,"Muy buena calidad, lo recomiendo.",2024-10-26
+1010,2996,73,3,"Cumple, aunque esperaba un poco más.",2024-12-23
+1011,2996,33,4,Cumple con lo prometido.,2024-12-12
+1012,2998,36,4,Buena relación calidad precio.,2024-08-22
+1013,3003,21,5,"Muy buena calidad, lo recomiendo.",2025-11-05
+1014,3003,87,1,No corresponde a la descripción.,2025-11-24
+1015,3003,73,2,No corresponde a la descripción.,2025-11-04
+1016,3009,40,5,Buena relación calidad precio.,2024-06-15
+1017,3010,26,5,"Excelente producto, llegó antes de lo esperado.",2024-09-20
+1018,3015,17,5,"Excelente producto, llegó antes de lo esperado.",2025-08-21
+1019,3021,81,3,El producto es correcto pero la entrega tardó.,2024-01-10
+1020,3023,49,5,Buena relación calidad precio.,2024-02-25
+1021,3025,19,5,Cumple con lo prometido.,2024-03-10
+1022,3028,8,3,"Normal, hace lo que dice.",2024-06-12
+1023,3030,60,4,Cumple con lo prometido.,2024-06-28
+1024,3031,85,4,El empaque venía perfecto y el producto funciona muy bien.,2024-06-20
+1025,3033,9,5,"Muy buena calidad, lo recomiendo.",2024-07-26
+1026,3034,43,3,El producto es correcto pero la entrega tardó.,2024-08-18
+1027,3036,3,2,Llegó dañado y el cambio fue demorado.,2024-08-19
+1028,3038,17,1,Llegó dañado y el cambio fue demorado.,2024-09-25
+1029,3039,17,1,No corresponde a la descripción.,2024-09-16
+1030,3044,10,5,"Me encantó, volvería a comprar.",2024-12-15
+1031,3049,35,4,"Me encantó, volvería a comprar.",2025-03-24
+1032,3050,22,4,"Excelente producto, llegó antes de lo esperado.",2025-04-19
+1033,3050,9,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-19
+1034,3051,10,4,"Me encantó, volvería a comprar.",2025-04-13
+1035,3059,79,5,Buena relación calidad precio.,2025-10-05
+1036,3064,19,2,Muy caro para lo que ofrece.,2025-11-20
+1037,3064,87,5,"Muy buena calidad, lo recomiendo.",2025-11-06
+1038,3065,72,5,"Me encantó, volvería a comprar.",2025-12-27
+1039,3070,4,3,"Normal, hace lo que dice.",2025-01-30
+1040,3071,33,5,"Me encantó, volvería a comprar.",2025-03-04
+1041,3071,74,3,El producto es correcto pero la entrega tardó.,2025-03-10
+1042,3084,4,3,El producto es correcto pero la entrega tardó.,2025-04-01
+1043,3086,56,5,"Me encantó, volvería a comprar.",2025-04-28
+1044,3089,44,5,El empaque venía perfecto y el producto funciona muy bien.,2025-05-13
+1045,3090,4,4,"Me encantó, volvería a comprar.",2025-05-07
+1046,3093,53,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-20
+1047,3096,61,3,"Cumple, aunque esperaba un poco más.",2025-09-03
+1048,3103,47,5,"Excelente producto, llegó antes de lo esperado.",2025-12-14
+1049,3103,58,5,Cumple con lo prometido.,2025-12-13
+1050,3113,32,1,Llegó dañado y el cambio fue demorado.,2025-08-20
+1051,3113,51,5,Buena relación calidad precio.,2025-08-25
+1052,3114,41,3,El producto es correcto pero la entrega tardó.,2025-09-23
+1053,3119,63,5,El empaque venía perfecto y el producto funciona muy bien.,2025-12-24
+1054,3120,31,5,Buena relación calidad precio.,2026-01-01
+1055,3121,35,1,El pedido llegó incompleto.,2025-12-22
+1056,3122,5,4,Buena relación calidad precio.,2025-03-09
+1057,3124,53,3,"Está bien, nada especial.",2025-07-31
+1058,3124,57,5,Buena relación calidad precio.,2025-08-06
+1059,3135,78,5,Cumple con lo prometido.,2024-01-21
+1060,3136,75,2,El pedido llegó incompleto.,2024-03-08
+1061,3136,74,5,Cumple con lo prometido.,2024-02-27
+1062,3137,15,4,El empaque venía perfecto y el producto funciona muy bien.,2024-04-29
+1063,3145,63,2,Muy caro para lo que ofrece.,2024-12-25
+1064,3148,88,3,El producto es correcto pero la entrega tardó.,2025-01-27
+1065,3149,7,5,El empaque venía perfecto y el producto funciona muy bien.,2025-02-15
+1066,3153,75,5,"Excelente producto, llegó antes de lo esperado.",2025-03-20
+1067,3155,34,2,El pedido llegó incompleto.,2025-07-01
+1068,3156,48,5,"Me encantó, volvería a comprar.",2025-08-03
+1069,3163,16,4,"Excelente producto, llegó antes de lo esperado.",2025-12-24
+1070,3165,34,1,Llegó dañado y el cambio fue demorado.,2024-06-17
+1071,3172,29,5,"Excelente producto, llegó antes de lo esperado.",2025-12-31
+1072,3174,52,10,No corresponde a la descripción.,2025-05-28
+1073,3175,87,5,"Excelente producto, llegó antes de lo esperado.",2024-01-29
+1074,3186,45,1,Llegó dañado y el cambio fue demorado.,2024-01-31
+1075,3187,33,6,"Excelente producto, llegó antes de lo esperado.",2024-02-23
+1076,3190,27,4,"Me encantó, volvería a comprar.",2024-12-18
+1077,3192,73,3,"Cumple, aunque esperaba un poco más.",2025-02-14
+1078,3200,77,4,El empaque venía perfecto y el producto funciona muy bien.,2025-09-12
+1079,3203,88,4,El empaque venía perfecto y el producto funciona muy bien.,2025-09-09
+1080,3212,37,5,"Excelente producto, llegó antes de lo esperado.",2024-06-02
+1081,3213,9,5,"Excelente producto, llegó antes de lo esperado.",2024-06-19
+1082,3218,11,5,Buena relación calidad precio.,2024-06-23
+1083,3218,19,5,"Excelente producto, llegó antes de lo esperado.",2024-06-21
+1084,3223,74,5,"Excelente producto, llegó antes de lo esperado.",2025-07-03
+1085,3226,63,4,Buena relación calidad precio.,2025-12-26
+1086,3236,17,3,"Está bien, nada especial.",2024-09-16
+1087,3239,88,5,Buena relación calidad precio.,2024-11-29
+1088,3239,53,1,Llegó dañado y el cambio fue demorado.,2024-12-06
+1089,3240,1,5,El empaque venía perfecto y el producto funciona muy bien.,2024-12-08
+1090,3246,79,5,"Me encantó, volvería a comprar.",2025-04-10
+1091,3258,43,3,"Normal, hace lo que dice.",2025-09-28
+1092,3258,48,2,No corresponde a la descripción.,2025-09-24
+1093,3260,84,4,"Me encantó, volvería a comprar.",2025-10-20
+1094,3260,7,5,Cumple con lo prometido.,2025-10-26
+1095,3267,86,5,Cumple con lo prometido.,2024-03-31
+1096,3267,58,3,"Está bien, nada especial.",2024-03-21
+1097,3268,76,3,El producto es correcto pero la entrega tardó.,2024-08-05
+1098,3271,59,4,El empaque venía perfecto y el producto funciona muy bien.,2025-07-28
+1099,3278,19,3,El producto es correcto pero la entrega tardó.,2025-11-24
+1100,3284,17,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-25
+1101,3285,22,3,,2025-07-23
+1102,3285,24,3,El producto es correcto pero la entrega tardó.,2025-07-25
+1103,3287,16,4,Cumple con lo prometido.,2025-12-17
+1104,3288,19,5,El empaque venía perfecto y el producto funciona muy bien.,2025-06-21
+1105,3292,50,5,Cumple con lo prometido.,2024-03-19
+1106,3293,47,4,"Muy buena calidad, lo recomiendo.",2024-03-22
+1107,3297,71,4,"Me encantó, volvería a comprar.",2024-06-10
+1108,3298,46,3,"Cumple, aunque esperaba un poco más.",2024-08-22
+1109,3300,48,2,Llegó dañado y el cambio fue demorado.,2024-08-25
+1110,3301,77,4,Cumple con lo prometido.,2024-10-27
+1111,3304,53,3,El producto es correcto pero la entrega tardó.,2025-01-27
+1112,3307,59,3,El producto es correcto pero la entrega tardó.,2025-05-22
+1113,3315,70,5,Cumple con lo prometido.,2025-08-11
+1114,3326,32,4,Cumple con lo prometido.,2025-12-22
+1115,3330,32,5,"Excelente producto, llegó antes de lo esperado.",2024-11-08
+1116,3333,29,4,Buena relación calidad precio.,2025-05-15
+1117,3334,26,5,El empaque venía perfecto y el producto funciona muy bien.,2025-07-23
+1118,3337,84,4,El empaque venía perfecto y el producto funciona muy bien.,2024-01-24
+1119,3337,4,4,Cumple con lo prometido.,2024-02-04
+1120,3339,21,2,Llegó dañado y el cambio fue demorado.,2024-02-23
+1121,3344,70,5,"Me encantó, volvería a comprar.",2024-04-13
+1122,3344,26,3,El producto es correcto pero la entrega tardó.,2024-03-24
+1123,3348,88,4,"Me encantó, volvería a comprar.",2024-06-05
+1124,3356,19,5,Cumple con lo prometido.,2024-11-20
+1125,3358,67,4,Buena relación calidad precio.,2024-12-24
+1126,3363,83,1,Muy caro para lo que ofrece.,2025-06-12
+1127,3366,78,2,Muy caro para lo que ofrece.,2025-08-20
+1128,3369,74,5,Cumple con lo prometido.,2025-09-05
+1129,3373,88,1,Muy caro para lo que ofrece.,2025-12-18
+1130,3375,82,5,Cumple con lo prometido.,2025-12-16
+1131,3377,14,4,"Muy buena calidad, lo recomiendo.",2024-12-04
+1132,3379,35,5,Buena relación calidad precio.,2025-04-11
+1133,3379,31,4,Cumple con lo prometido.,2025-04-12
+1134,3382,26,5,"Excelente producto, llegó antes de lo esperado.",2025-09-04
+1135,3384,36,5,"Me encantó, volvería a comprar.",2025-08-25
+1136,3385,7,5,El empaque venía perfecto y el producto funciona muy bien.,2025-10-05
+1137,3390,16,2,Muy caro para lo que ofrece.,2025-05-12
+1138,3397,10,4,"Me encantó, volvería a comprar.",2024-08-16
+1139,3397,24,4,Cumple con lo prometido.,2024-08-18
+1140,3403,45,4,Buena relación calidad precio.,2024-10-16
+1141,3406,18,4,"Muy buena calidad, lo recomiendo.",2025-09-25
+1142,3411,83,5,Cumple con lo prometido.,2024-10-01
+1143,3411,84,3,El producto es correcto pero la entrega tardó.,2024-10-01
+1144,3414,82,4,Cumple con lo prometido.,2024-11-15
+1145,3418,84,3,"Cumple, aunque esperaba un poco más.",2024-12-17
+1146,3427,28,5,Buena relación calidad precio.,2025-07-19
+1147,3428,4,3,"Está bien, nada especial.",2025-07-20
+1148,3428,31,4,Buena relación calidad precio.,2025-08-03
+1149,3432,2,2,El pedido llegó incompleto.,2025-10-21
+1150,3432,87,4,"Me encantó, volvería a comprar.",2025-10-17
+1151,3437,74,5,Buena relación calidad precio.,2025-10-19
+1152,3438,22,2,,2025-05-12
+1153,3439,31,5,Cumple con lo prometido.,2025-10-19
+1154,3442,52,5,"Muy buena calidad, lo recomiendo.",2026-01-14
+1155,3450,80,4,"Excelente producto, llegó antes de lo esperado.",2025-05-03
+1156,3450,74,3,"Cumple, aunque esperaba un poco más.",2025-05-16
+1157,3451,65,5,"Muy buena calidad, lo recomiendo.",2025-05-22
+1158,3454,77,5,Cumple con lo prometido.,2025-09-05
+1159,3455,47,3,"Normal, hace lo que dice.",2025-09-27
+1160,3456,3,3,"Cumple, aunque esperaba un poco más.",2025-10-13
+1161,3456,74,2,Muy caro para lo que ofrece.,2025-10-19
+1162,3457,12,5,"Excelente producto, llegó antes de lo esperado.",2025-10-15
+1163,3457,74,4,"Excelente producto, llegó antes de lo esperado.",2025-10-16
+1164,3461,45,5,"Muy buena calidad, lo recomiendo.",2024-12-29
+1165,3465,69,5,"Me encantó, volvería a comprar.",2025-04-24
+1166,3471,79,5,Cumple con lo prometido.,2025-05-06
+1167,3476,3,4,"Muy buena calidad, lo recomiendo.",2025-09-15
+1168,3481,81,5,Buena relación calidad precio.,2025-11-19
+1169,3482,16,4,El empaque venía perfecto y el producto funciona muy bien.,2025-11-25
+1170,3482,60,-1,Cumple con lo prometido.,2025-11-13
+1171,3483,77,4,El empaque venía perfecto y el producto funciona muy bien.,2025-12-07
+1172,3484,28,5,Cumple con lo prometido.,2025-12-01
+1173,3486,43,1,Muy caro para lo que ofrece.,2025-04-14
+1174,3486,58,5,"Me encantó, volvería a comprar.",2025-04-12
+1175,3487,39,4,Cumple con lo prometido.,2025-04-15
+1176,3502,52,5,"Excelente producto, llegó antes de lo esperado.",2025-10-22
+1177,3506,23,1,Llegó dañado y el cambio fue demorado.,2025-12-06
+1178,3512,6,3,"Cumple, aunque esperaba un poco más.",2024-12-27
+1179,3513,15,5,Buena relación calidad precio.,2025-01-16
+1180,3513,60,3,"Normal, hace lo que dice.",2025-01-05
+1181,3515,1,5,Buena relación calidad precio.,2025-01-27
+1182,3517,68,4,Cumple con lo prometido.,2025-05-11
+1183,3521,21,5,El empaque venía perfecto y el producto funciona muy bien.,2025-09-12
+1184,3521,83,2,Muy caro para lo que ofrece.,2025-09-11
+1185,3527,65,2,El pedido llegó incompleto.,2025-03-15
+1186,3538,60,5,Buena relación calidad precio.,2025-11-29
+1187,3539,88,5,"Me encantó, volvería a comprar.",2025-11-21
+1188,3540,68,4,Cumple con lo prometido.,2025-03-16
+1189,3542,66,5,Cumple con lo prometido.,2025-03-06
+1190,3547,70,4,"Me encantó, volvería a comprar.",2025-10-18
+1191,3548,25,5,"Muy buena calidad, lo recomiendo.",2025-11-25
+1192,3550,42,4,Cumple con lo prometido.,2024-04-18
+1193,3552,36,2,Llegó dañado y el cambio fue demorado.,2024-06-01
+1194,3554,37,4,"Excelente producto, llegó antes de lo esperado.",2024-08-24
+1195,3556,76,4,El empaque venía perfecto y el producto funciona muy bien.,2025-10-12
+1196,3556,68,5,Buena relación calidad precio.,2025-10-18
+1197,3559,4,4,"Muy buena calidad, lo recomiendo.",2025-05-06
+1198,3568,67,5,"Muy buena calidad, lo recomiendo.",2025-03-02
+1199,3571,65,5,"Excelente producto, llegó antes de lo esperado.",2025-04-19
+1200,3571,70,3,"Cumple, aunque esperaba un poco más.",2025-04-27
+1201,3572,66,4,Cumple con lo prometido.,2025-05-18
+1202,3573,69,4,"Muy buena calidad, lo recomiendo.",2025-05-31
+1203,3574,69,4,"Me encantó, volvería a comprar.",2025-05-29
+1204,3578,56,4,El empaque venía perfecto y el producto funciona muy bien.,2025-04-28
+1205,3582,30,3,"Normal, hace lo que dice.",2025-08-07
+1206,3591,44,5,El empaque venía perfecto y el producto funciona muy bien.,2025-04-09
+1207,3591,39,4,"Me encantó, volvería a comprar.",2025-04-18
+1208,3591,68,5,"Muy buena calidad, lo recomiendo.",2025-04-16
+1209,3594,40,3,"Cumple, aunque esperaba un poco más.",2025-08-30
+1210,3595,31,5,Buena relación calidad precio.,2025-11-06
+1211,3600,63,3,"Normal, hace lo que dice.",2024-04-15
+1212,3608,76,4,"Me encantó, volvería a comprar.",2024-06-27
+1213,3610,45,5,Cumple con lo prometido.,2024-07-13
+1214,3616,51,3,"Normal, hace lo que dice.",2024-11-23
+1215,3618,47,1,"Mala calidad, se dañó en pocos días.",2024-12-13
+1216,3622,61,5,El empaque venía perfecto y el producto funciona muy bien.,2025-03-06
+1217,3624,72,4,Buena relación calidad precio.,2025-04-18
+1218,3633,73,5,"Excelente producto, llegó antes de lo esperado.",2025-12-05
+1219,3634,35,2,"Mala calidad, se dañó en pocos días.",2025-12-30
+1220,3637,83,4,"Excelente producto, llegó antes de lo esperado.",2024-06-05
+1221,3653,83,5,"Me encantó, volvería a comprar.",2024-05-07
+1222,3656,58,1,Llegó dañado y el cambio fue demorado.,2024-06-06
+1223,3660,85,5,"Me encantó, volvería a comprar.",2024-06-05
+1224,3661,63,5,"Me encantó, volvería a comprar.",2024-07-17
+1225,3662,9,4,"Me encantó, volvería a comprar.",2024-07-17
+1226,3671,73,3,El producto es correcto pero la entrega tardó.,2024-11-06
+1227,3672,59,3,El producto es correcto pero la entrega tardó.,2024-12-11
+1228,3675,57,5,Buena relación calidad precio.,2025-01-02
+1229,3677,26,4,El empaque venía perfecto y el producto funciona muy bien.,2025-01-21
+1230,3677,59,1,"Mala calidad, se dañó en pocos días.",2025-02-01
+1231,3679,46,3,"Normal, hace lo que dice.",2025-02-28
+1232,3686,58,5,"Me encantó, volvería a comprar.",2025-09-12
+1233,3697,55,5,Cumple con lo prometido.,2025-10-18
+1234,3702,13,2,No corresponde a la descripción.,2025-11-04
+1235,3705,75,5,"Me encantó, volvería a comprar.",2024-02-10
+1236,3708,79,4,El empaque venía perfecto y el producto funciona muy bien.,2024-05-22
+1237,3708,38,5,"Muy buena calidad, lo recomiendo.",2024-05-22
+1238,3711,78,1,Llegó dañado y el cambio fue demorado.,2024-08-13
+1239,3714,52,5,"Excelente producto, llegó antes de lo esperado.",2025-09-20
+1240,3718,82,4,Buena relación calidad precio.,2025-03-09
+1241,3718,88,4,"Excelente producto, llegó antes de lo esperado.",2025-03-10
+1242,3720,84,3,"Está bien, nada especial.",2025-07-16
+1243,3724,28,3,El producto es correcto pero la entrega tardó.,2025-09-28
+1244,3724,19,4,"Excelente producto, llegó antes de lo esperado.",2025-09-24
+1245,3726,83,4,Cumple con lo prometido.,2025-11-01
+1246,3727,1,3,"Cumple, aunque esperaba un poco más.",2025-06-02
+1247,3731,72,4,"Me encantó, volvería a comprar.",2025-09-09
+1248,3738,26,1,Muy caro para lo que ofrece.,2025-02-26
+1249,3746,7,3,"Cumple, aunque esperaba un poco más.",2024-10-24
+1250,3746,84,5,Cumple con lo prometido.,2024-10-21
+1251,3746,73,1,Muy caro para lo que ofrece.,2024-11-02
+1252,3750,75,5,"Muy buena calidad, lo recomiendo.",2025-06-12
+1253,3750,68,3,"Está bien, nada especial.",2025-06-25
+1254,3751,76,3,"Está bien, nada especial.",2025-07-17
+1255,3752,77,1,Llegó dañado y el cambio fue demorado.,2025-08-27
+1256,3752,18,5,Cumple con lo prometido.,2025-08-23
+1257,3759,42,4,"Muy buena calidad, lo recomiendo.",2025-05-06
+1258,3762,66,5,"Me encantó, volvería a comprar.",2025-08-30
+1259,3770,5,3,"Cumple, aunque esperaba un poco más.",2025-03-30
+1260,3773,14,5,Cumple con lo prometido.,2025-11-05
+1261,3784,80,5,"Me encantó, volvería a comprar.",2025-12-16
+1262,3787,46,4,"Excelente producto, llegó antes de lo esperado.",2025-03-20
+1263,3791,75,5,Buena relación calidad precio.,2025-10-31
+1264,3800,51,3,"Está bien, nada especial.",2025-10-27
+1265,3802,58,5,"Muy buena calidad, lo recomiendo.",2025-11-24
+1266,3804,26,3,El producto es correcto pero la entrega tardó.,2025-11-24
+1267,3806,75,3,"Cumple, aunque esperaba un poco más.",2026-01-02
+1268,3807,45,5,"Excelente producto, llegó antes de lo esperado.",2024-02-01
+1269,3816,48,5,"Muy buena calidad, lo recomiendo.",2024-08-08
+1270,3820,61,3,"Normal, hace lo que dice.",2024-11-28
+1271,3820,53,4,"Me encantó, volvería a comprar.",2024-11-29
+1272,3823,36,3,"Cumple, aunque esperaba un poco más.",2025-01-06
+1273,3825,50,2,Muy caro para lo que ofrece.,2025-02-21
+1274,3825,39,5,Buena relación calidad precio.,2025-02-08
+1275,3828,53,4,Buena relación calidad precio.,2025-03-05
+1276,3829,32,5,Cumple con lo prometido.,2025-03-16
+1277,3830,46,4,"Me encantó, volvería a comprar.",2025-03-29
+1278,3831,50,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-17
+1279,3832,63,3,"Cumple, aunque esperaba un poco más.",2025-05-24
+1280,3834,12,5,"Me encantó, volvería a comprar.",2025-05-29
+1281,3835,49,5,"Excelente producto, llegó antes de lo esperado.",2025-06-15
+1282,3835,64,4,"Me encantó, volvería a comprar.",2025-06-27
+1283,3841,12,5,"Muy buena calidad, lo recomiendo.",2025-09-15
+1284,3842,54,3,"Está bien, nada especial.",2025-10-01
+1285,3843,66,3,"Cumple, aunque esperaba un poco más.",2025-10-16
+1286,3846,64,4,Cumple con lo prometido.,2025-11-29
+1287,3846,85,4,Buena relación calidad precio.,2025-12-07
+1288,3852,68,4,"Me encantó, volvería a comprar.",2024-12-02
+1289,3858,44,4,Buena relación calidad precio.,2025-08-24
+1290,3864,72,3,"Cumple, aunque esperaba un poco más.",2024-08-26
+1291,3867,22,4,Cumple con lo prometido.,2025-01-26
+1292,3872,58,5,Cumple con lo prometido.,2025-09-19
+1293,3880,14,4,El empaque venía perfecto y el producto funciona muy bien.,2025-08-12
+1294,3885,28,3,"Está bien, nada especial.",2025-10-07
+1295,3897,43,3,"Cumple, aunque esperaba un poco más.",2025-12-08
+1296,3900,41,2,El pedido llegó incompleto.,2024-03-29
+1297,3904,64,4,"Muy buena calidad, lo recomiendo.",2024-12-11
+1298,3905,64,5,El empaque venía perfecto y el producto funciona muy bien.,2025-05-26
+1299,3906,46,3,"Está bien, nada especial.",2025-08-26
+1300,3908,60,5,Cumple con lo prometido.,2025-12-07
+1301,3910,37,5,Buena relación calidad precio.,2025-04-23
+1302,3922,74,4,"Me encantó, volvería a comprar.",2024-05-18
+1303,3928,69,5,El empaque venía perfecto y el producto funciona muy bien.,2025-04-08
+1304,3929,79,5,Buena relación calidad precio.,2025-06-26
+1305,3930,77,5,Cumple con lo prometido.,2025-07-07
+1306,3939,68,5,"Me encantó, volvería a comprar.",2025-06-02
+1307,3940,73,5,"Me encantó, volvería a comprar.",2025-05-28
+1308,3940,12,5,El empaque venía perfecto y el producto funciona muy bien.,2025-06-05
+1309,3942,81,4,Cumple con lo prometido.,2025-06-19
+1310,3944,67,5,El empaque venía perfecto y el producto funciona muy bien.,2025-08-16
+1311,3944,62,4,"Excelente producto, llegó antes de lo esperado.",2025-08-27
+1312,3946,66,5,Cumple con lo prometido.,2025-09-02
+1313,3952,63,5,"Me encantó, volvería a comprar.",2024-08-22
+1314,3956,36,1,El pedido llegó incompleto.,2024-10-11
+1315,3960,45,5,"Muy buena calidad, lo recomiendo.",2024-11-10
+1316,3963,60,3,"Está bien, nada especial.",2025-02-11
+1317,3966,17,5,"Excelente producto, llegó antes de lo esperado.",2025-03-21
+1318,3967,37,4,"Muy buena calidad, lo recomiendo.",2025-04-29
+1319,3968,2,4,Buena relación calidad precio.,2025-05-07
+1320,3968,53,5,Buena relación calidad precio.,2025-05-05
+1321,3968,57,4,El empaque venía perfecto y el producto funciona muy bien.,2025-05-04
+1322,3969,17,5,Buena relación calidad precio.,2025-05-13
+1323,3970,5,5,"Excelente producto, llegó antes de lo esperado.",2025-05-19
+1324,3970,45,3,El producto es correcto pero la entrega tardó.,2025-05-14
+1325,3973,62,4,"Excelente producto, llegó antes de lo esperado.",2025-08-20
+1326,3977,49,3,"Normal, hace lo que dice.",2025-10-14
+1327,3981,56,2,Muy caro para lo que ofrece.,2025-12-28
+1328,3981,51,3,"Cumple, aunque esperaba un poco más.",2025-12-22
+1329,3991,9,5,"Excelente producto, llegó antes de lo esperado.",2024-03-26
+1330,3995,32,4,El empaque venía perfecto y el producto funciona muy bien.,2025-07-10
+1331,3995,31,4,"Muy buena calidad, lo recomiendo.",2025-07-15
+1332,4002,49,2,Llegó dañado y el cambio fue demorado.,2024-12-19
+1333,4004,71,5,"Me encantó, volvería a comprar.",2025-09-13
+1334,4006,49,5,"Me encantó, volvería a comprar.",2025-12-12
+1335,4006,21,4,"Me encantó, volvería a comprar.",2025-12-29
+1336,4008,88,4,El empaque venía perfecto y el producto funciona muy bien.,2025-01-06
+1337,4010,88,5,"Me encantó, volvería a comprar.",2025-02-16
+1338,4011,84,4,"Excelente producto, llegó antes de lo esperado.",2025-06-25
+1339,4014,56,5,"Excelente producto, llegó antes de lo esperado.",2025-10-01
+1340,4016,86,2,No corresponde a la descripción.,2024-10-22
+1341,4019,47,5,"Excelente producto, llegó antes de lo esperado.",2025-04-14
+1342,4020,13,5,"Muy buena calidad, lo recomiendo.",2025-04-18
+1343,4021,76,5,El empaque venía perfecto y el producto funciona muy bien.,2025-05-12
+1344,4023,20,5,Buena relación calidad precio.,2025-09-17
+1345,4026,85,5,Cumple con lo prometido.,2025-04-26
+1346,80000,84,5,"Muy buena calidad, lo recomiendo.",2025-06-10
+1347,4038,82,1,El pedido llegó incompleto.,2025-11-30
+1348,4048,77,3,"Normal, hace lo que dice.",2025-12-23
+1349,4053,6,5,"Muy buena calidad, lo recomiendo.",2025-12-22
+1350,4054,78,4,"Me encantó, volvería a comprar.",2024-01-24
+1351,4055,44,4,"Excelente producto, llegó antes de lo esperado.",2024-03-14
+1352,4059,50,5,El empaque venía perfecto y el producto funciona muy bien.,2024-06-11
+1353,4059,54,5,El empaque venía perfecto y el producto funciona muy bien.,2024-06-28
+1354,4059,70,2,"Mala calidad, se dañó en pocos días.",2024-06-24
+1355,4069,74,4,Cumple con lo prometido.,2024-10-29
+1356,4073,70,1,"Mala calidad, se dañó en pocos días.",2025-03-08
+1357,4074,9,1,Llegó dañado y el cambio fue demorado.,2025-04-17
+1358,4078,74,4,"Me encantó, volvería a comprar.",2025-05-30
+1359,4087,27,4,"Me encantó, volvería a comprar.",2025-11-15
+1360,4093,47,4,Buena relación calidad precio.,2025-10-29
+1361,4093,57,3,El producto es correcto pero la entrega tardó.,2025-11-06
+1362,4093,63,5,"Muy buena calidad, lo recomiendo.",2025-10-15
+1363,4096,50,4,"Me encantó, volvería a comprar.",2025-11-18
+1364,4101,18,5,"Muy buena calidad, lo recomiendo.",2024-08-08
+1365,4107,68,2,El pedido llegó incompleto.,2025-02-27
+1366,4111,60,4,El empaque venía perfecto y el producto funciona muy bien.,2024-07-04
+1367,4118,52,4,Cumple con lo prometido.,2024-10-20
+1368,4119,29,5,Cumple con lo prometido.,2024-11-04
+1369,4127,41,5,"Excelente producto, llegó antes de lo esperado.",2025-04-22
+1370,4129,63,5,"Me encantó, volvería a comprar.",2025-07-15
+1371,4129,56,4,El empaque venía perfecto y el producto funciona muy bien.,2025-07-08
+1372,4132,52,4,El empaque venía perfecto y el producto funciona muy bien.,2025-09-08
+1373,4143,33,5,"Me encantó, volvería a comprar.",2024-07-16
+1374,4143,31,5,El empaque venía perfecto y el producto funciona muy bien.,2024-07-02
+1375,4146,43,2,"Mala calidad, se dañó en pocos días.",2024-12-25
+1376,4146,42,4,"Me encantó, volvería a comprar.",2024-12-08
+1377,4154,39,5,"Excelente producto, llegó antes de lo esperado.",2024-11-04
+1378,4155,8,5,Cumple con lo prometido.,2024-12-12
+1379,4155,1,4,"Muy buena calidad, lo recomiendo.",2024-12-08
+1380,4158,40,4,"Excelente producto, llegó antes de lo esperado.",2025-05-13
+1381,80000,51,5,"Muy buena calidad, lo recomiendo.",2025-05-25
+1382,4161,49,3,El producto es correcto pero la entrega tardó.,2025-07-15
+1383,4163,56,5,Buena relación calidad precio.,2025-09-27
+1384,4167,85,5,"Me encantó, volvería a comprar.",2025-10-16
+1385,4169,39,5,El empaque venía perfecto y el producto funciona muy bien.,2025-05-20
+1386,4176,50,5,Buena relación calidad precio.,2025-05-20
+1387,4176,36,3,"Cumple, aunque esperaba un poco más.",2025-04-28
+1388,4182,62,4,"Excelente producto, llegó antes de lo esperado.",2025-06-09
+1389,4182,47,4,Buena relación calidad precio.,2025-06-26
+1390,4183,2,4,Buena relación calidad precio.,2025-07-02
+1391,4183,26,4,Cumple con lo prometido.,2025-07-13
+1392,4186,54,4,"Me encantó, volvería a comprar.",2025-09-05
+1393,4187,20,4,"Excelente producto, llegó antes de lo esperado.",2025-09-11
+1394,4194,18,1,Muy caro para lo que ofrece.,2025-12-07
+1395,4195,29,5,"Excelente producto, llegó antes de lo esperado.",2025-12-21
+1396,4200,7,5,"Me encantó, volvería a comprar.",2025-04-15
+1397,4200,59,1,El pedido llegó incompleto.,2025-04-12
+1398,4201,66,5,"Muy buena calidad, lo recomiendo.",2025-04-18
+1399,4206,27,3,"Cumple, aunque esperaba un poco más.",2025-12-03
+1400,4208,24,4,"Me encantó, volvería a comprar.",2025-12-12
+1401,4210,10,2,El pedido llegó incompleto.,2025-05-25
+1402,4210,85,4,Buena relación calidad precio.,2025-05-24
+1403,4211,73,4,"Excelente producto, llegó antes de lo esperado.",2025-06-28
+1404,4212,64,4,"Me encantó, volvería a comprar.",2024-06-22
+1405,4212,72,5,"Excelente producto, llegó antes de lo esperado.",2024-06-20
+1406,4213,11,2,"Mala calidad, se dañó en pocos días.",2024-06-23
+1407,4214,54,5,"Me encantó, volvería a comprar.",2024-07-25
+1408,4215,53,5,"Excelente producto, llegó antes de lo esperado.",2024-11-02
+1409,4222,55,3,"Cumple, aunque esperaba un poco más.",2025-10-21
+1410,4229,69,5,"Me encantó, volvería a comprar.",2025-02-01
+1411,4233,73,2,Muy caro para lo que ofrece.,2024-04-21
+1412,4236,73,1,Llegó dañado y el cambio fue demorado.,2024-06-20
+1413,4237,78,3,"Normal, hace lo que dice.",2024-07-05
+1414,4240,73,3,El producto es correcto pero la entrega tardó.,2024-08-03
+1415,4241,77,5,Cumple con lo prometido.,2024-08-10
+1416,4244,56,4,Buena relación calidad precio.,2024-09-06
+1417,4247,76,4,"Me encantó, volvería a comprar.",2024-11-15
+1418,4249,75,5,"Excelente producto, llegó antes de lo esperado.",2024-12-25
+1419,4251,76,5,"Me encantó, volvería a comprar.",2025-01-05
+1420,4253,80,5,Cumple con lo prometido.,2025-01-30
+1421,4256,73,3,"Cumple, aunque esperaba un poco más.",2025-03-07
+1422,4258,25,4,Cumple con lo prometido.,2025-03-20
+1423,4262,73,4,"Muy buena calidad, lo recomiendo.",2025-07-16
+1424,4265,6,4,Cumple con lo prometido.,2025-10-07
+1425,4266,9,3,"Cumple, aunque esperaba un poco más.",2025-11-08
+1426,4267,77,2,Llegó dañado y el cambio fue demorado.,2025-11-05
+1427,4270,41,0,El empaque venía perfecto y el producto funciona muy bien.,2025-12-12
+1428,4273,76,4,Cumple con lo prometido.,2024-04-28
+1429,4274,85,1,"Mala calidad, se dañó en pocos días.",2024-05-21
+1430,4285,74,4,"Muy buena calidad, lo recomiendo.",2024-10-21
+1431,4291,70,2,El pedido llegó incompleto.,2024-10-24
+1432,4299,64,4,"Me encantó, volvería a comprar.",2025-12-07
+1433,4299,44,4,"Excelente producto, llegó antes de lo esperado.",2025-12-02
+1434,4302,59,2,Llegó dañado y el cambio fue demorado.,2024-05-14
+1435,4302,31,3,"Está bien, nada especial.",2024-05-17
+1436,4303,37,2,No corresponde a la descripción.,2024-07-06
+1437,4304,39,4,Buena relación calidad precio.,2024-07-07
+1438,4307,73,5,"Muy buena calidad, lo recomiendo.",2025-09-05
+1439,4312,10,4,El empaque venía perfecto y el producto funciona muy bien.,2025-10-05
+1440,4313,79,4,"Muy buena calidad, lo recomiendo.",2025-10-28
+1441,4317,73,5,"Muy buena calidad, lo recomiendo.",2025-12-18
+1442,4328,10,4,"Excelente producto, llegó antes de lo esperado.",2025-04-22
+1443,4329,63,5,"Muy buena calidad, lo recomiendo.",2025-06-02
+1444,4330,32,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-07
+1445,4338,22,1,No corresponde a la descripción.,2025-12-15
+1446,4338,17,5,"Me encantó, volvería a comprar.",2025-12-27
+1447,4338,2,1,No corresponde a la descripción.,2025-12-25
+1448,4352,88,5,"Muy buena calidad, lo recomiendo.",2025-08-06
+1449,4354,27,4,Cumple con lo prometido.,2025-12-11
+1450,4363,48,5,El empaque venía perfecto y el producto funciona muy bien.,2024-04-10
+1451,4371,56,3,El producto es correcto pero la entrega tardó.,2025-07-20
+1452,4374,36,1,Muy caro para lo que ofrece.,2025-07-23
+1453,4380,74,4,"Me encantó, volvería a comprar.",2024-07-02
+1454,4381,63,5,Cumple con lo prometido.,2024-07-08
+1455,4382,35,3,"Cumple, aunque esperaba un poco más.",2024-03-15
+1456,4382,53,1,Llegó dañado y el cambio fue demorado.,2024-03-10
+1457,4385,64,2,Llegó dañado y el cambio fue demorado.,2024-04-05
+1458,4389,71,3,"Cumple, aunque esperaba un poco más.",2024-04-21
+1459,4394,66,5,Buena relación calidad precio.,2024-08-28
+1460,4396,26,4,"Muy buena calidad, lo recomiendo.",2024-09-15
+1461,4400,4,4,El empaque venía perfecto y el producto funciona muy bien.,2024-11-13
+1462,4400,26,5,Buena relación calidad precio.,2024-12-02
+1463,4405,85,5,"Me encantó, volvería a comprar.",2025-02-07
+1464,4406,81,4,"Muy buena calidad, lo recomiendo.",2025-02-13
+1465,4406,27,1,"Mala calidad, se dañó en pocos días.",2025-02-13
+1466,4412,24,5,"Muy buena calidad, lo recomiendo.",2025-07-07
+1467,4413,88,5,Cumple con lo prometido.,2025-07-11
+1468,4423,64,5,"Muy buena calidad, lo recomiendo.",2024-11-01
+1469,4423,40,4,"Me encantó, volvería a comprar.",2024-11-20
+1470,4429,63,3,"Está bien, nada especial.",2025-03-25
+1471,4435,55,5,Cumple con lo prometido.,2025-06-20
+1472,4436,57,4,El empaque venía perfecto y el producto funciona muy bien.,2025-06-28
+1473,4436,51,1,Llegó dañado y el cambio fue demorado.,2025-07-12
+1474,4437,60,5,Cumple con lo prometido.,2025-07-27
+1475,4441,4,4,"Excelente producto, llegó antes de lo esperado.",2025-09-26
+1476,4442,42,3,"Normal, hace lo que dice.",2025-09-19
+1477,4444,61,4,Buena relación calidad precio.,2025-12-08
+1478,4444,26,4,Buena relación calidad precio.,2025-12-02
+1479,4445,27,4,El empaque venía perfecto y el producto funciona muy bien.,2025-12-12
+1480,4446,15,1,El pedido llegó incompleto.,2025-12-17
+1481,4447,18,5,"Me encantó, volvería a comprar.",2025-12-24
+1482,4454,70,5,Buena relación calidad precio.,2024-11-06
+1483,4457,39,5,El empaque venía perfecto y el producto funciona muy bien.,2025-05-03
+1484,4459,54,1,No corresponde a la descripción.,2025-06-18
+1485,4459,51,1,No corresponde a la descripción.,2025-06-30
+1486,4468,14,1,El pedido llegó incompleto.,2025-04-11
+1487,4474,69,5,"Me encantó, volvería a comprar.",2025-12-26

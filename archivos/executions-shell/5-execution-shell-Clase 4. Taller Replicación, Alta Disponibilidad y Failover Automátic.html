@@ -1,0 +1,446 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~</b></font>$ cd ~/bda-clase/
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ ls
+bda_curso_backup.dump  custom-postgres.conf  docker-compose.yml  <font color="#12488B"><b>mongo_backup</b></font>  <font color="#12488B"><b>ssl</b></font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d
+[+] up 3/3
+ <font color="#26A269">✔</font> Network bda-clase_default <font color="#26A269">Created</font>                                                                                                              <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bda_postgres    <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">0.7s</font>
+ <font color="#26A269">✔</font> Container bda_mongo       <font color="#26A269">Started</font>                                                                                                              <font color="#12488B">1.0s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_mongo      mongo:7                  &quot;docker-entrypoint.s…&quot;   mongodb    3 seconds ago   Up 1 second    0.0.0.0:27017-&gt;27017/tcp, [::]:27017-&gt;27017/tcp
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   3 seconds ago   Up 2 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker logs bda_postgres
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-06 01:07:55.704 GMT [1] user= db= host=LOG:  redirecting log output to logging collector process
+2026-10-06 01:07:55.704 GMT [1] user= db= host=HINT:  Future log output will appear in directory &quot;log&quot;.
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker stop bda_mongo
+bda_mongo
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT version();&quot;
+                                                           version                                                            
+------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT id, nombre FROM productos ORDER BY id;&quot;
+ id |    nombre     
+----+---------------
+  1 | Laptop Gamer
+  2 | PC Escritorio
+  3 | Tablet
+  4 | Smartphone
+  5 | Servidor
+(5 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose restart postgres
+[+] restart 0/1
+ <font color="#A2734C">⠦</font> Container bda_postgres Restarting                                                                                                              <font color="#12488B">0.6s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SHOW max_wal_senders;&quot;
+ max_wal_senders 
+-----------------
+ 3
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE USER replicator WITH REPLICATION ENCRYPTED PASSWORD &apos;rep123&apos;;&quot;
+CREATE ROLE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;grep -q replicator /var/lib/postgresql/data/pg_hba.conf || echo &apos;host replication replicator all scram- sha-256&apos; &gt;&gt; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT pg_reload_conf();&quot;
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT line_number, type, database, user_name, auth_method FROM pg_hba_file_rules WHERE &apos;replication&apos; = ANY(database);&quot;
+ line_number | type  |   database    | user_name | auth_method 
+-------------+-------+---------------+-----------+-------------
+         124 | local | {replication} | {all}     | trust
+         125 | host  | {replication} | {all}     | trust
+         126 | host  | {replication} | {all}     | trust
+(3 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT line_number,type, database, user_name, auth_method FROM pg_hba_file_rules WHERE &apos;replication&apos; = ANY(database);&quot;
+ line_number | type  |   database    | user_name | auth_method 
+-------------+-------+---------------+-----------+-------------
+         124 | local | {replication} | {all}     | trust
+         125 | host  | {replication} | {all}     | trust
+         126 | host  | {replication} | {all}     | trust
+(3 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;sed -i &apos;/scramsha/d&apos; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;echo &apos;host replication replicator all scram-sha-256&apos; &gt;&gt; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT line_number,type, database, user_name, auth_method FROM pg_hba_file_rules WHERE &apos;replication&apos; = ANY(database);&quot;
+ line_number | type  |   database    |  user_name   |  auth_method  
+-------------+-------+---------------+--------------+---------------
+         124 | local | {replication} | {all}        | trust
+         125 | host  | {replication} | {all}        | trust
+         126 | host  | {replication} | {all}        | trust
+         130 | host  | {replication} | {replicator} | scram-sha-256
+(4 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d postgres-replica
+[+] up 2/2
+ <font color="#26A269">✔</font> Volume bda-clase_postgres_replica_data <font color="#26A269">Created</font>                                                                                                 <font color="#12488B">0.0s</font>
+ <font color="#26A269">✔</font> Container bda_postgres_replica         <font color="#26A269">Started</font>                                                                                                 <font color="#12488B">0.6s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   8 minutes ago   Up 6 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   8 minutes ago   Up 6 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker logs bda_postgres_replica
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d postgres-replica
+[+] up 1/1
+ <font color="#26A269">✔</font> Container bda_postgres_replica <font color="#26A269">Started</font>                                                                                                         <font color="#12488B">0.4s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED          STATUS          PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   15 minutes ago   Up 13 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ services:
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;CREATE USER replicator WITH REPLICATION ENCRYPTED PASSWORD &apos;rep123&apos;;&quot;
+ERROR:  role &quot;replicator&quot; already exists
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;echo &apos;host replication replicator 0.0.0.0/0 scram-sha-256&apos; &gt;&gt; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose restart postgres-replica
+[+] restart 0/1
+ <font color="#A2734C">⠸</font> Container bda_postgres_replica Restarting                                                                                                      <font color="#12488B">0.3s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED          STATUS          PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   15 minutes ago   Up 13 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker logs bda_postgres_replica
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT pg_reload_conf();&quot;
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose restart postgres-replica
+[+] restart 0/1
+ <font color="#A2734C">⠸</font> Container bda_postgres_replica Restarting                                                                                                      <font color="#12488B">0.3s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED          STATUS          PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   16 minutes ago   Up 14 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED          STATUS          PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   17 minutes ago   Up 14 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker logs bda_postgres_replica
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+bda_postgres:5432 - accepting connections
+pg_basebackup: error: connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, SSL encryption
+connection to server at &quot;bda_postgres&quot; (172.18.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host &quot;172.18.0.3&quot;, user &quot;replicator&quot;, no encryption
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;grep -q replicator /var/lib/postgresql/data/pg_hba.conf || echo &apos;host replication replicator all scram-sha-256&apos; &gt;&gt; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ cat /var/lib/postgresql/data/pg_hba.conf
+cat: /var/lib/postgresql/data/pg_hba.conf: No such file or directory
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres bash -c &quot;cat /var/lib/postgresql/data/pg_hba.conf&quot;
+# PostgreSQL Client Authentication Configuration File
+# ===================================================
+#
+# Refer to the &quot;Client Authentication&quot; section in the PostgreSQL
+# documentation for a complete description of this file.  A short
+# synopsis follows.
+#
+# ----------------------
+# Authentication Records
+# ----------------------
+#
+# This file controls: which hosts are allowed to connect, how clients
+# are authenticated, which PostgreSQL user names they can use, which
+# databases they can access.  Records take one of these forms:
+#
+# local         DATABASE  USER  METHOD  [OPTIONS]
+# host          DATABASE  USER  ADDRESS  METHOD  [OPTIONS]
+# hostssl       DATABASE  USER  ADDRESS  METHOD  [OPTIONS]
+# hostnossl     DATABASE  USER  ADDRESS  METHOD  [OPTIONS]
+# hostgssenc    DATABASE  USER  ADDRESS  METHOD  [OPTIONS]
+# hostnogssenc  DATABASE  USER  ADDRESS  METHOD  [OPTIONS]
+#
+# (The uppercase items must be replaced by actual values.)
+#
+# The first field is the connection type:
+# - &quot;local&quot; is a Unix-domain socket
+# - &quot;host&quot; is a TCP/IP socket (encrypted or not)
+# - &quot;hostssl&quot; is a TCP/IP socket that is SSL-encrypted
+# - &quot;hostnossl&quot; is a TCP/IP socket that is not SSL-encrypted
+# - &quot;hostgssenc&quot; is a TCP/IP socket that is GSSAPI-encrypted
+# - &quot;hostnogssenc&quot; is a TCP/IP socket that is not GSSAPI-encrypted
+#
+# DATABASE can be &quot;all&quot;, &quot;sameuser&quot;, &quot;samerole&quot;, &quot;replication&quot;, a
+# database name, a regular expression (if it starts with a slash (/))
+# or a comma-separated list thereof.  The &quot;all&quot; keyword does not match
+# &quot;replication&quot;.  Access to replication must be enabled in a separate
+# record (see example below).
+#
+# USER can be &quot;all&quot;, a user name, a group name prefixed with &quot;+&quot;, a
+# regular expression (if it starts with a slash (/)) or a comma-separated
+# list thereof.  In both the DATABASE and USER fields you can also write
+# a file name prefixed with &quot;@&quot; to include names from a separate file.
+#
+# ADDRESS specifies the set of hosts the record matches.  It can be a
+# host name, or it is made up of an IP address and a CIDR mask that is
+# an integer (between 0 and 32 (IPv4) or 128 (IPv6) inclusive) that
+# specifies the number of significant bits in the mask.  A host name
+# that starts with a dot (.) matches a suffix of the actual host name.
+# Alternatively, you can write an IP address and netmask in separate
+# columns to specify the set of hosts.  Instead of a CIDR-address, you
+# can write &quot;samehost&quot; to match any of the server&apos;s own IP addresses,
+# or &quot;samenet&quot; to match any address in any subnet that the server is
+# directly connected to.
+#
+# METHOD can be &quot;trust&quot;, &quot;reject&quot;, &quot;md5&quot;, &quot;password&quot;, &quot;scram-sha-256&quot;,
+# &quot;gss&quot;, &quot;sspi&quot;, &quot;ident&quot;, &quot;peer&quot;, &quot;pam&quot;, &quot;ldap&quot;, &quot;radius&quot; or &quot;cert&quot;.
+# Note that &quot;password&quot; sends passwords in clear text; &quot;md5&quot; or
+# &quot;scram-sha-256&quot; are preferred since they send encrypted passwords.
+#
+# OPTIONS are a set of options for the authentication in the format
+# NAME=VALUE.  The available options depend on the different
+# authentication methods -- refer to the &quot;Client Authentication&quot;
+# section in the documentation for a list of which options are
+# available for which authentication methods.
+#
+# Database and user names containing spaces, commas, quotes and other
+# special characters must be quoted.  Quoting one of the keywords
+# &quot;all&quot;, &quot;sameuser&quot;, &quot;samerole&quot; or &quot;replication&quot; makes the name lose
+# its special character, and just match a database or username with
+# that name.
+#
+# ---------------
+# Include Records
+# ---------------
+#
+# This file allows the inclusion of external files or directories holding
+# more records, using the following keywords:
+#
+# include           FILE
+# include_if_exists FILE
+# include_dir       DIRECTORY
+#
+# FILE is the file name to include, and DIR is the directory name containing
+# the file(s) to include.  Any file in a directory will be loaded if suffixed
+# with &quot;.conf&quot;.  The files of a directory are ordered by name.
+# include_if_exists ignores missing files.  FILE and DIRECTORY can be
+# specified as a relative or an absolute path, and can be double-quoted if
+# they contain spaces.
+#
+# -------------
+# Miscellaneous
+# -------------
+#
+# This file is read on server startup and when the server receives a
+# SIGHUP signal.  If you edit the file on a running system, you have to
+# SIGHUP the server for the changes to take effect, run &quot;pg_ctl reload&quot;,
+# or execute &quot;SELECT pg_reload_conf()&quot;.
+#
+# ----------------------------------
+# Put your actual configuration here
+# ----------------------------------
+#
+# If you want to allow non-local connections, you need to add more
+# &quot;host&quot; records.  In that case you will also need to make PostgreSQL
+# listen on a non-local interface via the listen_addresses
+# configuration parameter, or via the -i or -h command line switches.
+
+# CAUTION: Configuring the system for local &quot;trust&quot; authentication
+# allows any local user to connect as any PostgreSQL user, including
+# the database superuser.  If you do not trust all your local users,
+# use another authentication method.
+
+
+# TYPE  DATABASE        USER            ADDRESS                 METHOD
+
+# &quot;local&quot; is for Unix domain socket connections only
+local   all             all                                     trust
+# IPv4 local connections:
+host    all             all             127.0.0.1/32            trust
+# IPv6 local connections:
+host    all             all             ::1/128                 trust
+# Allow replication connections from localhost, by a user with the
+# replication privilege.
+local   replication     all                                     trust
+host    replication     all             127.0.0.1/32            trust
+host    replication     all             ::1/128                 trust
+
+host all all all scram-sha-256
+host replication replicator all scram- sha-256
+host replication replicator all scram-sha-256
+host replication replicator 0.0.0.0/0 scram-sha-256
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME           IMAGE                    COMMAND                  SERVICE    CREATED          STATUS          PORTS
+bda_postgres   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres   20 minutes ago   Up 18 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec bda_postgres bash -c &quot;sed -i &apos;/scram-/d&apos; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec bda_postgres bash -c &quot;echo &apos;host all all 0.0.0.0/0 scram-sha-256&apos; &gt;&gt; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec bda_postgres bash -c &quot;echo &apos;host replication replicator 0.0.0.0/0 scram-sha-256&apos; &gt;&gt; /var/lib/postgresql/data/pg_hba.conf&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec bda_postgres psql -U admin -d bda_curso -c &quot;SELECT pg_reload_conf();&quot;
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose restart postgres-replica
+[+] restart 0/1
+ <font color="#A2734C">⠸</font> Container bda_postgres_replica Restarting                                                                                                      <font color="#12488B">0.3s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME                   IMAGE                    COMMAND                  SERVICE            CREATED          STATUS          PORTS
+bda_postgres           pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres           21 minutes ago   Up 19 minutes   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+bda_postgres_replica   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres-replica   13 minutes ago   Up 5 seconds    5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;SELECT client_addr, state, sent_lsn, write_lsn, flush_lsn FROM pg_stat_replication;&quot;
+ client_addr |   state   | sent_lsn  | write_lsn | flush_lsn 
+-------------+-----------+-----------+-----------+-----------
+ 172.18.0.3  | streaming | 0/3000060 | 0/3000060 | 0/3000060
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;SELECT pg_is_in_recovery();&quot;
+ pg_is_in_recovery 
+-------------------
+ t
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres psql -U admin -d bda_curso -c &quot;INSERT INTO productos (nombre, embedding) VALUES (&apos;Servidor Rack&apos;, &apos;[0.7, 0.6, 0.3]&apos;);&quot;
+INSERT 0 1
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;SELECT id, nombre FROM productos ORDER BY id DESC LIMIT 3;&quot;
+ id |    nombre     
+----+---------------
+  6 | Servidor Rack
+  5 | Servidor
+  4 | Smartphone
+(3 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;INSERT INTO productos (nombre, embedding) VALUES (&apos;Prueba&apos;, &apos;[1,1,1]&apos;);&quot;
+ERROR:  cannot execute INSERT in a read-only transaction
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker stop bda_postgres
+bda_postgres
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;SELECT pg_promote();&quot;
+ pg_promote 
+------------
+ t
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;SELECT pg_is_in_recovery();&quot;
+ pg_is_in_recovery 
+-------------------
+ f
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;INSERT INTO productos (nombre, embedding) VALUES (&apos;Failover OK&apos;, &apos;[1,1,1]&apos;);&quot;
+INSERT 0 1
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;SELECT id, nombre FROM productos ORDER BY id;&quot;
+ id |    nombre     
+----+---------------
+  1 | Laptop Gamer
+  2 | PC Escritorio
+  3 | Tablet
+  4 | Smartphone
+  5 | Servidor
+  6 | Servidor Rack
+ 39 | Failover OK
+(7 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose up -d mongo-rs1 mongo-rs2 mongo-rs3
+<font color="#A2734C">WARN</font>[0000] Found orphan containers (bda_mongo) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up. 
+[+] up 6/6
+ <font color="#26A269">✔</font> Volume bda-clase_mongo_rs1_data <font color="#26A269">Created</font>                                                                                                        <font color="#12488B">0.0s</font>
+ <font color="#26A269">✔</font> Volume bda-clase_mongo_rs2_data <font color="#26A269">Created</font>                                                                                                        <font color="#12488B">0.0s</font>
+ <font color="#26A269">✔</font> Volume bda-clase_mongo_rs3_data <font color="#26A269">Created</font>                                                                                                        <font color="#12488B">0.0s</font>
+ <font color="#26A269">✔</font> Container bda_mongo_rs1         <font color="#26A269">Started</font>                                                                                                        <font color="#12488B">1.2s</font>
+ <font color="#26A269">✔</font> Container bda_mongo_rs2         <font color="#26A269">Started</font>                                                                                                        <font color="#12488B">1.7s</font>
+ <font color="#26A269">✔</font> Container bda_mongo_rs3         <font color="#26A269">Started</font>                                                                                                        <font color="#12488B">0.8s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker compose ps
+NAME                   IMAGE                    COMMAND                  SERVICE            CREATED          STATUS         PORTS
+bda_mongo_rs1          mongo:7                  &quot;docker-entrypoint.s…&quot;   mongo-rs1          4 seconds ago    Up 3 seconds   27017/tcp, 0.0.0.0:27018-&gt;27018/tcp, [::]:27018-&gt;27018/tcp
+bda_mongo_rs2          mongo:7                  &quot;docker-entrypoint.s…&quot;   mongo-rs2          5 seconds ago    Up 3 seconds   27017/tcp, 0.0.0.0:27019-&gt;27019/tcp, [::]:27019-&gt;27019/tcp
+bda_mongo_rs3          mongo:7                  &quot;docker-entrypoint.s…&quot;   mongo-rs3          4 seconds ago    Up 3 seconds   27017/tcp, 0.0.0.0:27020-&gt;27020/tcp, [::]:27020-&gt;27020/tcp
+bda_postgres_replica   pgvector/pgvector:pg16   &quot;docker-entrypoint.s…&quot;   postgres-replica   19 minutes ago   Up 5 minutes   5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs1 mongosh --port 27018 --eval &quot;rs.initiate({_id: &apos;rs0&apos;,members: [{_id: 0, host: &apos;bda_mongo_rs1:27018&apos;},{_id: 1, host: &apos;bda_mongo_rs2:27019&apos;},{_id: 2, host: &apos;bda_mongo_rs3:27020&apos;}]});&quot;
+{
+  ok: <font color="#A2734C">1</font>,
+  <font color="#26A269">&apos;$clusterTime&apos;</font>: {
+    clusterTime: Timestamp({ t: <font color="#A2734C">1791250528</font>, i: <font color="#A2734C">1</font> }),
+    signature: {
+      hash: Binary.createFromBase64(<font color="#26A269">&apos;AAAAAAAAAAAAAAAAAAAAAAAAAAA=&apos;</font>, <font color="#A2734C">0</font>),
+      keyId: Long(<font color="#26A269">&apos;0&apos;</font>)
+    }
+  },
+  operationTime: Timestamp({ t: <font color="#A2734C">1791250528</font>, i: <font color="#A2734C">1</font> })
+}
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs1 mongosh --port 27018 --eval &quot;rs.status()&quot; | grep -E &quot;stateStr|name&quot;
+      name: <font color="#26A269">&apos;bda_mongo_rs1:27018&apos;</font>,
+      stateStr: <font color="#26A269">&apos;PRIMARY&apos;</font>,
+      name: <font color="#26A269">&apos;bda_mongo_rs2:27019&apos;</font>,
+      stateStr: <font color="#26A269">&apos;SECONDARY&apos;</font>,
+      name: <font color="#26A269">&apos;bda_mongo_rs3:27020&apos;</font>,
+      stateStr: <font color="#26A269">&apos;SECONDARY&apos;</font>,
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs1 mongosh --port 27018 --eval &quot;db = db.getSiblingDB(&apos;tienda&apos;);db.ordenes.insertOne({ producto: &apos;Teclado&apos;, total: 180000, fecha: new Date() });&quot;
+{
+  acknowledged: <font color="#A2734C">true</font>,
+  insertedId: ObjectId(<font color="#26A269">&apos;6ac450a3401e17f7efab18e3&apos;</font>)
+}
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs2 mongosh --port 27019 --eval &quot;rs.secondaryOk();db = db.getSiblingDB(&apos;tienda&apos;);db.ordenes.find().limit(1);&quot;
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref(&quot;primaryPreferred&quot;) instead
+Setting read preference from &quot;primary&quot; to &quot;primaryPreferred&quot;
+[
+  {
+    _id: ObjectId(<font color="#26A269">&apos;6ac450a3401e17f7efab18e3&apos;</font>),
+    producto: <font color="#26A269">&apos;Teclado&apos;</font>,
+    total: <font color="#A2734C">180000</font>,
+    fecha: ISODate(&apos;2026-10-06T01:36:35.066Z&apos;)
+  }
+]
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs1 mongosh --port 27018 --eval &quot;rs.isMaster().primary&quot;
+bda_mongo_rs1:27018
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker stop bda_mongo_rs1
+bda_mongo_rs1
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs2 mongosh --port 27019 --eval &quot;rs.status()&quot; | grep stateStr
+      stateStr: <font color="#26A269">&apos;(not reachable/healthy)&apos;</font>,
+      stateStr: <font color="#26A269">&apos;PRIMARY&apos;</font>,
+      stateStr: <font color="#26A269">&apos;SECONDARY&apos;</font>,
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs2 mongosh --port 27019 --eval &quot;db = db.getSiblingDB(&apos;tienda&apos;);db.ordenes.insertOne({ producto: &apos;Mouse&apos;, total: 95000, fecha: new Date(), nota:&apos;Insertado tras failover&apos; });&quot;
+{
+  acknowledged: <font color="#A2734C">true</font>,
+  insertedId: ObjectId(<font color="#26A269">&apos;6ac451665820ed0db0cde57a&apos;</font>)
+}
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker start bda_mongo_rs1
+bda_mongo_rs1
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_mongo_rs1 mongosh --port 27018 --eval &quot;rs.secondaryOk();db.getSiblingDB(&apos;tienda&apos;).ordenes.countDocuments();&quot;
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref(&quot;primaryPreferred&quot;) instead
+Setting read preference from &quot;primary&quot; to &quot;primaryPreferred&quot;
+<font color="#A2734C">2</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;SELECT indexname, indexdef FROM pg_indexes WHERE tablename = &apos;productos&apos;;&quot;
+        indexname        |                                           indexdef                                            
+-------------------------+-----------------------------------------------------------------------------------------------
+ productos_pkey          | CREATE UNIQUE INDEX productos_pkey ON public.productos USING btree (id)
+ idx_productos_embedding | CREATE INDEX idx_productos_embedding ON public.productos USING hnsw (embedding vector_l2_ops)
+(2 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ docker exec -it bda_postgres_replica psql -U admin -d bda_curso -c &quot;EXPLAIN (COSTS OFF) SELECT nombre FROM productos ORDER BY embedding &lt;-&gt; &apos;[0.8,0.7,0.15]&apos; LIMIT 1;&quot;
+                          QUERY PLAN                          
+--------------------------------------------------------------
+ Limit
+   -&gt;  Sort
+         Sort Key: ((embedding &lt;-&gt; &apos;[0.8,0.7,0.15]&apos;::vector))
+         -&gt;  Seq Scan on productos
+(4 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ echo &quot;Until here are the execution for Clase 4. Taller Replicación, Alta Disponibilidad y Failover Automátic.pdf&quot;
+Until here are the execution for Clase 4. Taller Replicación, Alta Disponibilidad y Failover Automátic.pdf
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/bda-clase</b></font>$ 
+</pre>

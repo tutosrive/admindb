@@ -1,0 +1,398 @@
+# Paso 1. Línea base. Mida las cinco consultas tal como están. Ejecute cada una dos
+veces y anote la segunda: la primera incluye la lectura desde disco. Registre el
+tiempo, la operación principal del plan y las páginas leídas en la tabla del entregable.
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT *
+FROM tienda.pedidos
+WHERE id_cliente = 687
+  AND fecha_pedido >= DATE '2025-10-01';
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Seq Scan on pedidos  (cost=0.00..46902.00 rows=1 width=35) (actual time=378.132..422.982 rows=30 loops=1)
+   Filter: ((fecha_pedido >= '2025-10-01'::date) AND (id_cliente = 3))
+   Rows Removed by Filter: 1999970
+   Buffers: shared read=16902
+ Planning:
+   Buffers: shared hit=62 read=21
+ Planning Time: 12.607 ms
+ Execution Time: 423.628 ms
+(8 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT fecha_pedido, count(*) AS pedidos
+FROM tienda.pedidos
+WHERE fecha_pedido >= DATE '2025-12-01'
+GROUP BY fecha_pedido
+ORDER BY fecha_pedido;
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=42337.60..42340.34 rows=1096 width=12) (actual time=213.059..213.063 rows=31 loops=1)
+   Sort Key: fecha_pedido
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=35 read=16870
+   ->  HashAggregate  (cost=42271.30..42282.26 rows=1096 width=12) (actual time=212.936..212.964 rows=31 loops=1)
+         Group Key: fecha_pedido
+         Batches: 1  Memory Usage: 73kB
+         Buffers: shared hit=32 read=16870
+         ->  Seq Scan on pedidos  (cost=0.00..41902.00 rows=73860 width=4) (actual time=190.751..201.231 rows=70602 loops=1)
+               Filter: (fecha_pedido >= '2025-12-01'::date)
+               Rows Removed by Filter: 1929398
+               Buffers: shared hit=32 read=16870
+ Planning:
+   Buffers: shared hit=11 read=1
+ Planning Time: 2.087 ms
+ Execution Time: 213.281 ms
+(16 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT id_pedido, id_cliente, fecha_pedido
+FROM tienda.pedidos
+WHERE estado = 'en_transito'
+ORDER BY fecha_pedido;
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=43399.10..43451.26 rows=20867 width=12) (actual time=233.327..234.865 rows=20589 loops=1)
+   Sort Key: fecha_pedido
+   Sort Method: quicksort  Memory: 1573kB
+   Buffers: shared hit=64 read=16838
+   ->  Seq Scan on pedidos  (cost=0.00..41902.00 rows=20867 width=12) (actual time=224.483..229.094 rows=20589 loops=1)
+         Filter: ((estado)::text = 'en_transito'::text)
+         Rows Removed by Filter: 1979411
+         Buffers: shared hit=64 read=16838
+ Planning:
+   Buffers: shared hit=6 read=2
+ Planning Time: 0.760 ms
+ Execution Time: 236.303 ms
+(12 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT *
+FROM tienda.clientes
+WHERE lower(email) = 'julian.salazar51688@correo.com';
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Seq Scan on clientes  (cost=0.00..5418.00 rows=1000 width=65) (actual time=44.380..161.379 rows=1 loops=1)
+   Filter: (lower((email)::text) = 'juan.torres48211@correo.com'::text)
+   Rows Removed by Filter: 199999
+   Buffers: shared read=2418
+ Planning:
+   Buffers: shared hit=31 read=3
+ Planning Time: 2.214 ms
+ Execution Time: 161.438 ms
+(8 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT count(*)
+FROM tienda.pedidos
+WHERE date_trunc('month', fecha_pedido) = DATE '2025-11-01';
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=51927.00..51927.01 rows=1 width=8) (actual time=695.830..695.832 rows=1 loops=1)
+   Buffers: shared hit=96 read=16806
+   ->  Seq Scan on pedidos  (cost=0.00..51902.00 rows=10000 width=0) (actual time=639.746..690.311 rows=67518 loops=1)
+         Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+         Rows Removed by Filter: 1932482
+         Buffers: shared hit=96 read=16806
+ Planning:
+   Buffers: shared hit=4 read=1
+ Planning Time: 0.131 ms
+ Execution Time: 695.874 ms
+(10 rows)
+
+#################
+
+# Paso 2. C1: índice compuesto, y por qué importa el orden. La consulta filtra por dos
+columnas: una igualdad (id_cliente = 3) y un rango (fecha_pedido >= ...). Cree
+primero el índice con las columnas en este orden y mida C1:
+CREATE INDEX ix_prueba_fecha_cliente ON tienda.pedidos (fecha_pedido,
+id_cliente);
+
+tienda=# CREATE INDEX ix_prueba_fecha_cliente ON tienda.pedidos (fecha_pedido, id_cliente);
+CREATE INDEX
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT *
+FROM tienda.pedidos
+WHERE id_cliente = 3
+  AND fecha_pedido >= DATE '2025-10-01';
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_prueba_fecha_cliente on pedidos  (cost=0.43..4368.23 rows=1 width=35) (actual time=0.446..20.844 rows=30 loops=1)
+   Index Cond: ((fecha_pedido >= '2025-10-01'::date) AND (id_cliente = 3))
+   Buffers: shared hit=4 read=596
+ Planning:
+   Buffers: shared hit=19 read=1
+ Planning Time: 0.623 ms
+ Execution Time: 20.937 ms
+(7 rows)
+
+
+
+Ahora créelo en el otro orden y vuelva a medir:
+
+CREATE INDEX ix_pedidos_cliente_fecha ON tienda.pedidos (id_cliente, fecha_pedido);
+
+tienda=# CREATE INDEX ix_pedidos_cliente_fecha ON tienda.pedidos (id_cliente, fecha_pedido);
+CREATE INDEX
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT *
+FROM tienda.pedidos
+WHERE id_cliente = 3
+  AND fecha_pedido >= DATE '2025-10-01';
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_pedidos_cliente_fecha on pedidos  (cost=0.43..8.45 rows=1 width=35) (actual time=0.109..0.157 rows=30 loops=1)
+   Index Cond: ((id_cliente = 3) AND (fecha_pedido >= '2025-10-01'::date))
+   Buffers: shared hit=30 read=3
+ Planning:
+   Buffers: shared hit=22 read=1
+ Planning Time: 0.569 ms
+ Execution Time: 0.187 ms
+(7 rows)
+
+
+Compare las páginas leídas con uno y otro. Los dos índices pesan lo mismo y
+contienen los mismos datos. ¿Por qué uno lee tantas páginas más? Pista: piense
+cómo buscaría a todas las personas de apellido Gómez cuyo nombre empieza entre
+la M y la Z, primero en una lista ordenada por nombre y luego por apellido, y después
+en una ordenada por apellido y luego por nombre.
+Pruebe después esta otra consulta, que nadie le pidió acelerar, y mire si aparece un
+nodo Sort en el plan:
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id_pedido, fecha_pedido, estado
+FROM tienda.pedidos
+WHERE id_cliente = 1
+ORDER BY fecha_pedido DESC
+LIMIT 10;
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT id_pedido, fecha_pedido, estado
+FROM tienda.pedidos
+WHERE id_cliente = 1
+ORDER BY fecha_pedido DESC
+LIMIT 10;
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..40.07 rows=10 width=17) (actual time=0.069..0.098 rows=10 loops=1)
+   Buffers: shared hit=13
+   ->  Index Scan Backward using ix_pedidos_cliente_fecha on pedidos  (cost=0.43..2378.85 rows=600 width=17) (actual time=0.067..0.091 rows=10 loops=1)
+         Index Cond: (id_cliente = 1)
+         Buffers: shared hit=13
+ Planning Time: 0.226 ms
+ Execution Time: 0.142 ms
+(7 rows)
+
+
+Borre el índice de prueba: DROP INDEX tienda.ix_prueba_fecha_cliente;
+tienda=# DROP INDEX tienda.ix_prueba_fecha_cliente;
+DROP INDEX
+
+ #Paso 3. C2: índice simple, y cuándo PostgreSQL decide no usarlo. Cree un índice
+B-tree sobre fecha_pedido, llamado ix_pedidos_fecha, y mida C2. Fíjese en la
+operación: ¿fue a la tabla?
+Con el índice ya creado, mida esta consulta:
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM tienda.pedidos WHERE fecha_pedido >= DATE '2023-06-01';
+¿Usó el índice? ¿Cuántas filas devuelve y qué porcentaje de la tabla son? Explique la
+decisión del planificador.
+
+tienda=# CREATE INDEX ix_pedidos_fecha ON tienda.pedidos (fecha_pedido);
+CREATE INDEX
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM tienda.pedidos WHERE fecha_pedido >= DATE '2023-06-01';
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Seq Scan on pedidos  (cost=0.00..41902.00 rows=1827741 width=35) (actual time=36.079..331.126 rows=1831577 loops=1)
+   Filter: (fecha_pedido >= '2023-06-01'::date)
+   Rows Removed by Filter: 168423
+   Buffers: shared hit=64 read=16838
+ Planning:
+   Buffers: shared hit=62 read=20
+ Planning Time: 15.124 ms
+ Execution Time: 449.022 ms
+(8 rows)
+
+
+# Paso 4. C3: índice parcial.
+Solo el 1 % de los pedidos está en tránsito, y es lo único que le interesa a logística. Un índice parcial guarda solo las filas que cumplen una condición:
+CREATE INDEX ix_pedidos_en_transito ON tienda.pedidos (fecha_pedido) WHERE estado = 'en_transito';
+Mida C3.
+
+tienda=# CREATE INDEX ix_pedidos_en_transito ON tienda.pedidos (fecha_pedido) WHERE estado = 'en_transito';
+CREATE INDEX
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT id_pedido, id_cliente, fecha_pedido
+FROM tienda.pedidos
+WHERE estado = 'en_transito'
+ORDER BY fecha_pedido;
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_pedidos_en_transito on pedidos  (cost=0.29..571.90 rows=20867 width=12) (actual time=0.179..8.690 rows=20589 loops=1)
+   Buffers: shared hit=160 read=61
+ Planning:
+   Buffers: shared hit=34 read=5
+ Planning Time: 2.794 ms
+ Execution Time: 11.505 ms
+(6 rows)
+
+
+Para comparar tamaños, cree también el índice completo equivalente,
+mídalo y bórrelo:
+CREATE INDEX ix_prueba_estado_fecha ON tienda.pedidos (estado, fecha_pedido);
+SELECT pg_size_pretty(pg_relation_size('tienda.ix_prueba_estado_fecha')) AS indice_completo, pg_size_pretty(pg_relation_size('tienda.ix_pedidos_en_transito')) AS indice_parcial;
+DROP INDEX tienda.ix_prueba_estado_fecha;
+
+tienda=# CREATE INDEX ix_prueba_estado_fecha ON tienda.pedidos (estado, fecha_pedido);
+CREATE INDEX
+tienda=# SELECT pg_size_pretty(pg_relation_size('tienda.ix_prueba_estado_fecha')) AS indice_completo, pg_size_pretty(pg_relation_size('tienda.ix_pedidos_en_transito')) AS indice_parcial;
+ indice_completo | indice_parcial 
+-----------------+----------------
+ 14 MB           | 160 kB
+(1 row)
+
+tienda=# DROP INDEX tienda.ix_prueba_estado_fecha;
+DROP INDEX
+
+¿Sirve el índice parcial para consultar los pedidos con estado devuelto? Compruébelo
+con EXPLAIN.
+
+##############
+
+# Paso 5. C4: índice sobre una expresión. Los correos están guardados como los
+escribió cada cliente: Juan.Torres48211@Correo.com. La consulta los compara en
+minúsculas con lower(email). Cree un índice corriente sobre email y verifique con
+EXPLAIN que C4 no lo usa.
+
+tienda=# CREATE INDEX ix_prueba_email ON tienda.clientes (email);
+CREATE INDEX
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT *
+FROM tienda.clientes
+WHERE lower(email) = 'julian.salazar51688@correo.com';
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Seq Scan on clientes  (cost=0.00..5418.00 rows=1000 width=65) (actual time=39.006..133.928 rows=1 loops=1)
+   Filter: (lower((email)::text) = 'julian.salazar51688@correo.com'::text)
+   Rows Removed by Filter: 199999
+   Buffers: shared hit=2418
+ Planning:
+   Buffers: shared hit=43 read=4 dirtied=2
+ Planning Time: 1.978 ms
+ Execution Time: 133.996 ms
+(8 rows)
+
+Bórrelo.
+
+tienda=# DROP INDEX tienda.ix_prueba_email;
+DROP INDEX
+
+Después cree el índice sobre la expresión y mida C4:
+CREATE INDEX ix_clientes_email_lower ON tienda.clientes (lower(email));
+
+tienda=# CREATE INDEX ix_clientes_email_lower ON tienda.clientes (lower(email));
+CREATE INDEX
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT *
+FROM tienda.clientes
+WHERE lower(email) = 'julian.salazar51688@correo.com';
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_clientes_email_lower on clientes  (cost=0.42..8.44 rows=1 width=66) (actual time=0.083..0.085 rows=1 loops=1)
+   Index Cond: (lower((email)::text) = 'julian.salazar51688@correo.com'::text)
+   Buffers: shared hit=1 read=3
+ Planning:
+   Buffers: shared hit=31 read=1
+ Planning Time: 0.501 ms
+ Execution Time: 0.117 ms
+(7 rows)
+
+##############################
+
+# Paso 6. C5:
+reescribir en vez de indexar. C5 aplica una función a la columna:
+date_trunc('month', fecha_pedido) = DATE '2025-11-01'. Ya existe un índice sobre
+fecha_pedido y, sin embargo, el plan no lo usa. No cree otro índice. Reescriba lacondición para que compare la columna directamente contra un rango de fechas,
+verifique que devuelve el mismo número y mida.
+Este es el hábito más rentable de la práctica para quien escribe SQL analítico: una
+función sobre la columna del WHERE deja sin efecto el índice de esa columna.
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT count(*)
+FROM tienda.pedidos
+WHERE date_trunc('month', fecha_pedido) = DATE '2025-11-01';
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=51927.00..51927.01 rows=1 width=8) (actual time=773.610..773.612 rows=1 loops=1)
+   Buffers: shared hit=269 read=16633
+   ->  Seq Scan on pedidos  (cost=0.00..51902.00 rows=10000 width=0) (actual time=715.286..768.028 rows=67518 loops=1)
+         Filter: (date_trunc('month'::text, (fecha_pedido)::timestamp with time zone) = '2025-11-01'::date)
+         Rows Removed by Filter: 1932482
+         Buffers: shared hit=269 read=16633
+ Planning:
+   Buffers: shared hit=12 read=1
+ Planning Time: 0.734 ms
+ Execution Time: 773.704 ms
+(10 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT count(*)
+FROM tienda.pedidos
+WHERE fecha_pedido >= DATE '2025-11-01' 
+  AND fecha_pedido < DATE '2025-12-01';
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1644.94..1644.95 rows=1 width=8) (actual time=18.307..18.309 rows=1 loops=1)
+   Buffers: shared hit=1 read=62
+   ->  Index Only Scan using ix_pedidos_fecha on pedidos  (cost=0.43..1487.55 rows=62956 width=0) (actual time=0.344..11.357 rows=67518 loops=1)
+         Index Cond: ((fecha_pedido >= '2025-11-01'::date) AND (fecha_pedido < '2025-12-01'::date))
+         Heap Fetches: 118
+         Buffers: shared hit=1 read=62
+ Planning Time: 0.269 ms
+ Execution Time: 18.378 ms
+(8 rows)
+
+
+##############
+
+# Paso 7. Lo que cuestan los índices. Compare el tamaño de la tabla con el de todos
+sus índices:
+SELECT pg_size_pretty(pg_table_size('tienda.pedidos')) AS datos, pg_size_pretty(pg_indexes_size('tienda.pedidos')) AS todos_los_indices;
+
+tienda=# SELECT pg_size_pretty(pg_table_size('tienda.pedidos')) AS datos, pg_size_pretty(pg_indexes_size('tienda.pedidos')) AS todos_los_indices;
+ datos  | todos_los_indices 
+--------+-------------------
+ 132 MB | 100 MB
+(1 row)
+
+
+Ahora mida cuánto tarda insertar 300.000 pedidos en una copia de la tabla sin índices
+y en otra con los mismos índices que usted creó:
+CREATE TABLE tienda.prueba_sin_indices (LIKE tienda.pedidos INCLUDING DEFAULTS);
+CREATE TABLE tienda.prueba_con_indices (LIKE tienda.pedidos INCLUDING DEFAULTS INCLUDING INDEXES);
+\timing on
+INSERT INTO tienda.prueba_sin_indices SELECT * FROM tienda.pedidos WHERE id_pedido > 1700000;
+INSERT INTO tienda.prueba_con_indices SELECT * FROM tienda.pedidos WHERE id_pedido > 1700000;
+\timing off
+DROP TABLE tienda.prueba_sin_indices, tienda.prueba_con_indices;
+
+tienda=# CREATE TABLE tienda.prueba_sin_indices (LIKE tienda.pedidos INCLUDING DEFAULTS);
+CREATE TABLE
+tienda=# CREATE TABLE tienda.prueba_con_indices (LIKE tienda.pedidos INCLUDING DEFAULTS INCLUDING INDEXES);
+CREATE TABLE
+tienda=# EXPLAIN (ANALYZE, BUFFERS) 
+INSERT INTO tienda.prueba_sin_indices 
+SELECT * FROM tienda.pedidos WHERE id_pedido > 1700000;
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Insert on prueba_sin_indices  (cost=0.43..10888.31 rows=0 width=0) (actual time=493.241..493.242 rows=0 loops=1)
+   Buffers: shared hit=308810 dirtied=2543 written=2545
+   ->  Index Scan using pedidos_pkey on pedidos  (cost=0.43..10888.31 rows=294736 width=35) (actual time=0.027..83.976 rows=300000 loops=1)
+         Index Cond: (id_pedido > 1700000)
+         Buffers: shared hit=3488
+ Planning Time: 0.219 ms
+ Execution Time: 493.294 ms
+(7 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) 
+INSERT INTO tienda.prueba_con_indices 
+SELECT * FROM tienda.pedidos WHERE id_pedido > 1700000;
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Insert on prueba_con_indices  (cost=0.43..10888.31 rows=0 width=0) (actual time=3477.390..3477.392 rows=0 loops=1)
+   Buffers: shared hit=2185547 read=4 dirtied=4776 written=4774
+   ->  Index Scan using pedidos_pkey on pedidos  (cost=0.43..10888.31 rows=294736 width=35) (actual time=0.030..143.651 rows=300000 loops=1)
+         Index Cond: (id_pedido > 1700000)
+         Buffers: shared hit=3488
+ Planning Time: 0.275 ms
+ Execution Time: 3477.447 ms
+(7 rows)
+
+tienda=# DROP TABLE tienda.prueba_sin_indices, tienda.prueba_con_indices;
+DROP TABLE

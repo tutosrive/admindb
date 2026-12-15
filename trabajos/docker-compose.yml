@@ -1,0 +1,83 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: bda_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD}
+      POSTGRES_DB: ${PG_DB_NAME}
+    ports:
+      - "${PG_PORT}:5432"
+    command: postgres -c config_file=/etc/postgresql/custom.conf
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./custom-postgres.conf:/etc/postgresql/custom.conf
+      - ./ssl:/var/lib/postgresql/ssl
+
+  postgres-replica:
+    image: pgvector/pgvector:pg16
+    container_name: bda_postgres_replica
+    user: postgres
+    environment:
+      PGPASSWORD: rep123
+    volumes:
+      - postgres_replica_data:/var/lib/postgresql/data
+    command: >
+      bash -c "
+      set -e;
+      until pg_isready -h bda_postgres -p 5432; do echo 'Esperando al primario...'; sleep 2; done;
+      if [ ! -s /var/lib/postgresql/data/PG_VERSION ]; then
+      rm -rf /var/lib/postgresql/data/*;
+      pg_basebackup -h bda_postgres -p 5432 -D /var/lib/postgresql/data -U replicator -v -P -Fp -Xs -R;
+      chmod 700 /var/lib/postgresql/data;
+      fi;
+      exec postgres
+      "
+
+  # mongodb:
+  #   image: mongo:7
+  #   container_name: bda_mongo
+  #   restart: unless-stopped
+  #   environment:
+  #     MONGO_INITDB_ROOT_USERNAME: ${MDB_USER}
+  #     MONGO_INITDB_ROOT_PASSWORD: ${MDB_PASSWORD}
+  #   ports:
+  #     - "${MDB_PORT}:27017"
+  #   volumes:
+  #     - mongo_data:/data/db
+
+  mongo-rs1:
+    image: mongo:7
+    container_name: bda_mongo_rs1
+    ports:
+      - "27018:27018"
+    command: mongod --replSet rs0 --port 27018 --bind_ip_all
+    volumes:
+      - mongo_rs1_data:/data/db
+
+  mongo-rs2:
+    image: mongo:7
+    container_name: bda_mongo_rs2
+    ports:
+      - "27019:27019"
+    command: mongod --replSet rs0 --port 27019 --bind_ip_all
+    volumes:
+      - mongo_rs2_data:/data/db
+
+  mongo-rs3:
+    image: mongo:7
+    container_name: bda_mongo_rs3
+    ports:
+      - "27020:27020"
+    command: mongod --replSet rs0 --port 27020 --bind_ip_all
+    volumes:
+      - mongo_rs3_data:/data/db
+
+volumes:
+  postgres_data:
+  postgres_replica_data:
+  mongo_data:
+  mongo_rs1_data:
+  mongo_rs2_data:
+  mongo_rs3_data:

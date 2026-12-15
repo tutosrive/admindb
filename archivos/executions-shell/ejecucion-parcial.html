@@ -1,0 +1,1168 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose up -d
+[+] up 6/6
+ <font color="#26A269">✔</font> Network modulo_bd_u3_default     <font color="#26A269">Created</font>                                 <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bd_u3_postgres         <font color="#26A269">Started</font>                                 <font color="#12488B">1.3s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo2           <font color="#26A269">Started</font>                                 <font color="#12488B">3.9s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo3           <font color="#26A269">Started</font>                                 <font color="#12488B">4.8s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo1           <font color="#26A269">Started</font>                                 <font color="#12488B">3.0s</font>
+ <font color="#26A269">✔</font> Container modulo_bd_u3-jupyter-1 <font color="#26A269">Started</font>                                 <font color="#12488B">2.0s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/p0_semilla.sql
+Generando sus datos (1 a 2 minutos)...
+
+Listo. Copie esta línea al inicio de su entregable:
+
+PARAMETROS|55296|ref=2026-11|ciudad=Pasto|estado=en_transito|ventana=2026-02-01..2026-05-01|rol_excedido=app_logistica|excontratista=contratista_jorge|incidente=efectivo,2026-03,11:00|pagos_nuevos=229|retencion=13|mongo=57+16
+     tabla     | filas_aprox 
+---------------+-------------
+ eventos       |      250000
+ pagos         |      120000
+ pedidos       |      460000
+ reporte_ana   |           0
+ reporte_jorge |           0
+ reporte_luis  |           0
+ reporte_marta |           0
+(7 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose ps
+NAME                     IMAGE                  COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bd_u3_mongo1             mongo:7                &quot;docker-entrypoint.s…&quot;   mongo1     9 minutes ago   Up 9 minutes   27017/tcp
+bd_u3_mongo2             mongo:7                &quot;docker-entrypoint.s…&quot;   mongo2     9 minutes ago   Up 9 minutes   27017/tcp
+bd_u3_mongo3             mongo:7                &quot;docker-entrypoint.s…&quot;   mongo3     9 minutes ago   Up 9 minutes   27017/tcp
+bd_u3_postgres           postgres:16            &quot;docker-entrypoint.s…&quot;   postgres   9 minutes ago   Up 9 minutes   0.0.0.0:5433-&gt;5432/tcp, [::]:5433-&gt;5432/tcp
+modulo_bd_u3-jupyter-1   modulo_bd_u3-jupyter   &quot;jupyter lab --ip=0.…&quot;   jupyter    9 minutes ago   Up 9 minutes   0.0.0.0:8888-&gt;8888/tcp, [::]:8888-&gt;8888/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# \du
+                                 List of roles
+     Role name     |                         Attributes                         
+-------------------+------------------------------------------------------------
+ app_logistica     | Create role
+ app_reportes      | 
+ app_soporte       | 
+ app_ventas        | 
+ contratista_ana   | 
+ contratista_jorge | 
+ contratista_luis  | 
+ contratista_marta | 
+ estudiante        | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+tienda=# SELECT grantee, table_name, privilege_type 
+FROM information_schema.role_table_grants 
+WHERE table_schema = &apos;parcial&apos;;
+tienda=# SELECT grantee, table_name, privilege_type 
+FROM information_schema.role_table_grants 
+WHERE table_schema = &apos;parcial&apos;;
+tienda=# SELECT grantee, table_name, privilege_type 
+FROM information_schema.role_table_grants 
+WHERE table_schema = &apos;parcial&apos;;
+      grantee      |  table_name   | privilege_type 
+-------------------+---------------+----------------
+ estudiante        | v_reporte     | INSERT
+ estudiante        | v_reporte     | SELECT
+ estudiante        | v_reporte     | UPDATE
+ estudiante        | v_reporte     | DELETE
+ estudiante        | v_reporte     | TRUNCATE
+ estudiante        | v_reporte     | REFERENCES
+ estudiante        | v_reporte     | TRIGGER
+ app_reportes      | v_reporte     | SELECT
+ estudiante        | eventos       | INSERT
+ estudiante        | eventos       | SELECT
+ estudiante        | eventos       | UPDATE
+ estudiante        | eventos       | DELETE
+ estudiante        | eventos       | TRUNCATE
+ estudiante        | eventos       | REFERENCES
+ estudiante        | eventos       | TRIGGER
+ app_soporte       | eventos       | SELECT
+ estudiante        | pagos         | INSERT
+ estudiante        | pagos         | SELECT
+ estudiante        | pagos         | UPDATE
+ estudiante        | pagos         | DELETE
+ estudiante        | pagos         | TRUNCATE
+ estudiante        | pagos         | REFERENCES
+ estudiante        | pagos         | TRIGGER
+ app_reportes      | pagos         | SELECT
+ app_ventas        | pagos         | INSERT
+ app_ventas        | pagos         | SELECT
+ app_logistica     | pagos         | UPDATE
+ app_logistica     | pagos         | DELETE
+ app_logistica     | pagos         | TRUNCATE
+ contratista_ana   | reporte_ana   | INSERT
+ contratista_ana   | reporte_ana   | SELECT
+ contratista_ana   | reporte_ana   | UPDATE
+ contratista_ana   | reporte_ana   | DELETE
+ contratista_ana   | reporte_ana   | TRUNCATE
+ contratista_ana   | reporte_ana   | REFERENCES
+ contratista_ana   | reporte_ana   | TRIGGER
+ contratista_luis  | reporte_luis  | INSERT
+ contratista_luis  | reporte_luis  | SELECT
+ contratista_luis  | reporte_luis  | UPDATE
+ contratista_luis  | reporte_luis  | DELETE
+ contratista_luis  | reporte_luis  | TRUNCATE
+ contratista_luis  | reporte_luis  | REFERENCES
+ contratista_luis  | reporte_luis  | TRIGGER
+ contratista_marta | reporte_marta | INSERT
+ contratista_marta | reporte_marta | SELECT
+ contratista_marta | reporte_marta | UPDATE
+ contratista_marta | reporte_marta | DELETE
+ contratista_marta | reporte_marta | TRUNCATE
+ contratista_marta | reporte_marta | REFERENCES
+ contratista_marta | reporte_marta | TRIGGER
+ estudiante        | pedidos       | INSERT
+ estudiante        | pedidos       | SELECT
+ estudiante        | pedidos       | UPDATE
+ estudiante        | pedidos       | DELETE
+ estudiante        | pedidos       | TRUNCATE
+ estudiante        | pedidos       | REFERENCES
+ estudiante        | pedidos       | TRIGGER
+ app_reportes      | pedidos       | SELECT
+ app_ventas        | pedidos       | INSERT
+ app_ventas        | pedidos       | SELECT
+ app_logistica     | pedidos       | SELECT
+ app_soporte       | pedidos       | SELECT
+ contratista_ana   | pedidos       | SELECT
+ contratista_luis  | pedidos       | SELECT
+ contratista_marta | pedidos       | SELECT
+ contratista_jorge | pedidos       | SELECT
+ contratista_jorge | reporte_jorge | INSERT
+ contratista_jorge | reporte_jorge | SELECT
+ contratista_jorge | reporte_jorge | UPDATE
+ contratista_jorge | reporte_jorge | DELETE
+ contratista_jorge | reporte_jorge | TRUNCATE
+ contratista_jorge | reporte_jorge | REFERENCES
+ contratista_jorge | reporte_jorge | TRIGGER
+(73 rows)
+
+tienda=# ALTER ROLE app_logistica NOCREATEROLE;
+ALTER ROLE
+tienda=# \du
+                                 List of roles
+     Role name     |                         Attributes                         
+-------------------+------------------------------------------------------------
+ app_logistica     | 
+ app_reportes      | 
+ app_soporte       | 
+ app_ventas        | 
+ contratista_ana   | 
+ contratista_jorge | 
+ contratista_luis  | 
+ contratista_marta | 
+ estudiante        | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+tienda=# REVOKE UPDATE, DELETE, TRUNCATE ON parcial.pagos FROM app_logistica;
+REVOKE
+tienda=# \du
+                                 List of roles
+     Role name     |                         Attributes                         
+-------------------+------------------------------------------------------------
+ app_logistica     | 
+ app_reportes      | 
+ app_soporte       | 
+ app_ventas        | 
+ contratista_ana   | 
+ contratista_jorge | 
+ contratista_luis  | 
+ contratista_marta | 
+ estudiante        | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+tienda=# DROP role contratista_jorge;
+ERROR:  role &quot;contratista_jorge&quot; cannot be dropped because some objects depend on it
+DETAIL:  privileges for schema parcial
+privileges for table parcial.pedidos
+owner of table parcial.reporte_jorge
+tienda=# DROP role contratista_jorge;REASSIGN OWNED BY contratista_jorge TO estudiante;
+ERROR:  role &quot;contratista_jorge&quot; cannot be dropped because some objects depend on it
+DETAIL:  privileges for schema parcial
+privileges for table parcial.pedidos
+owner of table parcial.reporte_jorge
+REASSIGN OWNED
+tienda=# DROP OWNED BY contratista_jorge;
+DROP OWNED
+tienda=# DROP ROLE contratista_jorge;
+DROP ROLE
+tienda=# CREATE ROLE auditor_externo LOGIN PASSWORD &apos;Auditor2026!&apos;;
+CREATE ROLE
+tienda=# GRANT CONNECT ON DATABASE tienda TO auditor_externo;
+GRANT
+tienda=# GRANT USAGE ON SCHEMA parcial TO auditor_externo;
+GRANT
+tienda=# GRANT SELECT ON parcial.pedidos, parcial.eventos TO auditor_externo;
+GRANT
+tienda=# GRANT SELECT (id_pago, id_pedido, metodo, valor, fecha_pago) ON parcial.pagos TO auditor_externo;
+GRANT
+tienda=# SET ROLE auditor_externo;
+SET
+tienda=&gt; SELECT id_pago, id_pedido, metodo, valor, fecha_pago FROM parcial.pagos LIMIT 5;
+ id_pago | id_pedido |  metodo  |   valor   |         fecha_pago         
+---------+-----------+----------+-----------+----------------------------
+       1 |      5934 | efectivo | 273868.94 | 2026-08-18 16:34:24.869817
+       2 |    383534 | nequi    | 249370.70 | 2025-08-14 19:50:33.977656
+       3 |    339850 | efectivo | 399674.21 | 2026-07-23 12:23:12.710289
+       4 |    385632 | nequi    | 388994.16 | 2025-01-11 11:04:48.902932
+       5 |     35655 | pse      | 274458.88 | 2026-01-30 00:56:05.683736
+(5 rows)
+
+tienda=&gt; SELECT count(*) FROM parcial.pedidos;
+ count  
+--------
+ 460000
+(1 row)
+
+tienda=&gt; SELECT count(*) FROM parcial.eventos;
+ count  
+--------
+ 250000
+(1 row)
+
+tienda=&gt; SELECT documento_cliente, tarjeta_ultimos4 FROM parcial.pagos LIMIT 5;
+ERROR:  permission denied for table pagos
+tienda=&gt; SELECT documento_cliente, tarjeta_ultimos4 FROM parcial.pagos LIMIT 5;
+ERROR:  permission denied for table pagos
+tienda=&gt; DELETE FROM parcial.pagos WHERE id_pago = 1;
+ERROR:  permission denied for table pagos
+tienda=&gt; RESET ROLE;
+RESET
+tienda=# time docker compose exec postgres pg_dump -U estudiante -d tienda -t parcial.pagos -Fc -f /tmp/pagos_respaldo.dump
+tienda-# docker compose cp postgres:/tmp/pagos_respaldo.dump ./pagos_respaldo.dump
+tienda-# ls -lh ./pagos_respaldo.dump
+tienda-# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ time docker compose exec postgres pg_dump -U estudiante -d tienda -t parcial.pagos -Fc -f /tmp/pagos_respaldo.dump
+
+real 0m2.697s
+user 0m0.253s
+sys  0m0.089s
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose cp postgres:/tmp/pagos_respaldo.dump ./pagos_respaldo.dump
+[+] copy 1/1
+ <font color="#26A269">✔</font> bd_u3_postgres <font color="#26A269">Copied</font> bd_u3_postgres:/tmp/pagos_respaldo.dump to ./pagos_respaldo.dump                                                         <font color="#12488B">0.1s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ ls -lh ./pagos_respaldo.dump
+-rw-r--r-- 1 santi santi 3.4M Nov 13 15:23 ./pagos_respaldo.dump
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -f /sql/p2_incidente.sql
+SET
+DO
+ pagos_actuales 
+----------------
+         118851
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# \du
+                                 List of roles
+     Role name     |                         Attributes                         
+-------------------+------------------------------------------------------------
+ app_logistica     | 
+ app_reportes      | 
+ app_soporte       | 
+ app_ventas        | 
+ auditor_externo   | 
+ contratista_ana   | 
+ contratista_luis  | 
+ contratista_marta | 
+ estudiante        | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+tienda=# \d
+Did not find any relations.
+tienda=# select count(*) from parcial.pagos;
+ count  
+--------
+ 118851
+(1 row)
+
+tienda=# select count(*) from parcial.pagos where id_pago &lt;= 120000;
+ count  
+--------
+ 118622
+(1 row)
+
+tienda=# select distinct count(case when id_pago &lt;= 12000 then 1 end) over () as pagos_originales_quedaron, 120000 - count(CASE WHEN id_pago &lt;= 120000 THEN 1 END) OVER () AS pagos_perdidos, count(case when id_pago &gt; 120000 then 1 end) over () as pagos_nuevos, count(*) over () as total_pagos_actuales;
+ERROR:  column &quot;id_pago&quot; does not exist
+LINE 1: select distinct count(case when id_pago &lt;= 12000 then 1 end)...
+                                        ^
+tienda=# select distinct count(case when id_pago &lt;= 12000 then 1 end) over () as pagos_originales_quedaron, 120000 - count(CASE WHEN id_pago &lt;= 120000 THEN 1 END) OVER () AS pagos_perdidos, count(case when id_pago &gt; 120000 then 1 end) over () as pagos_nuevos, count(*) over () as total_pagos_actuales from parcial.pagos;
+tienda=# select distinct count(case when id_pago &lt;= 12000 then 1 end) over () as pagos_originales_quedaron, 120000 - count(CASE WHEN id_pago &lt;= 120000 THEN 1 END) OVER () AS pagos_perdidos, count(case when id_pago &gt; 120000 then 1 end) over () as pagos_nuevos, count(*) over () as total_pagos_actuales from parcial.pagos;
+ pagos_originales_quedaron | pagos_perdidos | pagos_nuevos | total_pagos_actuales 
+---------------------------+----------------+--------------+----------------------
+                     11864 |           1378 |          229 |               118851
+(1 row)
+
+tienda=# select distinct count(case when id_pago &lt;= 120000 then 1 end) over () as pagos_originales_quedaron, 120000 - count(CASE WHEN id_pago &lt;= 120000 THEN 1 END) OVER () AS pagos_perdidos, count(case when id_pago &gt; 120000 then 1 end) over () as pagos_nuevos, count(*) over () as total_pagos_actuales from parcial.pagos;
+ pagos_originales_quedaron | pagos_perdidos | pagos_nuevos | total_pagos_actuales 
+---------------------------+----------------+--------------+----------------------
+                    118622 |           1378 |          229 |               118851
+(1 row)
+
+tienda=# select * from parcial.pagos limit 1;
+ id_pago | id_pedido |  metodo  |   valor   |         fecha_pago         | documento_cliente | tarjeta_ultimos4 
+---------+-----------+----------+-----------+----------------------------+-------------------+------------------
+       1 |      5934 | efectivo | 273868.94 | 2026-08-18 16:34:24.869817 | 6638213684        | 
+(1 row)
+
+tienda=# select * from parcial.pagos limit 50;
+tienda=# SELECT count(*) AS efectivo_marzo_2026
+FROM parcial.pagos
+WHERE metodo = &apos;efectivo&apos;
+  AND fecha_pago &gt;= &apos;2026-03-01&apos;
+  AND fecha_pago &lt;  &apos;2026-04-01&apos;;
+ efectivo_marzo_2026 
+---------------------
+                   0
+(1 row)
+
+tienda=# SELECT min(id_pago) AS primer_nuevo, max(id_pago) AS ultimo_nuevo, min(fecha_pago) AS desde, max(fecha_pago) AS hasta
+FROM parcial.pagos
+WHERE id_pago &gt; 120000;
+ primer_nuevo | ultimo_nuevo |        desde        |        hasta        
+--------------+--------------+---------------------+---------------------
+       120001 |       120229 | 2026-11-13 20:24:01 | 2026-11-13 20:27:49
+(1 row)
+
+tienda=# pg_restore --clean
+tienda-# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker exec -it postgres pg_restore -U estudiante -d tienda --clean /tmp/pagos_respaldo.dump
+Error response from daemon: No such container: postgres
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres pg_restore -U estudiante -d tienda --clean /tmp/pagos_respaldo.dump
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres ls -lh /tmp/pagos_respaldo.dump
+-rw-r--r-- 1 root root 3.4M Nov 13 20:23 /tmp/pagos_respaldo.dump
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;\dt *.*&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;\dt *.*&quot;
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;\dt *.*&quot;
+                                List of relations
+       Schema       |           Name           |    Type     |       Owner       
+--------------------+--------------------------+-------------+-------------------
+ information_schema | sql_features             | table       | estudiante
+ information_schema | sql_implementation_info  | table       | estudiante
+ information_schema | sql_parts                | table       | estudiante
+ information_schema | sql_sizing               | table       | estudiante
+ parcial            | eventos                  | table       | estudiante
+ parcial            | pagos                    | table       | estudiante
+ parcial            | pedidos                  | table       | estudiante
+ parcial            | reporte_ana              | table       | contratista_ana
+ parcial            | reporte_jorge            | table       | estudiante
+ parcial            | reporte_luis             | table       | contratista_luis
+ parcial            | reporte_marta            | table       | contratista_marta
+ parcial_ctl        | bitacora                 | table       | estudiante
+ pg_catalog         | pg_aggregate             | table       | estudiante
+ pg_catalog         | pg_am                    | table       | estudiante
+ pg_catalog         | pg_amop                  | table       | estudiante
+ pg_catalog         | pg_amproc                | table       | estudiante
+ pg_catalog         | pg_attrdef               | table       | estudiante
+ pg_catalog         | pg_attribute             | table       | estudiante
+ pg_catalog         | pg_auth_members          | table       | estudiante
+ pg_catalog         | pg_authid                | table       | estudiante
+ pg_catalog         | pg_cast                  | table       | estudiante
+ pg_catalog         | pg_class                 | table       | estudiante
+ pg_catalog         | pg_collation             | table       | estudiante
+ pg_catalog         | pg_constraint            | table       | estudiante
+ pg_catalog         | pg_conversion            | table       | estudiante
+ pg_catalog         | pg_database              | table       | estudiante
+ pg_catalog         | pg_db_role_setting       | table       | estudiante
+ pg_catalog         | pg_default_acl           | table       | estudiante
+ pg_catalog         | pg_depend                | table       | estudiante
+ pg_catalog         | pg_description           | table       | estudiante
+ pg_catalog         | pg_enum                  | table       | estudiante
+ pg_catalog         | pg_event_trigger         | table       | estudiante
+ pg_catalog         | pg_extension             | table       | estudiante
+ pg_catalog         | pg_foreign_data_wrapper  | table       | estudiante
+ pg_catalog         | pg_foreign_server        | table       | estudiante
+ pg_catalog         | pg_foreign_table         | table       | estudiante
+ pg_catalog         | pg_index                 | table       | estudiante
+ pg_catalog         | pg_inherits              | table       | estudiante
+ pg_catalog         | pg_init_privs            | table       | estudiante
+ pg_catalog         | pg_language              | table       | estudiante
+ pg_catalog         | pg_largeobject           | table       | estudiante
+ pg_catalog         | pg_largeobject_metadata  | table       | estudiante
+ pg_catalog         | pg_namespace             | table       | estudiante
+ pg_catalog         | pg_opclass               | table       | estudiante
+ pg_catalog         | pg_operator              | table       | estudiante
+ pg_catalog         | pg_opfamily              | table       | estudiante
+ pg_catalog         | pg_parameter_acl         | table       | estudiante
+ pg_catalog         | pg_partitioned_table     | table       | estudiante
+ pg_catalog         | pg_policy                | table       | estudiante
+ pg_catalog         | pg_proc                  | table       | estudiante
+ pg_catalog         | pg_publication           | table       | estudiante
+ pg_catalog         | pg_publication_namespace | table       | estudiante
+ pg_catalog         | pg_publication_rel       | table       | estudiante
+ pg_catalog         | pg_range                 | table       | estudiante
+ pg_catalog         | pg_replication_origin    | table       | estudiante
+ pg_catalog         | pg_rewrite               | table       | estudiante
+ pg_catalog         | pg_seclabel              | table       | estudiante
+ pg_catalog         | pg_sequence              | table       | estudiante
+ pg_catalog         | pg_shdepend              | table       | estudiante
+ pg_catalog         | pg_shdescription         | table       | estudiante
+ pg_catalog         | pg_shseclabel            | table       | estudiante
+ pg_catalog         | pg_statistic             | table       | estudiante
+ pg_catalog         | pg_statistic_ext         | table       | estudiante
+ pg_catalog         | pg_statistic_ext_data    | table       | estudiante
+ pg_catalog         | pg_subscription          | table       | estudiante
+ pg_catalog         | pg_subscription_rel      | table       | estudiante
+ pg_catalog         | pg_tablespace            | table       | estudiante
+ pg_catalog         | pg_transform             | table       | estudiante
+ pg_catalog         | pg_trigger               | table       | estudiante
+ pg_catalog         | pg_ts_config             | table       | estudiante
+ pg_catalog         | pg_ts_config_map         | table       | estudiante
+ pg_catalog         | pg_ts_dict               | table       | estudiante
+ pg_catalog         | pg_ts_parser             | table       | estudiante
+ pg_catalog         | pg_ts_template           | table       | estudiante
+ pg_catalog         | pg_type                  | table       | estudiante
+ pg_catalog         | pg_user_mapping          | table       | estudiante
+ pg_toast           | pg_toast_1213            | TOAST table | estudiante
+ pg_toast           | pg_toast_1247            | TOAST table | estudiante
+ pg_toast           | pg_toast_1255            | TOAST table | estudiante
+ pg_toast           | pg_toast_1260            | TOAST table | estudiante
+ pg_toast           | pg_toast_1262            | TOAST table | estudiante
+ pg_toast           | pg_toast_13460           | TOAST table | estudiante
+ pg_toast           | pg_toast_13465           | TOAST table | estudiante
+ pg_toast           | pg_toast_13470           | TOAST table | estudiante
+ pg_toast           | pg_toast_13475           | TOAST table | estudiante
+ pg_toast           | pg_toast_1417            | TOAST table | estudiante
+ pg_toast           | pg_toast_1418            | TOAST table | estudiante
+ pg_toast           | pg_toast_16487           | TOAST table | estudiante
+ pg_toast           | pg_toast_16562           | TOAST table | estudiante
+ pg_toast           | pg_toast_16572           | TOAST table | estudiante
+ pg_toast           | pg_toast_16590           | TOAST table | estudiante
+ pg_toast           | pg_toast_16603           | TOAST table | contratista_ana
+ pg_toast           | pg_toast_16609           | TOAST table | contratista_luis
+ pg_toast           | pg_toast_16615           | TOAST table | contratista_marta
+ pg_toast           | pg_toast_16621           | TOAST table | estudiante
+ pg_toast           | pg_toast_16628           | TOAST table | estudiante
+ pg_toast           | pg_toast_2328            | TOAST table | estudiante
+ pg_toast           | pg_toast_2396            | TOAST table | estudiante
+ pg_toast           | pg_toast_2600            | TOAST table | estudiante
+ pg_toast           | pg_toast_2604            | TOAST table | estudiante
+ pg_toast           | pg_toast_2606            | TOAST table | estudiante
+ pg_toast           | pg_toast_2609            | TOAST table | estudiante
+ pg_toast           | pg_toast_2612            | TOAST table | estudiante
+ pg_toast           | pg_toast_2615            | TOAST table | estudiante
+ pg_toast           | pg_toast_2618            | TOAST table | estudiante
+ pg_toast           | pg_toast_2619            | TOAST table | estudiante
+ pg_toast           | pg_toast_2620            | TOAST table | estudiante
+ pg_toast           | pg_toast_2964            | TOAST table | estudiante
+ pg_toast           | pg_toast_3079            | TOAST table | estudiante
+ pg_toast           | pg_toast_3118            | TOAST table | estudiante
+ pg_toast           | pg_toast_3256            | TOAST table | estudiante
+ pg_toast           | pg_toast_3350            | TOAST table | estudiante
+ pg_toast           | pg_toast_3381            | TOAST table | estudiante
+ pg_toast           | pg_toast_3394            | TOAST table | estudiante
+ pg_toast           | pg_toast_3429            | TOAST table | estudiante
+ pg_toast           | pg_toast_3456            | TOAST table | estudiante
+ pg_toast           | pg_toast_3466            | TOAST table | estudiante
+ pg_toast           | pg_toast_3592            | TOAST table | estudiante
+ pg_toast           | pg_toast_3596            | TOAST table | estudiante
+ pg_toast           | pg_toast_3600            | TOAST table | estudiante
+ pg_toast           | pg_toast_6000            | TOAST table | estudiante
+ pg_toast           | pg_toast_6100            | TOAST table | estudiante
+ pg_toast           | pg_toast_6106            | TOAST table | estudiante
+ pg_toast           | pg_toast_6243            | TOAST table | estudiante
+ pg_toast           | pg_toast_826             | TOAST table | estudiante
+ tienda             | clientes                 | table       | estudiante
+ tienda             | detalle_pedido           | table       | estudiante
+ tienda             | inventario               | table       | estudiante
+ tienda             | pedidos                  | table       | estudiante
+ tienda             | productos                | table       | estudiante
+(130 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# SELECT count(*) AS total_pagos FROM parcial.pagos;
+SELECT * FROM parcial_ctl.bitacora ORDER BY 1 DESC LIMIT 10;
+SELECT * FROM parcial.eventos ORDER BY 1 DESC LIMIT 10;
+ total_pagos 
+-------------
+      120000
+(1 row)
+
+ id |  evento   | codigo |    ref     |            momento            
+----+-----------+--------+------------+-------------------------------
+  2 | incidente | 55296  |            | 2026-11-13 20:24:27.752266+00
+  1 | semilla   | 55296  | 2026-11-01 | 2026-11-13 19:39:15.341453+00
+(2 rows)
+
+ id_evento |         fecha_evento          |   tipo   | id_cliente |       detalle       
+-----------+-------------------------------+----------+------------+---------------------
+    250000 | 2026-09-09 06:30:02.964753+00 | login    |      20521 | sesion 24b5033d93ad
+    249999 | 2025-05-08 08:19:44.759831+00 | error    |      27395 | sesion d65745e25fbd
+    249998 | 2026-01-26 03:59:47.828216+00 | pago     |      14870 | sesion f81077aef7c7
+    249997 | 2025-04-15 08:24:24.30046+00  | carrito  |      49218 | sesion c116362edf3b
+    249996 | 2025-11-06 10:32:47.463666+00 | pago     |      20666 | sesion 95702bfa6acf
+    249995 | 2025-05-23 20:16:55.133393+00 | error    |      21631 | sesion c3e2e4e4c1a8
+    249994 | 2025-07-06 14:27:32.593786+00 | login    |      49941 | sesion 9aaec9423de5
+    249993 | 2025-05-20 16:20:19.913265+00 | login    |      45449 | sesion 8f3d4e22c93b
+    249992 | 2026-06-28 17:13:06.271951+00 | pago     |       1918 | sesion daf0f06af3ca
+    249991 | 2025-06-01 17:39:32.183123+00 | busqueda |      34891 | sesion e8aefe83ad4a
+(10 rows)
+
+tienda=# select distinct count(case when id_pago &lt;= 120000 then 1 end) over () as pagos_originales_quedaron, 120000 - count(CASE WHEN id_pago &lt;= 120000 THEN 1 END) OVER () AS pagos_perdidos, count(case when id_pago &gt; 120000 then 1 end) over () as pagos_nuevos, count(*) over () as total_pagos_actuales from parcial.pagos;
+ pagos_originales_quedaron | pagos_perdidos | pagos_nuevos | total_pagos_actuales 
+---------------------------+----------------+--------------+----------------------
+                    120000 |              0 |            0 |               120000
+(1 row)
+
+tienda=# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -f /sql/p2_incidente.sql
+SET
+psql:/sql/p2_incidente.sql:45: ERROR:  El incidente ya se ejecutó después de la última semilla. No lo repita.
+CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -f /sql/p2_incidente.sql
+SET
+psql:/sql/p2_incidente.sql:45: ERROR:  El incidente ya se ejecutó después de la última semilla. No lo repita.
+CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -f /sql/p2_incidente.sql
+SET
+DO
+ pagos_actuales 
+----------------
+         118851
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# select distinct count(case when id_pago &lt;= 12000 then 1 end) over () as pagos_originales_quedaron, 120000 - count(CASE WHEN id_pago &lt;= 120000 THEN 1 END) OVER () AS pagos_perdidos, count(case when id_pago &gt; 120000 then 1 end) over () as pagos_nuevos, count(*) over () as total_pagos_actuales from parcial.pagos;
+ pagos_originales_quedaron | pagos_perdidos | pagos_nuevos | total_pagos_actuales 
+---------------------------+----------------+--------------+----------------------
+                     11864 |           1378 |          229 |               118851
+(1 row)
+
+tienda=# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ time (
+docker compose exec postgres createdb -U estudiante tienda_aux
+docker compose exec postgres psql -U estudiante -d tienda_aux -c &quot;CREATE SCHEMA parcial;&quot;
+docker compose exec postgres pg_restore -U estudiante -d tienda_aux --section=pre-data --section=data /tmp/pagos_respaldo.dump
+docker compose exec postgres psql -U estudiante -d tienda_aux -c &quot;\copy parcial.pagos TO &apos;/tmp/pagos_recuperados.csv&apos; WITH CSV&quot;
+docker compose exec postgres psql -U estudiante -d tienda -c &quot;CREATE TABLE parcial.pagos_tmp (LIKE parcial.pagos);&quot; -c &quot;\copy parcial.pagos_tmp FROM &apos;/tmp/pagos_recuperados.csv&apos; WITH CSV&quot; -c &quot;INSERT INTO parcial.pagos SELECT t.* FROM parcial.pagos_tmp t WHERE NOT EXISTS (SELECT 1 FROM parcial.pagos p WHERE p.id_pago = t.id_pago);&quot; -c &quot;DROP TABLE parcial.pagos_tmp;&quot;
+docker compose exec postgres dropdb -U estudiante tienda_aux
+docker compose exec postgres rm -f /tmp/pagos_recuperados.csv
+)
+CREATE SCHEMA
+COPY 120000
+CREATE TABLE
+COPY 120000
+INSERT 0 1378
+DROP TABLE
+
+real 0m5.611s
+user 0m1.248s
+sys  0m0.695s
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;select distinct count(case when id_pago &lt;= 120000 then 1 end) over () as pagos_originales_quedaron, 120000 - count(CASE WHEN id_pago &lt;= 120000 THEN 1 END) OVER () AS pagos_perdidos, count(case when id_pago &gt; 120000 then 1 end) over () as pagos_nuevos, count(*) over () as total_pagos_actuales from parcial.pagos;&quot;
+ pagos_originales_quedaron | pagos_perdidos | pagos_nuevos | total_pagos_actuales 
+---------------------------+----------------+--------------+----------------------
+                    120000 |              0 |          229 |               120229
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;SELECT count(*) - count(DISTINCT id_pago) AS duplicados FROM parcial.pagos;&quot;
+ duplicados 
+------------
+          0
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -c &quot;\l&quot;
+                                                           List of databases
+   Name    |   Owner    | Encoding | Locale Provider |  Collate   |   Ctype    | ICU Locale | ICU Rules |      Access privileges       
+-----------+------------+----------+-----------------+------------+------------+------------+-----------+------------------------------
+ postgres  | estudiante | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ template0 | estudiante | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/estudiante               +
+           |            |          |                 |            |            |            |           | estudiante=CTc/estudiante
+ template1 | estudiante | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/estudiante               +
+           |            |          |                 |            |            |            |           | estudiante=CTc/estudiante
+ tienda    | estudiante | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =Tc/estudiante              +
+           |            |          |                 |            |            |            |           | estudiante=CTc/estudiante   +
+           |            |          |                 |            |            |            |           | auditor_externo=c/estudiante
+(4 rows)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# \d+ parcial.v_reporte
+                               View &quot;parcial.v_reporte&quot;
+    Column    |     Type      | Collation | Nullable | Default | Storage | Description 
+--------------+---------------+-----------+----------+---------+---------+-------------
+ id_pedido    | bigint        |           |          |         | plain   | 
+ id_cliente   | integer       |           |          |         | plain   | 
+ fecha_pedido | date          |           |          |         | plain   | 
+ total        | numeric(12,2) |           |          |         | main    | 
+View definition:
+ SELECT id_pedido,
+    id_cliente,
+    fecha_pedido,
+    total
+   FROM parcial.pedidos
+  WHERE estado = &apos;en_transito&apos;::text AND lower(ciudad_envio) = lower(&apos;Pasto&apos;::text) AND fecha_pedido &gt;= &apos;2026-02-01&apos;::date AND fecha_pedido &lt; &apos;2026-05-01&apos;::date
+  ORDER BY fecha_pedido;
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM parcial.v_reporte;
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM parcial.v_reporte;
+                                                                                 QUERY PLAN                                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=14678.69..14678.70 rows=4 width=24) (actual time=103.210..104.591 rows=6033 loops=1)
+   Sort Key: pedidos.fecha_pedido
+   Sort Method: quicksort  Memory: 522kB
+   Buffers: shared hit=4344
+   -&gt;  Seq Scan on pedidos  (cost=0.00..14678.65 rows=4 width=24) (actual time=0.749..100.708 rows=6033 loops=1)
+         Filter: ((fecha_pedido &gt;= &apos;2026-02-01&apos;::date) AND (fecha_pedido &lt; &apos;2026-05-01&apos;::date) AND (estado = &apos;en_transito&apos;::text) AND (lower(ciudad_envio) = &apos;pasto&apos;::text))
+         Rows Removed by Filter: 453967
+         Buffers: shared hit=4344
+ Planning Time: 0.179 ms
+ Execution Time: 105.282 ms
+(10 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM parcial.v_reporte;
+                                                                                 QUERY PLAN                                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=14678.69..14678.70 rows=4 width=24) (actual time=116.258..117.676 rows=6033 loops=1)
+   Sort Key: pedidos.fecha_pedido
+   Sort Method: quicksort  Memory: 522kB
+   Buffers: shared hit=4344
+   -&gt;  Seq Scan on pedidos  (cost=0.00..14678.65 rows=4 width=24) (actual time=1.282..113.387 rows=6033 loops=1)
+         Filter: ((fecha_pedido &gt;= &apos;2026-02-01&apos;::date) AND (fecha_pedido &lt; &apos;2026-05-01&apos;::date) AND (estado = &apos;en_transito&apos;::text) AND (lower(ciudad_envio) = &apos;pasto&apos;::text))
+         Rows Removed by Filter: 453967
+         Buffers: shared hit=4344
+ Planning Time: 0.321 ms
+ Execution Time: 118.368 ms
+(10 rows)
+
+tienda=# SELECT relname, n_live_tup, n_dead_tup, n_mod_since_analyze, last_vacuum, last_autovacuum, last_analyze, last_autoanalyze
+FROM pg_stat_user_tables
+WHERE schemaname = &apos;parcial&apos;;
+    relname    | n_live_tup | n_dead_tup | n_mod_since_analyze | last_vacuum |        last_autovacuum        |         last_analyze          |       last_autoanalyze        
+---------------+------------+------------+---------------------+-------------+-------------------------------+-------------------------------+-------------------------------
+ reporte_luis  |        730 |          0 |                   0 |             |                               |                               | 2026-11-13 19:40:06.225843+00
+ pedidos       |     460000 |          0 |              460000 |             |                               | 2026-11-13 19:38:38.326122+00 | 
+ pagos         |     120229 |       1378 |                2985 |             | 2026-11-13 20:49:06.448098+00 |                               | 2026-11-13 20:49:06.799602+00
+ reporte_jorge |        730 |          0 |                   0 |             |                               |                               | 2026-11-13 19:40:06.230693+00
+ reporte_marta |        730 |          0 |                   0 |             |                               |                               | 2026-11-13 19:40:06.228393+00
+ reporte_ana   |        730 |          0 |                   0 |             |                               |                               | 2026-11-13 19:40:06.22354+00
+ eventos       |     250000 |          0 |                   0 |             | 2026-11-13 19:40:05.315377+00 |                               | 2026-11-13 19:40:05.800777+00
+(7 rows)
+
+tienda=# SELECT c.relname, c.reloptions
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = &apos;parcial&apos; AND c.relkind = &apos;r&apos;;
+    relname    |         reloptions         
+---------------+----------------------------
+ eventos       | 
+ reporte_ana   | 
+ reporte_luis  | 
+ pedidos       | {autovacuum_enabled=false}
+ reporte_marta | 
+ reporte_jorge | 
+ pagos         | 
+(7 rows)
+
+tienda=# ALTER TABLE parcial.pedidos RESET (autovacuum_enabled);
+ANALYZE parcial.pedidos;
+ALTER TABLE
+ANALYZE
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM parcial.v_reporte;
+                                                                                 QUERY PLAN                                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=14694.27..14694.30 rows=14 width=24) (actual time=127.165..128.986 rows=6033 loops=1)
+   Sort Key: pedidos.fecha_pedido
+   Sort Method: quicksort  Memory: 522kB
+   Buffers: shared hit=4344
+   -&gt;  Seq Scan on pedidos  (cost=0.00..14694.00 rows=14 width=24) (actual time=1.174..124.221 rows=6033 loops=1)
+         Filter: ((fecha_pedido &gt;= &apos;2026-02-01&apos;::date) AND (fecha_pedido &lt; &apos;2026-05-01&apos;::date) AND (estado = &apos;en_transito&apos;::text) AND (lower(ciudad_envio) = &apos;pasto&apos;::text))
+         Rows Removed by Filter: 453967
+         Buffers: shared hit=4344
+ Planning:
+   Buffers: shared hit=26
+ Planning Time: 0.559 ms
+ Execution Time: 129.662 ms
+(12 rows)
+
+tienda=# CREATE INDEX idx_pedidos_reporte
+ON parcial.pedidos (fecha_pedido)
+WHERE estado = &apos;en_transito&apos; AND lower(ciudad_envio) = &apos;pasto&apos;;
+CREATE INDEX
+tienda=# ANALYZE parcial.pedidos;
+ANALYZE
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM parcial.v_reporte;
+                                                                                    QUERY PLAN                                                                                     
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=58.62..58.66 rows=14 width=24) (actual time=8.385..12.022 rows=6033 loops=1)
+   Sort Key: pedidos.fecha_pedido
+   Sort Method: quicksort  Memory: 522kB
+   Buffers: shared hit=614 read=7
+   -&gt;  Bitmap Heap Scan on pedidos  (cost=4.43..58.36 rows=14 width=24) (actual time=0.541..5.934 rows=6033 loops=1)
+         Recheck Cond: ((fecha_pedido &gt;= &apos;2026-02-01&apos;::date) AND (fecha_pedido &lt; &apos;2026-05-01&apos;::date) AND (estado = &apos;en_transito&apos;::text) AND (lower(ciudad_envio) = &apos;pasto&apos;::text))
+         Heap Blocks: exact=614
+         Buffers: shared hit=614 read=7
+         -&gt;  Bitmap Index Scan on idx_pedidos_reporte  (cost=0.00..4.42 rows=14 width=0) (actual time=0.422..0.423 rows=6033 loops=1)
+               Index Cond: ((fecha_pedido &gt;= &apos;2026-02-01&apos;::date) AND (fecha_pedido &lt; &apos;2026-05-01&apos;::date))
+               Buffers: shared read=7
+ Planning:
+   Buffers: shared hit=27 read=1 dirtied=4
+ Planning Time: 0.721 ms
+ Execution Time: 12.643 ms
+(15 rows)
+
+tienda=# EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM parcial.v_reporte;
+                                                                                    QUERY PLAN                                                                                     
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=58.62..58.66 rows=14 width=24) (actual time=11.970..15.702 rows=6033 loops=1)
+   Sort Key: pedidos.fecha_pedido
+   Sort Method: quicksort  Memory: 522kB
+   Buffers: shared hit=621
+   -&gt;  Bitmap Heap Scan on pedidos  (cost=4.43..58.36 rows=14 width=24) (actual time=0.592..8.705 rows=6033 loops=1)
+         Recheck Cond: ((fecha_pedido &gt;= &apos;2026-02-01&apos;::date) AND (fecha_pedido &lt; &apos;2026-05-01&apos;::date) AND (estado = &apos;en_transito&apos;::text) AND (lower(ciudad_envio) = &apos;pasto&apos;::text))
+         Heap Blocks: exact=614
+         Buffers: shared hit=621
+         -&gt;  Bitmap Index Scan on idx_pedidos_reporte  (cost=0.00..4.42 rows=14 width=0) (actual time=0.454..0.455 rows=6033 loops=1)
+               Index Cond: ((fecha_pedido &gt;= &apos;2026-02-01&apos;::date) AND (fecha_pedido &lt; &apos;2026-05-01&apos;::date))
+               Buffers: shared hit=7
+ Planning Time: 0.291 ms
+ Execution Time: 16.255 ms
+(13 rows)
+
+tienda=# SELECT pg_size_pretty(pg_relation_size(&apos;parcial.idx_pedidos_reporte&apos;)) AS tamano_indice;
+ tamano_indice 
+---------------
+ 72 kB
+(1 row)
+
+tienda=# CREATE SCHEMA IF NOT EXISTS parcial_archivo;
+CREATE SCHEMA
+tienda=# ALTER TABLE parcial.eventos RENAME TO eventos_old;
+ALTER TABLE
+tienda=# CREATE TABLE parcial.eventos (
+    id_evento bigint,
+    fecha_evento timestamp with time zone NOT NULL,
+    tipo text,
+    id_cliente integer,
+    detalles text
+) PARTITION BY RANGE (fecha_evento);
+CREATE TABLE
+tienda=# CREATE TABLE parcial.eventos_default PARTITION OF parcial.eventos DEFAULT;
+CREATE TABLE
+tienda=# INSERT INTO parcial.eventos SELECT * FROM eventos_old;
+ERROR:  relation &quot;eventos_old&quot; does not exist
+LINE 1: INSERT INTO parcial.eventos SELECT * FROM eventos_old;
+                                                  ^
+tienda=# CREATE TABLE parcial.eventos_default PARTITION OF parcial.eventos DEFAULT;
+ERROR:  relation &quot;eventos_default&quot; already exists
+tienda=# INSERT INTO parcial.eventos SELECT * FROM eventos_old;
+ERROR:  relation &quot;eventos_old&quot; does not exist
+LINE 1: INSERT INTO parcial.eventos SELECT * FROM eventos_old;
+                                                  ^
+tienda=# DROP TABLE IF EXISTS parcial.eventos CASCADE;
+DROP TABLE
+tienda=# CREATE TABLE parcial.eventos (
+    id_evento bigint,
+    fecha_evento timestamp with time zone NOT NULL,
+    tipo text,
+    id_cliente integer,
+    detalles text
+) PARTITION BY RANGE (fecha_evento);
+CREATE TABLE
+tienda=# CREATE TABLE parcial.eventos_default PARTITION OF parcial.eventos DEFAULT;
+CREATE TABLE
+tienda=# INSERT INTO parcial.eventos SELECT * FROM parcial.eventos_old;
+INSERT 0 250000
+tienda=# DROP TABLE parcial.eventos_old;
+DROP TABLE
+tienda=# CREATE OR REPLACE FUNCTION parcial.crear_particion_siguiente()
+RETURNS void AS $$
+DECLARE
+    v_inicio date;
+    v_fin date;
+    v_nombre_tabla text;
+    v_sql text;
+BEGIN
+    -- Calcula el primer día del mes siguiente
+    v_inicio := date_trunc(&apos;month&apos;, CURRENT_DATE + interval &apos;1 month&apos;)::date;
+    v_fin := (v_inicio + interval &apos;1 month&apos;)::date;
+    v_nombre_tabla := &apos;eventos_&apos; || to_char(v_inicio, &apos;YYYY_MM&apos;);
+
+    -- Verifica si ya existe la partición para evitar errores
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = &apos;parcial&apos; AND c.relname = v_nombre_tabla
+    ) THEN
+        v_sql := format(
+            &apos;CREATE TABLE parcial.%I PARTITION OF parcial.eventos FOR VALUES FROM (%L) TO (%L);&apos;,
+            v_nombre_tabla, v_inicio, v_fin
+        );
+        EXECUTE v_sql;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+CREATE FUNCTION
+tienda=# SELECT parcial.crear_particion_siguiente();
+ crear_particion_siguiente 
+---------------------------
+ 
+(1 row)
+
+tienda=# ALTER TABLE parcial.eventos DETACH PARTITION parcial.eventos_2025_09;
+ERROR:  relation &quot;parcial.eventos_2025_09&quot; does not exist
+tienda=# CREATE TEMP TABLE tmp_eventos AS SELECT * FROM parcial.eventos_default;
+SELECT 250000
+tienda=# TRUNCATE parcial.eventos_default;
+TRUNCATE TABLE
+tienda=# DO $$
+DECLARE
+    v_mes date;
+    v_max_mes date := &apos;2026-11-01&apos;;
+    v_nombre text;
+BEGIN
+    SELECT date_trunc(&apos;month&apos;, min(fecha_evento))::date INTO v_mes FROM tmp_eventos;
+    WHILE v_mes &lt;= v_max_mes LOOP
+        v_nombre := &apos;eventos_&apos; || to_char(v_mes, &apos;YYYY_MM&apos;);
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_class c
+            JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = &apos;parcial&apos; AND c.relname = v_nombre
+        ) THEN
+            EXECUTE format(
+                &apos;CREATE TABLE parcial.%I PARTITION OF parcial.eventos FOR VALUES FROM (%L) TO (%L);&apos;,
+                v_nombre, v_mes, (v_mes + interval &apos;1 month&apos;)::date
+            );
+        END IF;
+        v_mes := (v_mes + interval &apos;1 month&apos;)::date;
+    END LOOP;
+END $$;
+DO
+tienda=# INSERT INTO parcial.eventos SELECT * FROM tmp_eventos;
+INSERT 0 250000
+tienda=# DROP TABLE tmp_eventos;
+DROP TABLE
+tienda=# DO $$
+DECLARE
+    v_mes date;
+    v_corte date := &apos;2025-10-01&apos;;
+    v_nombre text;
+BEGIN
+    SELECT date_trunc(&apos;month&apos;, min(fecha_evento))::date INTO v_mes FROM parcial.eventos;
+    WHILE v_mes &lt; v_corte LOOP
+        v_nombre := &apos;eventos_&apos; || to_char(v_mes, &apos;YYYY_MM&apos;);
+        IF EXISTS (
+            SELECT 1 FROM pg_class c
+            JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = &apos;parcial&apos; AND c.relname = v_nombre
+        ) THEN
+            EXECUTE format(&apos;ALTER TABLE parcial.eventos DETACH PARTITION parcial.%I;&apos;, v_nombre);
+            EXECUTE format(&apos;ALTER TABLE parcial.%I SET SCHEMA parcial_archivo;&apos;, v_nombre);
+        END IF;
+        v_mes := (v_mes + interval &apos;1 month&apos;)::date;
+    END LOOP;
+END $$;
+DO
+tienda=# GRANT SELECT ON parcial.eventos TO app_soporte, auditor_externo;
+GRANT
+tienda=# GRANT USAGE ON SCHEMA parcial_archivo TO app_soporte, auditor_externo;
+GRANT
+tienda=# GRANT USAGE ON SCHEMA parcial_archivo TO app_soporte, auditor_externo;
+GRANT
+tienda=# ALTER DEFAULT PRIVILEGES IN SCHEMA parcial_archivo GRANT SELECT ON TABLES TO app_soporte, auditor_externo;
+ALTER DEFAULT PRIVILEGES
+tienda=# \d+ parcial.eventos
+                                              Partitioned table &quot;parcial.eventos&quot;
+    Column    |           Type           | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+--------------+--------------------------+-----------+----------+---------+----------+-------------+--------------+-------------
+ id_evento    | bigint                   |           |          |         | plain    |             |              | 
+ fecha_evento | timestamp with time zone |           | not null |         | plain    |             |              | 
+ tipo         | text                     |           |          |         | extended |             |              | 
+ id_cliente   | integer                  |           |          |         | plain    |             |              | 
+ detalles     | text                     |           |          |         | extended |             |              | 
+Partition key: RANGE (fecha_evento)
+Partitions: parcial.eventos_2025_10 FOR VALUES FROM (&apos;2025-10-01 00:00:00+00&apos;) TO (&apos;2025-11-01 00:00:00+00&apos;),
+            parcial.eventos_2025_11 FOR VALUES FROM (&apos;2025-11-01 00:00:00+00&apos;) TO (&apos;2025-12-01 00:00:00+00&apos;),
+            parcial.eventos_2025_12 FOR VALUES FROM (&apos;2025-12-01 00:00:00+00&apos;) TO (&apos;2026-01-01 00:00:00+00&apos;),
+            parcial.eventos_2026_01 FOR VALUES FROM (&apos;2026-01-01 00:00:00+00&apos;) TO (&apos;2026-02-01 00:00:00+00&apos;),
+            parcial.eventos_2026_02 FOR VALUES FROM (&apos;2026-02-01 00:00:00+00&apos;) TO (&apos;2026-03-01 00:00:00+00&apos;),
+            parcial.eventos_2026_03 FOR VALUES FROM (&apos;2026-03-01 00:00:00+00&apos;) TO (&apos;2026-04-01 00:00:00+00&apos;),
+            parcial.eventos_2026_04 FOR VALUES FROM (&apos;2026-04-01 00:00:00+00&apos;) TO (&apos;2026-05-01 00:00:00+00&apos;),
+            parcial.eventos_2026_05 FOR VALUES FROM (&apos;2026-05-01 00:00:00+00&apos;) TO (&apos;2026-06-01 00:00:00+00&apos;),
+            parcial.eventos_2026_06 FOR VALUES FROM (&apos;2026-06-01 00:00:00+00&apos;) TO (&apos;2026-07-01 00:00:00+00&apos;),
+            parcial.eventos_2026_07 FOR VALUES FROM (&apos;2026-07-01 00:00:00+00&apos;) TO (&apos;2026-08-01 00:00:00+00&apos;),
+            parcial.eventos_2026_08 FOR VALUES FROM (&apos;2026-08-01 00:00:00+00&apos;) TO (&apos;2026-09-01 00:00:00+00&apos;),
+            parcial.eventos_2026_09 FOR VALUES FROM (&apos;2026-09-01 00:00:00+00&apos;) TO (&apos;2026-10-01 00:00:00+00&apos;),
+            parcial.eventos_2026_10 FOR VALUES FROM (&apos;2026-10-01 00:00:00+00&apos;) TO (&apos;2026-11-01 00:00:00+00&apos;),
+            parcial.eventos_2026_11 FOR VALUES FROM (&apos;2026-11-01 00:00:00+00&apos;) TO (&apos;2026-12-01 00:00:00+00&apos;),
+            parcial.eventos_2026_12 FOR VALUES FROM (&apos;2026-12-01 00:00:00+00&apos;) TO (&apos;2027-01-01 00:00:00+00&apos;),
+            parcial.eventos_default DEFAULT
+
+tienda=# \dt parcial_archivo.*
+                   List of relations
+     Schema      |      Name       | Type  |   Owner    
+-----------------+-----------------+-------+------------
+ parcial_archivo | eventos_2024_10 | table | estudiante
+ parcial_archivo | eventos_2024_11 | table | estudiante
+ parcial_archivo | eventos_2024_12 | table | estudiante
+ parcial_archivo | eventos_2025_01 | table | estudiante
+ parcial_archivo | eventos_2025_02 | table | estudiante
+ parcial_archivo | eventos_2025_03 | table | estudiante
+ parcial_archivo | eventos_2025_04 | table | estudiante
+ parcial_archivo | eventos_2025_05 | table | estudiante
+ parcial_archivo | eventos_2025_06 | table | estudiante
+ parcial_archivo | eventos_2025_07 | table | estudiante
+ parcial_archivo | eventos_2025_08 | table | estudiante
+ parcial_archivo | eventos_2025_09 | table | estudiante
+(12 rows)
+
+tienda=# SELECT count(*) AS en_linea FROM parcial.eventos;
+ en_linea 
+----------
+   134035
+(1 row)
+
+tienda=# SELECT count(*) AS en_default FROM parcial.eventos_default;
+ en_default 
+------------
+          0
+(1 row)
+
+tienda=# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose stop postgres
+[+] stop 1/1
+ <font color="#26A269">✔</font> Container bd_u3_postgres <font color="#26A269">Stopped</font>                                                                                                                                                         <font color="#12488B">0.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose up -d mongo1 mongo2 mongo3
+[+] up 3/3
+ <font color="#26A269">✔</font> Container bd_u3_mongo2 <font color="#26A269">Running</font>                                                                                                                                                           <font color="#12488B">0.0s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo3 <font color="#26A269">Running</font>                                                                                                                                                           <font color="#12488B">0.0s</font>
+ <font color="#26A269">✔</font> Container bd_u3_mongo1 <font color="#26A269">Running</font>                                                                                                                                                           <font color="#12488B">0.0s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 mongosh --port 27018
+Current Mongosh Log ID:  6af78597298a31196d3b7d91
+Connecting to:      <font color="#26A269"><b>mongodb://127.0.0.1:27018/?directConnection=true&amp;serverSelectionTimeoutMS=2000&amp;appName=mongosh+2.12.0</b></font>
+MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27018
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; docker compose exec mongo2 mongosh --quiet --<font color="#2AA1B3">eval</font> <font color="#26A269">&quot;rs.hello().primary&quot;</font>
+Uncaught:
+<font color="#C01C28"><b>SyntaxError</b></font>: Missing semicolon. (1:6)
+
+<font color="#C01C28"><b>&gt;</b></font><font color="#5E5C64"> 1 |</font> docker compose exec mongo2 mongosh <font color="#A2734C">--</font>quiet <font color="#A2734C">--</font>eval <font color="#26A269">&quot;rs.hello().primary&quot;</font>
+ <font color="#5E5C64">   |</font>       <font color="#C01C28"><b>^</b></font>
+ <font color="#5E5C64"> 2 |</font>
+
+rs0 [primary] tienda&gt; \q
+Uncaught:
+<font color="#C01C28"><b>SyntaxError</b></font>: Expecting Unicode escape sequence \uXXXX. (1:1)
+
+<font color="#C01C28"><b>&gt;</b></font><font color="#5E5C64"> 1 |</font> <span style="background-color:#C01C28"><font color="#D0CFCC"><b>\</b></font></span>q
+ <font color="#5E5C64">   |</font>  <font color="#C01C28"><b>^</b></font>
+ <font color="#5E5C64"> 2 |</font>
+
+rs0 [primary] tienda&gt; 
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+rs0 [primary] tienda&gt; 
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo2 mongosh --quiet --eval &quot;rs.hello().primary&quot;
+mongo3:27017
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh directa
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [direct: secondary] tienda&gt; 
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+rs0 [direct: secondary] tienda&gt; 
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; rs.hello().primary
+| 
+| use parcial
+| 
+| <font color="#2AA1B3">for</font> (<font color="#2AA1B3">let</font> i = <font color="#A2734C">1</font>; i &lt;= <font color="#A2734C">57</font>; i++) {
+|   db.pedidos_rs.insertOne(
+|     {
+|       <font color="#A2734C">_id</font>: i,
+|       <font color="#A2734C">codigo</font>: <font color="#26A269">&quot;55296&quot;</font>,
+|       fase: <font color="#26A269">&quot;antes&quot;</font>,
+|       total: <font color="#A2734C">10000</font> + i * <font color="#A2734C">100</font>,
+|       <font color="#A2734C">ts</font>: <font color="#2AA1B3">new</font> <font color="#2AA1B3">Date</font>()
+|     },
+|     { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#26A269">&quot;majority&quot;</font> } }
+|   );
+| }
+| 
+| db.pedidos_rs.countDocuments({ <font color="#A2734C">fase</font>: <font color="#26A269">&quot;antes&quot;</font> })
+| 
+| .exit
+Uncaught:
+<font color="#C01C28"><b>SyntaxError</b></font>: Missing semicolon. (3:3)
+
+ <font color="#5E5C64"> 1 |</font> rs<font color="#A2734C">.</font>hello()<font color="#A2734C">.</font>primary
+ <font color="#5E5C64"> 2 |</font>
+<font color="#C01C28"><b>&gt;</b></font><font color="#5E5C64"> 3 |</font> use parcial
+ <font color="#5E5C64">   |</font>    <font color="#C01C28"><b>^</b></font>
+ <font color="#5E5C64"> 4 |</font>
+ <font color="#5E5C64"> 5 |</font> <font color="#2AA1B3">for</font> (<font color="#2AA1B3">let</font> i <font color="#A2734C">=</font> <font color="#A347BA">1</font><font color="#A2734C">;</font> i <font color="#A2734C">&lt;=</font> <font color="#A347BA">57</font><font color="#A2734C">;</font> i<font color="#A2734C">++</font>) {
+ <font color="#5E5C64"> 6 |</font>   db<font color="#A2734C">.</font>pedidos_rs<font color="#A2734C">.</font>insertOne(
+
+rs0 [primary] tienda&gt; rs.hello().primary
+mongo3:27017
+rs0 [primary] tienda&gt; use parcial
+switched to db parcial
+rs0 [primary] parcial&gt; <font color="#2AA1B3">for</font> (<font color="#2AA1B3">let</font> i = <font color="#A2734C">1</font>; i &lt;= <font color="#A2734C">57</font>; i++) {
+|   db.pedidos_rs.insertOne(
+|     {
+|       <font color="#A2734C">_id</font>: i,
+|       <font color="#A2734C">codigo</font>: <font color="#26A269">&quot;55296&quot;</font>,
+|       fase: <font color="#26A269">&quot;antes&quot;</font>,
+|       total: <font color="#A2734C">10000</font> + i * <font color="#A2734C">100</font>,
+|       <font color="#A2734C">ts</font>: <font color="#2AA1B3">new</font> <font color="#2AA1B3">Date</font>()
+|     },
+|     { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#26A269">&quot;majority&quot;</font> } }
+|   );
+| }
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">57</font> }
+rs0 [primary] parcial&gt; db.pedidos_rs.countDocuments({ <font color="#A2734C">fase</font>: <font color="#26A269">&quot;antes&quot;</font> })
+<font color="#A2734C">57</font>
+rs0 [primary] parcial&gt; .exit
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ t0=$(date +%s.%N)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose kill mongo3
+[+] kill 1/1
+ <font color="#26A269">✔</font> Container bd_u3_mongo3 <font color="#26A269">Killed</font>                                                                                                                                                            <font color="#12488B">0.3s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ t0=$(date +%s.%N)
+docker compose kill mongo3
+while p=$(docker compose exec -T mongo1 mongosh --quiet --eval &quot;rs.hello().primary&quot; 2&gt;/dev/null); [ -z &quot;$p&quot; ] || [ &quot;$p&quot; = &quot;mongo3:27017&quot; ]; do
+  sleep 0.2
+done
+t1=$(date +%s.%N)
+echo &quot;Nuevo primario: $p | Tiempo de eleccion: $(awk &quot;BEGIN {print $t1 - $t0}&quot;) segundos&quot;
+No container to kill
+Nuevo primario: mongo2:27017 | Tiempo de eleccion: 1.6686 segundos
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; use parcial
+switched to db parcial
+rs0 [primary] parcial&gt; <font color="#2AA1B3">for</font> (<font color="#2AA1B3">let</font> i = <font color="#A2734C">58</font>; i &lt;= <font color="#A2734C">73</font>; i++) {
+|   db.pedidos_rs.insertOne(
+|     {
+|       <font color="#A2734C">_id</font>: i,
+|       <font color="#A2734C">codigo</font>: <font color="#26A269">&quot;55296&quot;</font>,
+|       fase: <font color="#26A269">&quot;despues&quot;</font>,
+|       total: <font color="#A2734C">10000</font> + i * <font color="#A2734C">100</font>,
+|       <font color="#A2734C">ts</font>: <font color="#2AA1B3">new</font> <font color="#2AA1B3">Date</font>()
+|     },
+|     { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#26A269">&quot;majority&quot;</font> } }
+|   );
+| }
+{ acknowledged: <font color="#A2734C">true</font>, insertedId: <font color="#A2734C">73</font> }
+rs0 [primary] parcial&gt; db.pedidos_rs.insertOne(
+|   {
+|     <font color="#A2734C">_id</font>: <font color="#26A269">&quot;prueba_w3&quot;</font>,
+|     codigo: <font color="#26A269">&quot;55296&quot;</font>,
+|     fase: <font color="#26A269">&quot;prueba&quot;</font>,
+|     total: <font color="#A2734C">99999</font>,
+|     <font color="#A2734C">ts</font>: <font color="#2AA1B3">new</font> <font color="#2AA1B3">Date</font>()
+|   },
+|   { <font color="#A2734C">writeConcern</font>: { <font color="#A2734C">w</font>: <font color="#A2734C">3</font>, <font color="#A2734C">wtimeout</font>: <font color="#A2734C">5000</font> } }
+| )
+Uncaught:
+<font color="#C01C28"><b>MongoWriteConcernError[WriteConcernFailed]</b></font>: waiting for replication timed out
+<font color="#A2734C">Additional information</font>: {
+  wtimeout: <font color="#A2734C">true</font>,
+  writeConcern: { w: <font color="#A2734C">3</font>, wtimeout: <font color="#A2734C">5000</font>, provenance: <font color="#26A269">&apos;clientSupplied&apos;</font> }
+}
+<font color="#A2734C">Result</font>: {
+  n: <font color="#A2734C">1</font>,
+  electionId: ObjectId(<font color="#26A269">&apos;7fffffff0000000000000014&apos;</font>),
+  opTime: { ts: Timestamp({ t: <font color="#A2734C">1794606815</font>, i: <font color="#A2734C">1</font> }), t: <font color="#A2734C">20</font> },
+  writeConcernError: {
+    code: <font color="#A2734C">64</font>,
+    codeName: <font color="#26A269">&apos;WriteConcernFailed&apos;</font>,
+    errmsg: <font color="#26A269">&apos;waiting for replication timed out&apos;</font>,
+    errInfo: {
+      wtimeout: <font color="#A2734C">true</font>,
+      writeConcern: { w: <font color="#A2734C">3</font>, wtimeout: <font color="#A2734C">5000</font>, provenance: <font color="#26A269">&apos;clientSupplied&apos;</font> }
+    }
+  },
+  ok: <font color="#A2734C">1</font>,
+  <font color="#26A269">&apos;$clusterTime&apos;</font>: {
+    clusterTime: Timestamp({ t: <font color="#A2734C">1794606815</font>, i: <font color="#A2734C">1</font> }),
+    signature: {
+      hash: Binary.createFromBase64(<font color="#26A269">&apos;AAAAAAAAAAAAAAAAAAAAAAAAAAA=&apos;</font>, <font color="#A2734C">0</font>),
+      keyId: <font color="#A2734C">0</font>
+    }
+  },
+  operationTime: Timestamp({ t: <font color="#A2734C">1794606815</font>, i: <font color="#A2734C">1</font> })
+}
+rs0 [primary] parcial&gt; db.pedidos_rs.findOne({ <font color="#A2734C">_id</font>: <font color="#26A269">&quot;prueba_w3&quot;</font> })
+{
+  _id: <font color="#26A269">&apos;prueba_w3&apos;</font>,
+  codigo: <font color="#26A269">&apos;55296&apos;</font>,
+  fase: <font color="#26A269">&apos;prueba&apos;</font>,
+  total: <font color="#A2734C">99999</font>,
+  ts: ISODate(&apos;2026-11-13T21:53:35.598Z&apos;)
+}
+rs0 [primary] parcial&gt; .exit
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose start mongo3
+[+] start 1/1
+ <font color="#26A269">✔</font> Container bd_u3_mongo3 <font color="#26A269">Started</font>                                                                                                                                                           <font color="#12488B">0.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo3 bash /scripts/consola.sh directa
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [direct: secondary] tienda&gt; docker compose exec mongo3 bash /scripts/consola.sh directa
+Uncaught:
+<font color="#C01C28"><b>SyntaxError</b></font>: Missing semicolon. (1:6)
+
+<font color="#C01C28"><b>&gt;</b></font><font color="#5E5C64"> 1 |</font> docker compose exec mongo3 bash <font color="#A2734C">/</font>scripts<font color="#A2734C">/</font>consola<font color="#A2734C">.</font>sh directa
+ <font color="#5E5C64">   |</font>       <font color="#C01C28"><b>^</b></font>
+ <font color="#5E5C64"> 2 |</font>
+
+rs0 [direct: secondary] tienda&gt; db.getMongo().setReadPref(<font color="#26A269">&quot;secondaryPreferred&quot;</font>)
+
+rs0 [direct: secondary] tienda&gt; use parcial
+switched to db parcial
+rs0 [direct: secondary] parcial&gt; db.pedidos_rs.countDocuments({ <font color="#A2734C">fase</font>: { <font color="#A2734C">$in</font>: [<font color="#26A269">&quot;antes&quot;</font>, <font color="#26A269">&quot;despues&quot;</font>] } })
+<font color="#A2734C">73</font>
+rs0 [direct: secondary] parcial&gt; db.pedidos_rs.countDocuments()
+<font color="#A2734C">74</font>
+rs0 [direct: secondary] parcial&gt; .exit
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 cat /scripts/p5_firma_mongo.js
+cat: /scripts/p5_firma_mongo.js: No such file or directory
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 cat /sql/p5_firma_mongo.js
+cat: /sql/p5_firma_mongo.js: No such file or directory
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 cat sql/p5_firma_mongo.js
+cat: sql/p5_firma_mongo.js: No such file or directory
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 cat ./sql/p5_firma_mongo.js
+cat: ./sql/p5_firma_mongo.js: No such file or directory
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ cat sql/p5_firma_mongo.js
+// Parcial ABD 2026-2 - Firma de MongoDB (Ticket 5)
+// Pegue esta línea en la consola del grupo (consola.sh), cambiando SU_CODIGO:
+(function(c){const d=db.getSiblingDB(&apos;parcial&apos;).pedidos_rs;const s=rs.status();const p=s.members.find(m=&gt;m.stateStr===&apos;PRIMARY&apos;);const ids=d.find({codigo:c},{_id:1}).sort({_id:1}).toArray().map(x=&gt;String(x._id)).join(&apos;,&apos;);const h=require(&apos;crypto&apos;).createHash(&apos;md5&apos;).update(c+&apos;|&apos;+ids).digest(&apos;hex&apos;).slice(0,12);print([&apos;FIRMA_MONGO&apos;,c,&apos;antes=&apos;+d.countDocuments({codigo:c,fase:&apos;antes&apos;}),&apos;despues=&apos;+d.countDocuments({codigo:c,fase:&apos;despues&apos;}),&apos;primario=&apos;+(p?p.name:&apos;ninguno&apos;),&apos;term=&apos;+s.term,s.members.map(m=&gt;m.name.split(&apos;:&apos;)[0]+&apos;=&apos;+m.stateStr).join(&apos;,&apos;),h].join(&apos;|&apos;));})(&apos;SU_CODIGO&apos;)
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec mongo1 bash /scripts/consola.sh
+Funciones disponibles: estado(), retrasar(nodo, segundos), quitarRetraso(nodo), resumen(cursor)
+rs0 [primary] tienda&gt; (<font color="#2AA1B3">function</font>(c){<font color="#2AA1B3">const</font> d=db.getSiblingDB(<font color="#26A269">&apos;parcial&apos;</font>).pedidos_rs;<font color="#2AA1B3">const</font> s=rs.status();<font color="#2AA1B3">const</font> p=s.members.find(m=&gt;m.stateStr===<font color="#26A269">&apos;PRIMARY&apos;</font>);<font color="#2AA1B3">const</font> ids=d.find({<font color="#A2734C">codigo</font>:c},{<font color="#A2734C">_id</font>:<font color="#A2734C">1</font>}).sort({<font color="#A2734C">_id</font>:<font color="#A2734C">1</font>}).toArray().map(x=&gt;<font color="#2AA1B3">String</font>(x._id)).join(<font color="#26A269">&apos;,&apos;</font>);<font color="#2AA1B3">const</font> h=<font color="#2AA1B3">require</font>(<font color="#26A269">&apos;crypto&apos;</font>).createHash(<font color="#26A269">&apos;md5&apos;</font>).update(c+<font color="#26A269">&apos;|&apos;</font>+ids).digest(<font color="#26A269">&apos;hex&apos;</font>).slice(<font color="#A2734C">0</font>,<font color="#A2734C">12</font>);print([<font color="#26A269">&apos;FIRMA_MONGO&apos;</font>,c,<font color="#26A269">&apos;antes=&apos;</font>+d.countDocuments({co<font color="#A2734C">codigo</font>:c,<font color="#A2734C">fase</font>:<font color="#26A269">&apos;antes&apos;</font>}),<font color="#26A269">&apos;despues=&apos;</font>+d.countDocuments({<font color="#A2734C">codigo</font>:c,<font color="#A2734C">fase</font>:<font color="#26A269">&apos;despues&apos;</font>}),<font color="#26A269">&apos;primario=&apos;</font>+(p?p.name:<font color="#26A269">&apos;ninguno&apos;</font>),<font color="#26A269">&apos;term=&apos;</font>+s.term,s.members.map(m=&gt;m.name.split(<font color="#26A269">&apos;:&apos;</font>)[<font color="#A2734C">0</font>]+<font color="#26A269">&apos;=&apos;</font>+m.stateStr).join(<font color="#26A269">&apos;,&apos;</font>),hrs0 [primary] tienda&gt; (<font color="#2AA1B3">function</font>(c){<font color="#2AA1B3">const</font> d=db.getSiblingDB(<font color="#26A269">&apos;parcial&apos;</font>).pedidos_rs;<font color="#2AA1B3">const</font> s=rs.status();<font color="#2AA1B3">const</font> p=s.members.find(m=&gt;m.stateStr===<font color="#26A269">&apos;PRIMARY&apos;</font>);<font color="#2AA1B3">const</font> ids=d.find({<font color="#A2734C">codigo</font>:c},{<font color="#A2734C">_id</font>:<font color="#A2734C">1</font>}).sort({<font color="#A2734C">_id</font>:<font color="#A2734C">1</font>}).toArray().map(x=&gt;<font color="#2AA1B3">String</font>(x._id)).join(<font color="#26A269">&apos;,&apos;</font>);<font color="#2AA1B3">const</font> h=<font color="#2AA1B3">require</font>(<font color="#26A269">&apos;crypto&apos;</font>).createHash(<font color="#26A269">&apos;md5&apos;</font>).update(c+<font color="#26A269">&apos;|&apos;</font>+ids).digest(<font color="#26A269">&apos;hex&apos;</font>).slice(<font color="#A2734C">0</font>,<font color="#A2734C">12</font>);print([<font color="#26A269">&apos;FIRMA_MONGO&apos;</font>,c,<font color="#26A269">&apos;antes=&apos;</font>+d.countDocuments({<font color="#A2734C">codigo</font>:c,<font color="#A2734C">fase</font>:<font color="#26A269">&apos;antes&apos;</font>}),<font color="#26A269">&apos;despues=&apos;</font>+d.countDocuments({<font color="#A2734C">codigo</font>:c,<font color="#A2734C">fase</font>:<font color="#26A269">&apos;despues&apos;</font>}),<font color="#26A269">&apos;primario=&apos;</font>+(p?p.name:<font color="#26A269">&apos;ninguno&apos;</font>),<font color="#26A269">&apos;term=&apos;</font>+s.term,s.members.map(m=&gt;m.name.split(<font color="#26A269">&apos;:&apos;</font>)[<font color="#A2734C">0</font>]+<font color="#26A269">&apos;=&apos;</font>+m.stateStr).join(<font color="#26A269">&apos;,&apos;</font>),h].join(<font color="#26A269">&apos;|&apos;</font>));})(<font color="#26A269">&apos;55296&apos;</font>)
+FIRMA_MONGO|55296|antes=57|despues=16|primario=mongo2:27017|term=20|mongo1=SECONDARY,mongo2=PRIMARY,mongo3=SECONDARY|6442994b23b3
+
+rs0 [primary] tienda&gt; docker compose start postgres
+Uncaught:
+<font color="#C01C28"><b>SyntaxError</b></font>: Missing semicolon. (1:6)
+
+<font color="#C01C28"><b>&gt;</b></font><font color="#5E5C64"> 1 |</font> docker compose start postgres
+ <font color="#5E5C64">   |</font>       <font color="#C01C28"><b>^</b></font>
+ <font color="#5E5C64"> 2 |</font>
+
+rs0 [primary] tienda&gt; \q
+Uncaught:
+<font color="#C01C28"><b>SyntaxError</b></font>: Expecting Unicode escape sequence \uXXXX. (1:1)
+
+<font color="#C01C28"><b>&gt;</b></font><font color="#5E5C64"> 1 |</font> <span style="background-color:#C01C28"><font color="#D0CFCC"><b>\</b></font></span>q
+ <font color="#5E5C64">   |</font>  <font color="#C01C28"><b>^</b></font>
+ <font color="#5E5C64"> 2 |</font>
+
+rs0 [primary] tienda&gt; .exit
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose start postgres
+[+] start 1/1
+ <font color="#26A269">✔</font> Container bd_u3_postgres <font color="#26A269">Started</font>                                                                                                                                                         <font color="#12488B">0.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/p9_firma.sql
+PARAMETROS|55296|ref=2026-11|ciudad=Pasto|estado=en_transito|ventana=2026-02-01..2026-05-01|rol_excedido=app_logistica|excontratista=contratista_jorge|incidente=efectivo,2026-03,11:00|pagos_nuevos=229|retencion=13|mongo=57+16
+BITACORA|semillas=1|codigos=55296|incidente=2026-11-13 21:01:38|ultima_semilla=2026-11-13 19:39:15
+MEDIDA|T1|excedido=app_logistica|privilegios_extra=ninguno|createrole=false|log_all=0|legitimos_faltantes=0
+MEDIDA|T1|excontratista=contratista_jorge|rol_existe=0|dueno_reporte_jorge=estudiante|otros_contratistas_ok=3
+MEDIDA|T1|auditor_externo=login=t|super=f|lee=parcial.pedidos:si,parcial.eventos:si|pagos=id_pago:si,id_pedido:si,metodo:si,valor:si,fecha_pago:si,documento_cliente:no,tarjeta_ultimos4:no|tablas_con_escritura=0
+MEDIDA|T2|pagos=120229|distintos=120229|originales=120000|nuevos=229|huella=13ba4c91f7
+MEDIDA|T3|seq_scan=0|filas_descartadas=0|paginas=624|ms=25.1|analyze_despues_semilla=si
+MEDIDA|T3|indices=idx_pedidos_reporte=btree (fecha_pedido) WHERE ((estado = &apos;en_transito&apos;::text) AND (lower(ciudad_envio) = &apos;pasto&apos;::text)) ; pedidos_pkey=btree (id_pedido)
+MEDIDA|T4|tipo=p|estrategia=r|particiones=16|default=1|siguiente(2026-12)=eventos_2026_12
+MEDIDA|T4|filas_en_linea=134035|filas_archivo=115965|funcion=1|job=sin_pg_cron
+FIRMA|55296|7694757824668659748|2026-11-13 22:03:18|45495ec9573f7f7d
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ systemctl stop docker docker.socket
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase/modulo_bd_u1</b></font>$ 
+</pre>

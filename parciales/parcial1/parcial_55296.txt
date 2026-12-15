@@ -1,0 +1,85 @@
+PARAMETROS|55296|ref=2026-11|ciudad=Pasto|estado=en_transito|ventana=2026-02-01..2026-05-01|rol_excedido=app_logistica|excontratista=contratista_jorge|incidente=efectivo,2026-03,11:00|pagos_nuevos=229|retencion=13|mongo=57+16
+
+Ticket 1. Seguridad: "La revisoría encontró permisos de más"
+-----------
+Diagnostico: R/ El atributo sobrante es "Create role" en el rol app_logistica, y sus privilegios sobrantesson update, delete y truncate sobre la tabla pagos.
+------------------
+Eliminar el contratista:
+
+ERROR:  role "contratista_jorge" cannot be dropped because some objects depend on it
+DETAIL:  privileges for schema parcial
+privileges for table parcial.pedidos
+owner of table parcial.reporte_jorge
+
+El error aparece porque se trata de eliminar un rol el cual creo una tabla, la tabla pedidos, ademas, el error sale porque trate de eliminar el rol sin reasignar un nuevo dueño para la tabla pedidos.
+-------
+Preguntas. (a) ¿Por qué con el rol excedido conviene REVOKE y con el excontratista DROP ROLE?: R/ Porque el analista sigue en la empresa, ademas de que debe poder seguir analizando datos, por eso un revoke simplemenete para quitar ciertos privilegios excedidos. Con el excontratista, es mejor un Drop role, debido a que ya no pertenece a la empresa asi que es una puerta trasera para posibles perdidas de datos, mejor eliminarlo de raiz para no permitirle siquiera un log in.
+¿Qué tuvo que hacer antes del DROP ROLE y por qué?: R/ Luego de que obtuve un error, me di cuenta que debia cambiar de dueño las tablas creadas por el contratista a un rol que aun siga vigente, en este caso, estudiante.
+
+(b) ¿Dónde quedan registradas las sentencias del rol auditado y qué debe tener log_line_prefix para saber quién las ejecutó?: R/ Los logs quedan registrados en el sistema de logs de docker  y el log prefix debe tener un parametro si mal no recuerdo es "%u", el cual registra el usuario que ejecuto la accion.
+
+--------------
+
+
+Ticket 2. Respaldo y recuperación: "Un script va a borrar pagos”
+
+Diagnóstico. Determine cuántos pagos se perdieron y qué tienen en común: R/ Se perdieron 1378 pagos y estos tenian en comun 2 condiciones, eran pagos en efectivos y tenian una fecha dentro del rango del primero de marzo al 31 de marzo.
+
+pg_restore --clean como en la Clase 3, no cumple el objetivo: explique por qué> R/ Porque pg_restore --clean hace un drop de las tablas registradas en el backup y recrea todas estas desde cero con los datos guardados en el backup, por ello no es que el pg_restore --clean simplemente agregue datos, por tanto, si se ejecuta
+
+Preguntas. (a) Si el único respaldo fuera el nocturno de las 02:00, ¿cuál habría sido el RPO de este incidente? ¿Qué datos se habrían perdido para siempre? ¿Cuál fue su RTO real?: R/ Como el incidente ocurrió a las 11:00 (según los parámetros del escenario) y el último respaldo era de las 02:00, el RPO habría sido de 9 horas. Se habrían perdido para siempre todas las transacciones registradas en esa ventana entre las 02:00 y las 11:00, es decir, los 229 pagos nuevos posteriores al backup (porque el respaldo solo tenía la foto hasta las 02:00). Mi RTO real, medido con el comando time durante la ejecución de la recuperación, fue de 5.611 segundos (0m5.611s).
+
+(b) ¿Por qué la réplica de streaming de la Clase 4 no lo habría protegido? ¿Qué mecanismo de PostgreSQL reduce el RPO a minutos ante un error humano como este?: R/ La réplica de streaming no protege porque replica los cambios del WAL en tiempo real; apenas se ejecutó el borrado accidental en el nodo primario, la réplica aplicó exactamente la misma instrucción y también eliminó los 1.378 registros (da alta disponibilidad ante caída de hardware, no ante errores humanos). El mecanismo que reduce el RPO a minutos o segundos es PITR (Point-In-Time Recovery), combinando un respaldo base (pg_basebackup) con el archivado continuo de segmentos WAL (archive_mode = on y archive_command), lo que permite restaurar la base hasta un instante exacto justo antes del incidente usando recovery_target_time.
+
+----------------------------
+Ticket 3. Rendimiento: "El reporte de logística está lento"
+
+| Medida                        | Antes                          | Después   |
+| :---                          | :---                           | :---      |
+| Tiempo de ejecución           | 118.368 ms                     | 16.255 ms |
+| Operación principal del plan  | Seq Scan on pedidos (con Sort) | Bitmap Heap Scan / Bitmap Index Scan on idx_pedidos_reporte (con Sort) |
+| Filas estimadas / reales      | 4 / 6033                       | 14 / 6033 |
+| Páginas leídas (hit + read)   | 4344 (4344 hit + 0 read)       | 621 (621 hit + 0 read) |
+| Filas descartadas por filtro  | 453967                         |  0 |
+| Tamaño del índice             | N/A                            | 72 kB   |
+
+----------------
+
+Ticket 4. Escalabilidad y automatización: "La tabla de eventos no para de crecer"
+
+Preguntas. (a) ¿Qué pasa el primer día del mes siguiente si el job no se ejecutó y no existiera la partición DEFAULT? Con la DEFAULT, ¿qué problema aparece después, cuando por fin intente crear la partición de ese mes?: R/ Si no existe la partición DEFAULT, PostgreSQL rechaza inmediatamente cualquier INSERT de ese mes con un error de enrutamiento porque no encuentra dónde guardar la fila, haciendo fallar la aplicación. Si existe la partición DEFAULT, los datos nuevos se guardan ahí sin error, pero cuando después intentes crear la partición de ese mes, PostgreSQL lanza un error y bloquea la creación porque ya existen registros dentro de la DEFAULT que pertenecen al rango de la nueva partición (obligándote a sacarlos manualmente de la DEFAULT antes de crearla).
+
+(b) Compare archivar con DETACH contra borrar con DELETE ... WHERE fecha_evento < corte: tiempo, bloqueos y espacio.: R/ Con DETACH el tiempo es casi instantáneo (milisegundos, ya que solo modifica metadatos del catálogo), los bloqueos son mínimos y muy breves, y el espacio en disco se mantiene limpio y reutilizable sin generar bloat ni saturar el WAL. En cambio, con DELETE el tiempo es mucho más lento al procesar miles de filas una por una, genera bloqueos prolongados y alto consumo de WAL, y no libera espacio en disco de inmediato porque deja tuplas muertas (bloat) que obligan a ejecutar VACUUM después.
+
+
+----------
+Ticket 5. Alta disponibilidad en MongoDB: "Se cayó el primario"
+
+Error en mongo:
+
+Uncaught:
+MongoWriteConcernError[WriteConcernFailed]: waiting for replication timed out
+Additional information: {
+  wtimeout: true,
+  writeConcern: { w: 3, wtimeout: 5000, provenance: 'clientSupplied' }
+}
+
+----
+
+Preguntas. (a) ¿Por qué w: "majority" funcionó con un nodo caído y w: 3 no? ¿El documento de w: 3 existe? ¿Qué significa entonces que la escritura "falló"?: R/ Porque w: "majority" solo pide confirmación de la mayoría de los nodos del replica set (2 de 3), así que con mongo3 caído igual se cumple el quórum entre mongo1 y mongo2. En cambio, w: 3 exige confirmación de los 3 nodos, y como uno estaba apagado nunca llegó el tercer acuse y saltó el timeout. El documento prueba_w3 sí existe y quedó guardado en el primario; que la escritura haya "fallado" significa que no se cumplió el nivel de durabilidad exigido (write concern) dentro del tiempo límite, no que el primario no lo haya escrito.
+
+(b) Con tres nodos, ¿cuántos pueden caerse sin que la tienda deje de escribir?: R/ Solo se puede caer 1 nodo. Si se caen 2 nodos solo queda 1 vivo, no se alcanza la mayoría (quórum de 2) y el nodo restante pasa a modo lectura sin poder aceptar escrituras.
+
+FIRMA_MONGO|55296|antes=57|despues=16|primario=mongo2:27017|term=20|mongo1=SECONDARY,mongo2=PRIMARY,mongo3=SECONDARY|6442994b23b3
+
+PARAMETROS|55296|ref=2026-11|ciudad=Pasto|estado=en_transito|ventana=2026-02-01..2026-05-01|rol_excedido=app_logistica|excontratista=contratista_jorge|incidente=efectivo,2026-03,11:00|pagos_nuevos=229|retencion=13|mongo=57+16
+BITACORA|semillas=1|codigos=55296|incidente=2026-11-13 21:01:38|ultima_semilla=2026-11-13 19:39:15
+MEDIDA|T1|excedido=app_logistica|privilegios_extra=ninguno|createrole=false|log_all=0|legitimos_faltantes=0
+MEDIDA|T1|excontratista=contratista_jorge|rol_existe=0|dueno_reporte_jorge=estudiante|otros_contratistas_ok=3
+MEDIDA|T1|auditor_externo=login=t|super=f|lee=parcial.pedidos:si,parcial.eventos:si|pagos=id_pago:si,id_pedido:si,metodo:si,valor:si,fecha_pago:si,documento_cliente:no,tarjeta_ultimos4:no|tablas_con_escritura=0
+MEDIDA|T2|pagos=120229|distintos=120229|originales=120000|nuevos=229|huella=13ba4c91f7
+MEDIDA|T3|seq_scan=0|filas_descartadas=0|paginas=624|ms=25.1|analyze_despues_semilla=si
+MEDIDA|T3|indices=idx_pedidos_reporte=btree (fecha_pedido) WHERE ((estado = 'en_transito'::text) AND (lower(ciudad_envio) = 'pasto'::text)) ; pedidos_pkey=btree (id_pedido)
+MEDIDA|T4|tipo=p|estrategia=r|particiones=16|default=1|siguiente(2026-12)=eventos_2026_12
+MEDIDA|T4|filas_en_linea=134035|filas_archivo=115965|funcion=1|job=sin_pg_cron
+FIRMA|55296|7694757824668659748|2026-11-13 22:03:18|45495ec9573f7f7d

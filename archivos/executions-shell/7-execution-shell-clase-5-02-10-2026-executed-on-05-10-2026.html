@@ -1,0 +1,531 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker copose pss
+docker: unknown command: docker copose
+
+Run &apos;docker --help&apos; for more information
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose ps
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ systemctl start docker docker.socket
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose up -d
+[+] up 2/2
+ <font color="#26A269">✔</font> Network modulo_bd_u1_default <font color="#26A269">Created</font>                                                                                                           <font color="#12488B">0.1s</font>
+ <font color="#26A269">✔</font> Container bd_modulo_pg       <font color="#26A269">Started</font>                                                                                                           <font color="#12488B">1.0s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose ps\
+&gt; ;
+NAME           IMAGE         COMMAND                  SERVICE    CREATED         STATUS         PORTS
+bd_modulo_pg   postgres:16   &quot;docker-entrypoint.s…&quot;   postgres   8 seconds ago   Up 7 seconds   0.0.0.0:5432-&gt;5432/tcp, [::]:5432-&gt;5432/tcp
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# SELECT pg_ls_dir(&apos;/datos&apos;);
+     pg_ls_dir      
+--------------------
+ productos.csv
+ resenas.csv
+ detalle_pedido.csv
+ clientes.csv
+ pedidos.csv
+(5 rows)
+
+tienda=# \i /sql/01_esquema_tienda.sql
+psql:/sql/01_esquema_tienda.sql:8: NOTICE:  schema &quot;tienda&quot; does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMENT
+tienda=# COPY tienda.clientes FROM &apos;/datos/clientes.csv&apos; WITH (FORMAT csv, HEADER true);
+ERROR:  null value in column &quot;email&quot; of relation &quot;clientes&quot; violates not-null constraint
+DETAIL:  Failing row contains (131, Juliana Vargas, null, medellín, 1982-11-12, 2025-04-29).
+CONTEXT:  COPY clientes, line 8: &quot;131,Juliana Vargas,,medellín,1982-11-12,2025-04-29&quot;
+tienda=# select count(*) form tienda.clientes;
+ERROR:  syntax error at or near &quot;tienda&quot;
+LINE 1: select count(*) form tienda.clientes;
+                             ^
+tienda=# select count(*) from tienda.clientes;
+ count 
+-------
+     0
+(1 row)
+
+tienda=# \i /sql/02_staging.sql
+psql:/sql/02_staging.sql:9: NOTICE:  schema &quot;staging&quot; does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 513
+COPY 90
+COPY 4476
+COPY 8813
+COPY 1487
+     tabla      | filas 
+----------------+-------
+ clientes       |   513
+ productos      |    90
+ pedidos        |  4476
+ detalle_pedido |  8813
+ resenas        |  1487
+(5 rows)
+
+tienda=# SELECT * FROM staging.clientes WHERE email IS NULL;
+ id_cliente |      nombre      | email |    ciudad    | fecha_nacimiento | fecha_registro 
+------------+------------------+-------+--------------+------------------+----------------
+ 131        | Juliana Vargas   |       | medellín     | 1982-11-12       | 2025-04-29
+ 292        | Sebastián Duque  |       | Barranquilla | 1986-01-12       | 2025-05-11
+ 439        | Juan Rodríguez   |       | Manizales    | 1991-07-01       | 2024-03-24
+ 96         | Mateo Quintero   |       | Bogotá       | 1996-11-10       | 2023-08-06
+ 28         | Manuela López    |       | Bogotá       | 1971-04-11       | 2024-11-17
+ 131        | Juliana Vargas   |       | medellín     | 1982-11-12       | 2025-04-29
+ 457        | Manuela Martínez |       | Bucaramanga  | 1979-11-23       | 2025-05-10
+(7 rows)
+
+tienda=# SELECT count(*) AS fechas_invalidas FROM staging.clientes WHERE NOT pg_input_is_valid(fecha_registro, &apos;date&apos;);
+ fechas_invalidas 
+------------------
+               12
+(1 row)
+
+tienda=# SELECT count(*) AS pedidos_huerfanos FROM staging.pedidos pWHERE NOT EXISTS (SELECT 1 FROM staging.clientes c WHERE c.id_cliente = p.id_cliente);
+ERROR:  syntax error at or near &quot;NOT&quot;
+LINE 1: ... AS pedidos_huerfanos FROM staging.pedidos pWHERE NOT EXISTS...
+                                                             ^
+tienda=# SELECT count(*) AS pedidos_huerfanos FROM staging.pedidos p WHERE NOT EXISTS (SELECT 1 FROM staging.clientes c WHERE c.id_cliente = p.id_cliente);
+ pedidos_huerfanos 
+-------------------
+                 5
+(1 row)
+
+tienda=# select id_cliente, count(*) from staging.clientes group by id_cliente having count(*) &gt; 1;
+ id_cliente | count 
+------------+-------
+ 455        |     2
+ 131        |     2
+ 445        |     2
+ 198        |     2
+ 323        |     2
+(5 rows)
+
+tienda=# select id_cliente, count(*) from staging.clientes where email is null;
+ERROR:  column &quot;clientes.id_cliente&quot; must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: select id_cliente, count(*) from staging.clientes where emai...
+               ^
+tienda=# select id_cliente from staging.clientes where email is null;
+ id_cliente 
+------------
+ 131
+ 292
+ 439
+ 96
+ 28
+ 131
+ 457
+(7 rows)
+
+tienda=# select id_cliente from staging.clientes where email !~ &apos;^[^\s@]+@[^\s@]+\.[^\s@]+$&apos; = false;
+tienda=# select id_cliente from staging.clientes where email !~ &apos;^[^\s@]+@[^\s@]+\.[^\s@]+$&apos;;
+ id_cliente 
+------------
+ 508
+ 503
+ 502
+ 507
+ 505
+(5 rows)
+
+tienda=# select ciudad, count(*) as frecuencia form staging.clientes group by ciudad order by frecuencia desc;
+ERROR:  syntax error at or near &quot;form&quot;
+LINE 1: select ciudad, count(*) as frecuencia form staging.clientes ...
+                                              ^
+tienda=# select ciudad, count(*) as frecuencia from staging.clientes group by ciudad order by frecuencia desc;
+       ciudad        | frecuencia 
+---------------------+------------
+ Bogotá              |        142
+ Medellín            |         98
+ Cali                |         72
+ Barranquilla        |         41
+ Manizales           |         40
+ Pereira             |         26
+ Cartagena           |         17
+ Bucaramanga         |         15
+ medellín            |         10
+ BOGOTÁ              |          9
+  MEDELLÍN           |          5
+ Medellin            |          4
+ Manizales           |          4
+ Bogota D.C.         |          4
+ bogota              |          4
+ pereira             |          4
+ Santiago de Cali    |          3
+ manizales           |          3
+ barranquilla        |          3
+ B/quilla            |          3
+ bucaramanga         |          1
+ cali                |          1
+  Bogotá             |          1
+ Cartagena de Indias |          1
+ cartagena           |          1
+ CALI                |          1
+(26 rows)
+
+tienda=# SELECT count(*) AS cantidades_invalidas FROM staging.detalle_pedido WHERE NOT pg_input_is_valid(cantidad, &apos;integer&apos;);
+ cantidades_invalidas 
+----------------------
+                    0
+(1 row)
+
+tienda=# SELECT percentile_cont(ARRAY[0.5, 0.9, 0.99, 0.999]) WITHIN GROUP (ORDER BY cantidad::int) AS percentiles, max(cantidad::int) AS maximo FROM staging.detalle_pedido;
+        percentiles        | maximo 
+---------------------------+--------
+ {1,2.800000000000182,4,4} |    500
+(1 row)
+
+tienda=# \i sql/limpieza_clientes.sql;
+BEGIN
+TRUNCATE TABLE
+ALTER TABLE
+INSERT 0 500
+psql:sql/limpieza_clientes.sql:53: ERROR:  syntax error at or near &quot;-&quot;
+LINE 1: -
+        ^
+tienda=!# \i sql/limpieza_clientes.sql;
+psql:sql/limpieza_clientes.sql:4: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:sql/limpieza_clientes.sql:5: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:sql/limpieza_clientes.sql:9: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:sql/limpieza_clientes.sql:51: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+tienda=# \i sql/limpieza_clientes.sql;
+BEGIN
+TRUNCATE TABLE
+ALTER TABLE
+INSERT 0 500
+COMMIT
+tienda=# \i sql/limpieza_tiendacafe.sql;
+BEGIN
+TRUNCATE TABLE
+ALTER TABLE
+INSERT 0 500
+INSERT 0 88
+COMMIT
+tienda=# \d
+               List of relations
+ Schema  |      Name      | Type  |   Owner    
+---------+----------------+-------+------------
+ staging | clientes       | table | estudiante
+ staging | detalle_pedido | table | estudiante
+ staging | pedidos        | table | estudiante
+ staging | productos      | table | estudiante
+ staging | resenas        | table | estudiante
+(5 rows)
+
+tienda=# \c
+You are now connected to database &quot;tienda&quot; as user &quot;estudiante&quot;.
+tienda=# select * from staging.clientes limit 10;
+ id_cliente |      nombre      |             email              |   ciudad   | fecha_nacimiento | fecha_registro 
+------------+------------------+--------------------------------+------------+------------------+----------------
+ 459        | Felipe Ramírez   | felipe.ramirez459@correo.com   | Manizales  | 1996-04-05       | 2025-03-30
+ 344        | Carlos Quintero  | carlos.quintero344@correo.com  | Manizales  | 2000-05-06       | 2023-06-12
+ 53         | Felipe Ramírez   | felipe.ramirez53@correo.com    | Cartagena  | 1960-11-05       | 2025-02-10
+ 290        | Julián Hernández | julian.hernandez290@correo.com | Bogotá     | 1980-03-25       | 2024-04-12
+ 206        | Sofía Londoño    | sofia.londono206@correo.com    | Medellín   | 1968-10-31       | 2024-07-31
+ 416        | Julián Martínez  | julian.martinez416@correo.com  | Bogotá     | 1976-11-29       | 2025-07-28
+ 131        | Juliana Vargas   |                                | medellín   | 1982-11-12       | 2025-04-29
+ 350        | Camila Londoño   | camila.londono350@correo.com   | Medellín   | 1968-07-26       | 2025-05-05
+ 228        | Manuela Giraldo  | manuela.giraldo228@correo.com  | Manizales  | 1971-01-06       | 2025-04-07
+ 25         | David Giraldo    | david.giraldo25@correo.com     | Bogotá     | 1970-12-22       | 2024-03-31
+(10 rows)
+
+tienda=# select * from tienda.clientes limit 10;
+ id_cliente |       nombre       |              email               |   ciudad    | fecha_nacimiento | fecha_registro 
+------------+--------------------+----------------------------------+-------------+------------------+----------------
+        122 | Alejandro Duque    | alejandro.duque122@correo.com    | Medellín    | 2003-03-23       | 2023-09-02
+        276 | Alejandro García   | alejandro.garcia276@correo.com   | Medellín    | 1964-09-10       | 2025-03-20
+        270 | Alejandro Giraldo  | alejandro.giraldo270@correo.com  | Bogotá      | 2004-10-04       | 2024-11-15
+          8 | Alejandro Giraldo  | alejandro.giraldo8@correo.com    | Medellín    | 1976-05-14       | 2023-06-28
+        434 | Alejandro Henao    | alejandro.henao434@correo.com    | Bucaramanga | 1997-10-06       | 2023-08-06
+        166 | Alejandro Londoño  | alejandro.londono166@correo.com  | Bogotá      | 1968-04-16       | 2023-06-20
+        249 | Alejandro Londoño  | alejandro.londono249@correo.com  | Bogotá      | 1960-01-28       | 2024-03-21
+        158 | Alejandro Martínez | alejandro.martinez158@correo.com | Bogotá      | 1960-08-27       | 2024-03-20
+        157 | Alejandro Muñoz    | alejandro.munoz157@correo.com    | Bogotá      | 1968-03-03       | 2023-11-20
+        260 | Alejandro Muñoz    | alejandro.munoz260@correo.com    | Medellín    | 1976-11-01       | 2025-07-18
+(10 rows)
+
+tienda=# select * from staging.clientes limit 100;
+tienda=# select * from staging.clientes limit 100;
+tienda=# select * from staging.clientes limit 70;
+tienda=# select * from tienda.clientes limit 10;
+ id_cliente |       nombre       |              email               |   ciudad    | fecha_nacimiento | fecha_registro 
+------------+--------------------+----------------------------------+-------------+------------------+----------------
+        122 | Alejandro Duque    | alejandro.duque122@correo.com    | Medellín    | 2003-03-23       | 2023-09-02
+        276 | Alejandro García   | alejandro.garcia276@correo.com   | Medellín    | 1964-09-10       | 2025-03-20
+        270 | Alejandro Giraldo  | alejandro.giraldo270@correo.com  | Bogotá      | 2004-10-04       | 2024-11-15
+          8 | Alejandro Giraldo  | alejandro.giraldo8@correo.com    | Medellín    | 1976-05-14       | 2023-06-28
+        434 | Alejandro Henao    | alejandro.henao434@correo.com    | Bucaramanga | 1997-10-06       | 2023-08-06
+        166 | Alejandro Londoño  | alejandro.londono166@correo.com  | Bogotá      | 1968-04-16       | 2023-06-20
+        249 | Alejandro Londoño  | alejandro.londono249@correo.com  | Bogotá      | 1960-01-28       | 2024-03-21
+        158 | Alejandro Martínez | alejandro.martinez158@correo.com | Bogotá      | 1960-08-27       | 2024-03-20
+        157 | Alejandro Muñoz    | alejandro.munoz157@correo.com    | Bogotá      | 1968-03-03       | 2023-11-20
+        260 | Alejandro Muñoz    | alejandro.munoz260@correo.com    | Medellín    | 1976-11-01       | 2025-07-18
+(10 rows)
+
+tienda=# \i sql/limpieza_tiendacafe.sql;
+BEGIN
+TRUNCATE TABLE
+ALTER TABLE
+INSERT 0 500
+INSERT 0 88
+INSERT 0 4466
+INSERT 0 8781
+COMMIT
+   tabla   | antes | despues | descartadas 
+-----------+-------+---------+-------------
+ clientes  |   513 |     500 |          13
+ productos |    90 |      88 |           2
+(2 rows)
+
+tienda=# select ciudad, count(*) as frecuencia from  staging.clientes group by ciudad order by frecuencia desc;
+       ciudad        | frecuencia 
+---------------------+------------
+ Bogotá              |        142
+ Medellín            |         98
+ Cali                |         72
+ Barranquilla        |         41
+ Manizales           |         40
+ Pereira             |         26
+ Cartagena           |         17
+ Bucaramanga         |         15
+ medellín            |         10
+ BOGOTÁ              |          9
+  MEDELLÍN           |          5
+ Medellin            |          4
+ Manizales           |          4
+ Bogota D.C.         |          4
+ bogota              |          4
+ pereira             |          4
+ Santiago de Cali    |          3
+ manizales           |          3
+ barranquilla        |          3
+ B/quilla            |          3
+ bucaramanga         |          1
+ cali                |          1
+  Bogotá             |          1
+ Cartagena de Indias |          1
+ cartagena           |          1
+ CALI                |          1
+(26 rows)
+
+tienda=# select ciudad, count(*) as frecuencia from  tienda.clientes group by ciudad order by frecuencia desc;
+    ciudad    | frecuencia 
+--------------+------------
+ Bogotá       |        156
+ Medellín     |        113
+ Cali         |         75
+ Barranquilla |         47
+ Manizales    |         46
+ Pereira      |         29
+ Cartagena    |         19
+ Bucaramanga  |         15
+(8 rows)
+
+tienda=# select * fro tienda.pedidos p join tienda.detalle_pedido d using (id_pedido);
+ERROR:  syntax error at or near &quot;fro&quot;
+LINE 1: select * fro tienda.pedidos p join tienda.detalle_pedido d u...
+                 ^
+tienda=# select * from tienda.pedidos p join tienda.detalle_pedido d using (id_pedido);
+tienda=# select * from tienda.pedidos p join tienda.detalle_pedido d using (id_pedido) limit 10;
+ id_pedido | id_cliente | fecha_pedido |  estado   |   metodo_pago   | descuento | id_producto | cantidad | precio_unitario 
+-----------+------------+--------------+-----------+-----------------+-----------+-------------+----------+-----------------
+         1 |          1 | 2024-01-05   | entregado | tarjeta_debito  |     0.000 |          20 |        1 |      2039700.00
+         1 |          1 | 2024-01-05   | entregado | tarjeta_debito  |     0.000 |          30 |        1 |       567200.00
+         2 |          1 | 2024-01-07   | entregado | nequi           |     0.000 |          29 |        1 |       652600.00
+         3 |          1 | 2024-04-02   | entregado | tarjeta_credito |     0.000 |          29 |        4 |       652600.00
+         3 |          1 | 2024-04-02   | entregado | tarjeta_credito |     0.000 |          43 |        1 |       433300.00
+         4 |          1 | 2024-04-16   | devuelto  | tarjeta_debito  |     0.100 |          32 |        1 |       745300.00
+         5 |          1 | 2024-04-23   | entregado | contraentrega   |     0.000 |          39 |        1 |        54000.00
+         6 |          1 | 2024-04-28   | entregado | nequi           |     0.000 |          88 |        1 |       238400.00
+         7 |          1 | 2024-05-04   | devuelto  | tarjeta_credito |     0.100 |          15 |        2 |       560400.00
+         7 |          1 | 2024-05-04   | devuelto  | tarjeta_credito |     0.100 |          39 |        1 |        54000.00
+(10 rows)
+
+tienda=# \i sql/limpieza_tiendacafe.sql;
+BEGIN
+TRUNCATE TABLE
+ALTER TABLE
+INSERT 0 500
+INSERT 0 88
+INSERT 0 4466
+INSERT 0 8781
+COMMIT
+   tabla   | antes | despues | descartadas 
+-----------+-------+---------+-------------
+ clientes  |   513 |     500 |          13
+ productos |    90 |      88 |           2
+ pedidos   |  4476 |    4466 |          10
+(3 rows)
+
+tienda=# select * from tienda.pedidos p join tienda.detalle_pedido d using (id_pedido) where p.estado = &apos;entregado&apos;;
+tienda=# select * from tienda.pedidos p join tienda.detalle_pedido d using (id_pedido) where p.estado = &apos;entregado&apos; limit 10;
+ id_pedido | id_cliente | fecha_pedido |  estado   |   metodo_pago   | descuento | id_producto | cantidad | precio_unitario 
+-----------+------------+--------------+-----------+-----------------+-----------+-------------+----------+-----------------
+         1 |          1 | 2024-01-05   | entregado | tarjeta_debito  |     0.000 |          20 |        1 |      2039700.00
+         1 |          1 | 2024-01-05   | entregado | tarjeta_debito  |     0.000 |          30 |        1 |       567200.00
+         2 |          1 | 2024-01-07   | entregado | nequi           |     0.000 |          29 |        1 |       652600.00
+         3 |          1 | 2024-04-02   | entregado | tarjeta_credito |     0.000 |          29 |        4 |       652600.00
+         3 |          1 | 2024-04-02   | entregado | tarjeta_credito |     0.000 |          43 |        1 |       433300.00
+         5 |          1 | 2024-04-23   | entregado | contraentrega   |     0.000 |          39 |        1 |        54000.00
+         6 |          1 | 2024-04-28   | entregado | nequi           |     0.000 |          88 |        1 |       238400.00
+         8 |          1 | 2024-05-21   | entregado | nequi           |     0.100 |          42 |        1 |       328400.00
+         9 |          1 | 2024-05-25   | entregado | tarjeta_credito |     0.000 |          35 |        3 |       504600.00
+        10 |          1 | 2024-06-08   | entregado | pse             |     0.200 |          26 |        1 |       687100.00
+(10 rows)
+
+tienda=# select p.id_pedido, d.id_producto, d.cantidad, d.precio_unitario, d.cantidad * d.precio_unitario as valor from tienda.pedidos p join tienda.detalle_pedido d using (id_pedido) where p.estado = &apos;entregado&apos;;
+tienda=# select p.id_pedido, d.id_producto, d.cantidad, d.precio_unitario, d.cantidad * d.precio_unitario as valor from tienda.pedidos p join tienda.detalle_pedido d using (id_pedido) where p.estado = &apos;entregado&apos; limit 20;
+ id_pedido | id_producto | cantidad | precio_unitario |   valor    
+-----------+-------------+----------+-----------------+------------
+         1 |          20 |        1 |      2039700.00 | 2039700.00
+         1 |          30 |        1 |       567200.00 |  567200.00
+         2 |          29 |        1 |       652600.00 |  652600.00
+         3 |          29 |        4 |       652600.00 | 2610400.00
+         3 |          43 |        1 |       433300.00 |  433300.00
+         5 |          39 |        1 |        54000.00 |   54000.00
+         6 |          88 |        1 |       238400.00 |  238400.00
+         8 |          42 |        1 |       328400.00 |  328400.00
+         9 |          35 |        3 |       504600.00 | 1513800.00
+        10 |          26 |        1 |       687100.00 |  687100.00
+        10 |          41 |        4 |       339900.00 | 1359600.00
+        10 |          42 |        1 |       328400.00 |  328400.00
+        11 |          21 |        1 |       941100.00 |  941100.00
+        11 |          29 |        2 |       652600.00 | 1305200.00
+        12 |          36 |        3 |       826800.00 | 2480400.00
+        12 |          38 |        4 |       978700.00 | 3914800.00
+        13 |          31 |        1 |       798800.00 |  798800.00
+        14 |          37 |        2 |       403900.00 |  807800.00
+        14 |          66 |        1 |       812200.00 |  812200.00
+        15 |          25 |        1 |       473800.00 |  473800.00
+(20 rows)
+
+tienda=# SELECT p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento,sum(d.cantidad * d.precio_unitario) * (1 - p.descuento) AS valor_neto FROM tienda.pedidos p JOIN tienda.detalle_pedido d USING (id_pedido) WHERE p.estado = &apos;entregado&apos; GROUP BY p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento
+tienda-# ;
+tienda=# SELECT p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento,sum(d.cantidad * d.precio_unitario) * (1 - p.descuento) AS valor_neto FROM tienda.pedidos p JOIN tienda.detalle_pedido d USING (id_pedido) WHERE p.estado = &apos;entregado&apos; GROUP BY p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento;
+tienda=# SELECT p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento,sum(d.cantidad * d.precio_unitario) * (1 - p.descuento) AS valor_neto FROM tienda.pedidos p JOIN tienda.detalle_pedido d USING (id_pedido) WHERE p.estado = &apos;entregado&apos; GROUP BY p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento limit 20;
+ id_pedido | id_cliente | fecha_pedido | descuento |  valor_neto   
+-----------+------------+--------------+-----------+---------------
+         1 |          1 | 2024-01-05   |     0.000 | 2606900.00000
+         2 |          1 | 2024-01-07   |     0.000 |  652600.00000
+         3 |          1 | 2024-04-02   |     0.000 | 3043700.00000
+         5 |          1 | 2024-04-23   |     0.000 |   54000.00000
+         6 |          1 | 2024-04-28   |     0.000 |  238400.00000
+         8 |          1 | 2024-05-21   |     0.100 |  295560.00000
+         9 |          1 | 2024-05-25   |     0.000 | 1513800.00000
+        10 |          1 | 2024-06-08   |     0.200 | 1900080.00000
+        11 |          1 | 2024-08-27   |     0.100 | 2021670.00000
+        12 |          1 | 2024-09-26   |     0.050 | 6075440.00000
+        13 |          1 | 2024-11-05   |     0.200 |  639040.00000
+        14 |          1 | 2024-11-14   |     0.000 | 1620000.00000
+        15 |          1 | 2024-11-17   |     0.000 | 2431600.00000
+        16 |          1 | 2024-11-26   |     0.000 | 4346200.00000
+        17 |          1 | 2024-12-14   |     0.000 |  687100.00000
+        18 |          1 | 2025-01-21   |     0.000 |  589900.00000
+        19 |          1 | 2025-03-05   |     0.100 | 2567700.00000
+        20 |          1 | 2025-03-09   |     0.000 | 4625200.00000
+        22 |          1 | 2025-04-16   |     0.000 |  567200.00000
+        26 |          1 | 2025-06-05   |     0.000 | 1589100.00000
+(20 rows)
+
+tienda=# SELECT id_cliente, fecha_pedido, fecha_pedido - lag(fecha_pedido) OVER (PARTITION BY id_cliente ORDER BY fecha_pedido) AS dias_desde_anterior FROM ventas ORDER BY id_cliente, fecha_pedido;
+ERROR:  relation &quot;ventas&quot; does not exist
+LINE 1: ...RDER BY fecha_pedido) AS dias_desde_anterior FROM ventas ORD...
+                                                             ^
+tienda=# WITH ventas AS (
+SELECT p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento,
+sum(d.cantidad * d.precio_unitario) * (1 - p.descuento) AS valor_neto
+FROM tienda.pedidos p
+JOIN tienda.detalle_pedido d USING (id_pedido)
+WHERE p.estado = &apos;entregado&apos;
+GROUP BY p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento
+)
+SELECT id_cliente, fecha_pedido,
+fecha_pedido - lag(fecha_pedido) OVER (PARTITION BY id_cliente
+ORDER BY fecha_pedido) AS
+dias_desde_anterior
+FROM ventas
+ORDER BY id_cliente, fecha_pedido;
+tienda=# WITH ventas AS (
+SELECT p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento,
+sum(d.cantidad * d.precio_unitario) * (1 - p.descuento) AS valor_neto
+FROM tienda.pedidos p
+JOIN tienda.detalle_pedido d USING (id_pedido)
+WHERE p.estado = &apos;entregado&apos;
+GROUP BY p.id_pedido, p.id_cliente, p.fecha_pedido, p.descuento
+)
+SELECT id_cliente, fecha_pedido,
+fecha_pedido - lag(fecha_pedido) OVER (PARTITION BY id_cliente
+ORDER BY fecha_pedido) AS
+dias_desde_anterior
+FROM ventas
+ORDER BY id_cliente, fecha_pedido limit 30;
+ id_cliente | fecha_pedido | dias_desde_anterior 
+------------+--------------+---------------------
+          1 | 2024-01-05   |                    
+          1 | 2024-01-07   |                   2
+          1 | 2024-04-02   |                  86
+          1 | 2024-04-23   |                  21
+          1 | 2024-04-28   |                   5
+          1 | 2024-05-21   |                  23
+          1 | 2024-05-25   |                   4
+          1 | 2024-06-08   |                  14
+          1 | 2024-08-27   |                  80
+          1 | 2024-09-26   |                  30
+          1 | 2024-11-05   |                  40
+          1 | 2024-11-14   |                   9
+          1 | 2024-11-17   |                   3
+          1 | 2024-11-26   |                   9
+          1 | 2024-12-14   |                  18
+          1 | 2025-01-21   |                  38
+          1 | 2025-03-05   |                  43
+          1 | 2025-03-09   |                   4
+          1 | 2025-04-16   |                  38
+          1 | 2025-06-05   |                  50
+          1 | 2025-06-07   |                   2
+          1 | 2025-06-08   |                   1
+          1 | 2025-07-06   |                  28
+          1 | 2025-08-14   |                  39
+          1 | 2025-09-07   |                  24
+          1 | 2025-11-18   |                  72
+          1 | 2025-11-28   |                  10
+          1 | 2025-12-12   |                  14
+          2 | 2024-12-10   |                    
+          2 | 2024-12-18   |                   8
+(30 rows)
+
+tienda=# \i sql/vista_clientes.sql;
+CREATE VIEW
+tienda=# \i sql/vista_clientes.sql;
+CREATE VIEW
+tienda=# \i sql/vista_clientes.sql;
+CREATE VIEW
+ id_cliente | ciudad | recencia_dias | frecuencia | monto_total | ticket_promedio | pct_pedidos_con_descuento | dias_promedio_entre_compras | num_categorias | categoria_favorita | pct_devoluciones | pct_cancelaciones | calificacion_promedio | antiguedad_dias 
+------------+--------+---------------+------------+-------------+-----------------+---------------------------+-----------------------------+----------------+--------------------+------------------+-------------------+-----------------------+-----------------
+         46 | Bogotá |            19 |         55 |   153500890 |         2790925 |                      43.6 |                        13.2 |              6 | Electrónica        |              5.8 |               2.9 |                       |             803
+        342 | Cali   |            19 |         43 |   104760240 |         2436285 |                      25.6 |                        16.9 |              6 | Electrónica        |              2.1 |               6.3 |                       |             899
+        152 | Cali   |            48 |         44 |    88076350 |         2001735 |                      31.8 |                        15.4 |              6 | Deportes           |              1.9 |               7.7 |                       |             858
+         72 | Bogotá |            22 |         32 |    86217045 |         2694283 |                      31.3 |                        21.5 |              5 | Electrónica        |             13.6 |               9.1 |                       |             705
+        215 | Bogotá |            75 |         25 |    74877530 |         2995101 |                      48.0 |                        16.7 |              5 | Electrónica        |              9.4 |               9.4 |                       |             527
+(5 rows)
+
+tienda=# 
+</pre>

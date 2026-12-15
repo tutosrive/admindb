@@ -1,0 +1,91 @@
+id_producto,nombre,categoria,precio_lista,fecha_creacion
+1,Audífonos inalámbricos,Electrónica,267300,2024-05-29
+2,Audífonos inalámbricos Premium,Electronica ,2229900,2023-04-16
+3,Parlante bluetooth,Electrónica,1598400,2024-03-06
+4,Parlante bluetooth Premium,Electrónica,1850000,2024-05-17
+5,Teclado mecánico,Electronica ,1366800,2024-03-27
+6,Teclado mecánico Premium,ELECTRÓNICA,620700,2023-03-24
+7,Mouse ergonómico,Electrónica,252700,2023-04-11
+8,  Mouse ergonómico Premium   ,Electrónica,1095100,2024-05-17
+9,Monitor 24 pulgadas,Electrónica,1242100,2023-08-04
+10,Monitor 24 pulgadas Premium,Electrónica,976500,2023-12-23
+11,Cargador rápido,Electrónica,,2024-01-01
+12,Cargador rápido Premium,Electrónica,1899200,2024-06-09
+13,Disco SSD 1TB,ELECTRÓNICA,1169600,2023-12-15
+14,Disco SSD 1TB Premium,Electrónica,$280.800,2023-10-27
+15,Cámara web HD,Electrónica,560400,2023-05-25
+16,Cámara web HD Premium,Electrónica,2060600,2023-11-13
+17,Smartwatch,ELECTRÓNICA,103000,2024-01-13
+18,Smartwatch Premium,Electrónica,900300,2024-03-08
+19,  Tablet 10 pulgadas   ,Electrónica,217800,2024-05-25
+20,Tablet 10 pulgadas Premium,Electronica ,2039700,2024-03-11
+21,Router WiFi 6,Electronica ,941100,2024-05-17
+22,Router WiFi 6 Premium,electronica,978600,2024-06-21
+23,Power bank 20000mAh,Electrónica,510000,2024-03-06
+24,Power bank 20000mAh Premium,Electronica ,1353800,2024-05-05
+25,Juego de sábanas,HOGAR ,473800,2023-01-26
+26,Juego de sábanas Premium,HOGAR ,687100,2023-05-13
+27,  Lámpara de escritorio   ,Hogar,740900,2024-06-19
+28,Lámpara de escritorio Premium,Hogar,$1.041.300,2023-04-16
+29,Set de ollas,Hogar,652600,2024-03-15
+30,  Set de ollas Premium   ,Hogar,567200,2024-05-08
+31,Cafetera de goteo,Hogar,798800,2023-05-05
+32,Cafetera de goteo Premium,Hogar,745300,2024-04-12
+33,Licuadora,hogar,615000,2023-09-15
+34,Licuadora Premium,Hogar,669300,2023-11-12
+35,Cortinas blackout,Hogar,504600,2024-05-28
+36,Cortinas blackout Premium,Hogar,826800,2024-02-16
+37,Organizador de closet,Hogar,403900,2023-10-29
+38,Organizador de closet Premium,Hogar,978700,2023-01-10
+39,Almohada viscoelástica,Hogar,54000,2024-04-14
+40,Almohada viscoelástica Premium,Hogar,946500,2024-05-16
+41,Termo de acero,hogar,339900,2023-07-24
+42,Termo de acero Premium,Hogar,328400,2024-05-12
+43,Tapete de sala,Hogar,433300,2024-05-24
+44,Tapete de sala Premium,Hogar,951600,2023-02-04
+45,Café de origen Caldas 500g,Café,102800,2023-11-21
+46,Café de origen Caldas 500g Premium,Café,84100,2023-04-11
+47,Café tostado medio 250g,Café,$62.700,2024-06-11
+48,Café tostado medio 250g Premium,Café,57700,2023-07-07
+49,Café especial Huila 340g,Café,116700,2024-05-05
+50,Café especial Huila 340g Premium,Cafe ,148100,2023-09-30
+51,Café en grano Nariño 500g,Café,110100,2024-01-15
+52,Café en grano Nariño 500g Premium,Café,36200,2024-02-26
+53,Cápsulas de café x20,cafe,32900,2023-01-15
+54,Cápsulas de café x20 Premium,Café,35600,2024-04-07
+55,Café descafeinado 250g,cafe,77200,2023-03-27
+56,Café descafeinado 250g Premium,Café,104300,2023-07-23
+57,Molinillo manual,Café,43300,2023-02-15
+58,Molinillo manual Premium,Café,123100,2023-10-02
+59,  Prensa francesa   ,Café,86200,2024-01-01
+60,Prensa francesa Premium,Café,43900,2023-11-17
+61,Filtros de papel x100,Café,-85800,2024-05-18
+62,Filtros de papel x100 Premium,Café,114900,2023-05-19
+63,Café orgánico 454g,Café,73700,2024-04-29
+64,Café orgánico 454g Premium,Café,101400,2024-05-31
+65,Balón de fútbol,Deportes,370100,2024-03-03
+66,  Mancuernas 5kg   ,Deporte,812200,2023-05-19
+67,Colchoneta de yoga,deportes,946600,2023-11-10
+68,Bicicleta estática,Deportes,624000,2024-02-04
+69,Guantes de gimnasio,Deporte,975400,2024-06-16
+70,Botella deportiva,Deportes,974100,2024-01-21
+71,Cuerda para saltar,deportes,46500,2023-04-19
+72,Banda elástica,Deportes,485500,2023-03-17
+73,Novela colombiana,Libros,42400,2023-12-22
+74,Libro de cocina,Libros,128700,2023-01-27
+75,Guía de Python,Libros,38700,2024-05-02
+76,Manual de SQL,Libros,82500,2023-11-07
+77,Libro infantil ilustrado,Libros,,2023-05-05
+78,Biografía,libros,107100,2024-04-22
+79,Libro de estadística,libros,117900,2023-06-24
+80,Cuentos cortos,LIBROS,-57300,2024-06-16
+81,Camiseta algodón,Moda,124900,2023-12-11
+82,Jean clásico,Moda,-228100,2023-08-27
+83,Chaqueta impermeable,Moda,$318.200,2023-03-13
+84,Tenis urbanos,Moda,264400,2023-02-04
+85,Gorra,moda,120200,2023-06-27
+86,Morral,moda,58500,2023-02-19
+87,Buzo con capota,Moda,225200,2023-07-13
+88,Medias x3,Moda,238400,2023-01-21
+86,Morral (copia),moda,58500,2023-02-19
+84,Tenis urbanos (copia),Moda,264400,2023-02-04

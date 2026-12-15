@@ -1,0 +1,217 @@
+<pre><font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ ls
+<font color="#12488B"><b>datos</b></font>  <font color="#26A269"><b>docker-compose.yml</b></font>  <span style="background-color:#26A269"><font color="#12488B">python</font></span>  <span style="background-color:#26A269"><font color="#12488B">salidas</font></span>  <span style="background-color:#26A269"><font color="#12488B">scripts</font></span>  <font color="#12488B"><b>sql</b></font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose up -d postgres
+[+] up 1/1
+ <font color="#26A269">✔</font> Container bd_u3_postgres <font color="#26A269">Started</font>                                                                                                               <font color="#12488B">0.5s</font>
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda
+psql (16.15 (Debian 16.15-1.pgdg13+2))
+Type &quot;help&quot; for help.
+
+tienda=# \echo Terminal A
+Terminal A
+tienda=# \i /sql/3_3_preparar.sql
+UPDATE 2
+ id_producto |               nombre               | existencias 
+-------------+------------------------------------+-------------
+           1 | Café de origen Caldas 500g         |          10
+           2 | Café de origen Caldas 500g Premium |          10
+(2 rows)
+
+tienda=# BEGIN;
+BEGIN
+tienda=*# SELECT existencias FROM
+tienda.inventario WHERE
+id_producto = 1;
+ existencias 
+-------------
+          10
+(1 row)
+
+tienda=*# UPDATE tienda.inventario
+SET existencias = 9 WHERE
+id_producto = 1;
+UPDATE 1
+tienda=*# COMMIT;
+COMMIT
+tienda=# \i /sql/3_3_preparar.sql
+BEGIN;
+UPDATE 2
+ id_producto |               nombre               | existencias 
+-------------+------------------------------------+-------------
+           1 | Café de origen Caldas 500g         |          10
+           2 | Café de origen Caldas 500g Premium |          10
+(2 rows)
+
+\i: extra argument &quot;BEGIN;&quot; ignored
+tienda=# \i /sql/3_3_preparar.sql
+UPDATE 2
+ id_producto |               nombre               | existencias 
+-------------+------------------------------------+-------------
+           1 | Café de origen Caldas 500g         |          10
+           2 | Café de origen Caldas 500g Premium |          10
+(2 rows)
+
+tienda=# BEGIN;
+BEGIN
+tienda=*# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 1;
+UPDATE 1
+tienda=*# COMMIT;
+COMMIT
+tienda=# BEGIN;
+BEGIN
+tienda=*# SELECT existencias FROM
+tienda.inventario WHERE
+id_producto = 1 FOR
+UPDATE;
+ existencias 
+-------------
+           8
+(1 row)
+
+tienda=*# UPDATE tienda.inventario
+SET existencias = 9 WHERE
+id_producto = 1;
+UPDATE 1
+tienda=*# COMMIT;
+COMMIT
+tienda=# \echo Fin escenario 2
+Fin escenario 2
+tienda=# 
+tienda=# \i /sql/3_3_preparar.sql
+UPDATE 2
+ id_producto |               nombre               | existencias 
+-------------+------------------------------------+-------------
+           1 | Café de origen Caldas 500g         |          10
+           2 | Café de origen Caldas 500g Premium |          10
+(2 rows)
+
+tienda=# BEGIN;
+BEGIN
+tienda=*# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 1;
+UPDATE 1
+tienda=*# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 2;
+UPDATE 1
+tienda=*# COMMIT;
+COMMIT
+tienda=# BEGIN; -- nivel por defecto: READ COMMITTED
+SELECT count(*) FROM tienda.pedidos WHERE id_pedido &gt; 2000000;
+BEGIN
+ count 
+-------
+  1458
+(1 row)
+
+tienda=*# SELECT count(*) FROM tienda.pedidos WHERE id_pedido &gt; 2000000;
+COMMIT;
+ count 
+-------
+  1458
+(1 row)
+
+COMMIT
+tienda=# BEGIN ISOLATION LEVEL REPEATABLE READ;
+SELECT count(*) FROM tienda.pedidos WHERE id_pedido &gt; 2000000;
+BEGIN
+ count 
+-------
+  1458
+(1 row)
+
+tienda=*# SELECT count(*) FROM tienda.pedidos WHERE id_pedido &gt; 2000000;
+COMMIT;
+ count 
+-------
+  1458
+(1 row)
+
+COMMIT
+tienda=# 
+tienda=# BEGIN; -- primero con READ COMMITTED
+CREATE TEMP TABLE ext_pedidos AS
+  SELECT * FROM tienda.pedidos WHERE id_pedido &gt; 2000000;
+BEGIN
+SELECT 1458
+tienda=*# CREATE TEMP TABLE ext_detalle AS
+  SELECT * FROM tienda.detalle_pedido WHERE id_pedido &gt; 2000000;
+COMMIT;
+
+SELECT (SELECT count(*) FROM ext_pedidos) AS pedidos,
+       (SELECT count(*) FROM ext_detalle) AS detalles,
+       (SELECT count(*) FROM ext_detalle d
+        WHERE NOT EXISTS (SELECT 1 FROM ext_pedidos p WHERE p.id_pedido = d.id_pedido)) AS detalles_sin_pedido;
+
+DROP TABLE ext_pedidos, ext_detalle;
+SELECT 1458
+COMMIT
+ pedidos | detalles | detalles_sin_pedido 
+---------+----------+---------------------
+    1458 |     1458 |                   0
+(1 row)
+
+DROP TABLE
+tienda=# <span style="background-color:#FFFFFF"><font color="#1E1E1E">BEGIN ISOLATION LEVEL REPEATABLE READ;</font></span>
+CREATE TEMP TABLE ext_pedidos AS
+  SELECT * FROM tienda.pedidos WHERE id_pedido &gt; 2000000;
+tienda=# BEGIN ISOLATION LEVEL REPEATABLE READ;
+CREATE TEMP TABLE ext_pedidos AS
+  SELECT * FROM tienda.pedidos WHERE id_pedido &gt; 2000000;
+BEGIN
+SELECT 1458
+tienda=*# CREATE TEMP TABLE ext_detalle AS
+  SELECT * FROM tienda.detalle_pedido WHERE id_pedido &gt; 2000000;
+COMMIT;
+
+SELECT (SELECT count(*) FROM ext_pedidos) AS pedidos,
+       (SELECT count(*) FROM ext_detalle) AS detalles,
+       (SELECT count(*) FROM ext_detalle d
+        WHERE NOT EXISTS (SELECT 1 FROM ext_pedidos p WHERE p.id_pedido = d.id_pedido)) AS detalles_sin_pedido;
+
+DROP TABLE ext_pedidos, ext_detalle;
+SELECT 1458
+COMMIT
+ pedidos | detalles | detalles_sin_pedido 
+---------+----------+---------------------
+    1458 |     1458 |                   0
+(1 row)
+
+DROP TABLE
+tienda=# 
+tienda=# \i /sql/3_3_preparar.sql
+UPDATE 2
+ id_producto |               nombre               | existencias 
+-------------+------------------------------------+-------------
+           1 | Café de origen Caldas 500g         |          10
+           2 | Café de origen Caldas 500g Premium |          10
+(2 rows)
+
+tienda=# BEGIN ISOLATION LEVEL REPEATABLE READ;
+SELECT existencias FROM tienda.inventario WHERE id_producto = 1;
+BEGIN
+ existencias 
+-------------
+          10
+(1 row)
+
+tienda=*# UPDATE tienda.inventario SET existencias = existencias - 1 WHERE id_producto = 1;
+ERROR:  could not serialize access due to concurrent update
+tienda=!# ^C
+tienda=!# ^C
+tienda=!# ^C
+tienda=!# ^C
+tienda=!# ^C
+tienda=!# ^C
+tienda=!# \q
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -f /sql/99_restaurar.sql
+DELETE 1458
+DELETE 1458
+ALTER SEQUENCE
+UPDATE 88
+ pedidos 
+---------
+ 2000000
+(1 row)
+
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ docker compose exec postgres psql -U estudiante -d tienda -v codigo=55296 -f /sql/firma.sql
+FIRMA|55296|base=7694757824668659748|iniciada=2026-10-10 18:47|fecha=2026-10-10 20:00|verificacion=5dc553654e
+<font color="#26A269"><b>santi@srm-debian</b></font>:<font color="#12488B"><b>~/practicas-admin-db/practica-clase-5/modulo_bd_u1</b></font>$ 
+</pre>
